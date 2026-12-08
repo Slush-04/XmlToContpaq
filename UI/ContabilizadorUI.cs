@@ -50,18 +50,24 @@ public sealed class PaginaContabilizador : TabPage
         _dtLineas.Columns.Add("Concepto");
 
         // ===== 1. Barra de herramientas: iconos compactos con las acciones del contabilizador =====
-        var pnlToolbar = new Panel { Dock = DockStyle.Top, Height = 62, BackColor = Tema.Papel };
+        var pnlToolbar = new Panel { Dock = DockStyle.Top, Height = 66, BackColor = Tema.Papel };
         Tema.LineaInferior(pnlToolbar, Tema.Borde);
 
-        var flujoHerramientas = new FlowLayoutPanel
+        var tlHerramientas = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
-            FlowDirection = FlowDirection.LeftToRight,
-            WrapContents = false,
-            AutoScroll = true,
-            Padding = new Padding(10, 3, 10, 3),
+            ColumnCount = 7,
+            RowCount = 1,
+            Padding = new Padding(8, 2, 8, 2),
             BackColor = Tema.Papel
         };
+        tlHerramientas.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 34F));
+        tlHerramientas.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 1F));
+        tlHerramientas.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 22F));
+        tlHerramientas.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 1F));
+        tlHerramientas.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 22F));
+        tlHerramientas.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 1F));
+        tlHerramientas.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 22F));
         var bGuardar = CrearHerramienta("Guardar", "\uE74E", true);
         var bBorrar = CrearHerramienta("Borrar", "\uE74D");
         var bCopiar = CrearHerramienta("Copiar", "\uE8C8");
@@ -84,24 +90,31 @@ public sealed class PaginaContabilizador : TabPage
         _btnAsientos.Click += (_, _) => AlternarAsientos();
         bExportar.Click += (_, _) => Exportar();
 
-        void Agregar(Control c) => flujoHerramientas.Controls.Add(c);
-        void Separador() => Agregar(new Panel
+        FlowLayoutPanel CrearGrupoHerramientas(params Control[] controles)
         {
-            Width = 1,
-            Height = 30,
-            BackColor = Tema.Borde,
-            Margin = new Padding(7, 6, 7, 6)
-        });
+            var grupo = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                FlowDirection = FlowDirection.LeftToRight,
+                WrapContents = false,
+                AutoScroll = true,
+                Padding = new Padding(4, 0, 4, 0),
+                Margin = new Padding(0),
+                BackColor = Tema.Papel
+            };
+            grupo.Controls.AddRange(controles);
+            return grupo;
+        }
 
-        // Orden visual por flujo: captura, plantillas, origen de datos y salida.
-        Agregar(bGuardar); Agregar(bBorrar); Agregar(bCopiar); Agregar(bImprimir);
-        Separador();
-        Agregar(bGuardarPlantilla); Agregar(bPlantillas);
-        Separador();
-        Agregar(bFacturas); Agregar(bAdd);
-        Separador();
-        Agregar(_btnAsientos); Agregar(bExportar);
-        pnlToolbar.Controls.Add(flujoHerramientas);
+        // Los cuatro grupos se distribuyen por toda la barra para equilibrar el espacio.
+        tlHerramientas.Controls.Add(CrearGrupoHerramientas(bGuardar, bBorrar, bCopiar, bImprimir), 0, 0);
+        tlHerramientas.Controls.Add(new Panel { Dock = DockStyle.Fill, BackColor = Tema.Borde, Margin = new Padding(0, 12, 0, 12) }, 1, 0);
+        tlHerramientas.Controls.Add(CrearGrupoHerramientas(bGuardarPlantilla, bPlantillas), 2, 0);
+        tlHerramientas.Controls.Add(new Panel { Dock = DockStyle.Fill, BackColor = Tema.Borde, Margin = new Padding(0, 12, 0, 12) }, 3, 0);
+        tlHerramientas.Controls.Add(CrearGrupoHerramientas(bFacturas, bAdd), 4, 0);
+        tlHerramientas.Controls.Add(new Panel { Dock = DockStyle.Fill, BackColor = Tema.Borde, Margin = new Padding(0, 12, 0, 12) }, 5, 0);
+        tlHerramientas.Controls.Add(CrearGrupoHerramientas(_btnAsientos, bExportar), 6, 0);
+        pnlToolbar.Controls.Add(tlHerramientas);
 
         var tipHerramientas = new ToolTip();
         tipHerramientas.SetToolTip(bGuardar, "Guardar el asiento contable");
@@ -339,31 +352,48 @@ public sealed class PaginaContabilizador : TabPage
         Tema.EstilizarTarjeta(_cardGrid);
 
         // Buscador de cuentas: escribe código o nombre y elige de la lista.
-        var pnlBuscar = new Panel { Dock = DockStyle.Top, Height = 38, BackColor = Tema.Papel };
+        var pnlBuscar = new Panel { Dock = DockStyle.Top, Height = 38, BackColor = Tema.Papel, Padding = new Padding(10, 2, 10, 2) };
         Tema.LineaInferior(pnlBuscar);
-        pnlBuscar.Controls.Add(new Label
+        var tlBuscar = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 3,
+            RowCount = 1,
+            Margin = new Padding(0),
+            BackColor = Tema.Papel
+        };
+        tlBuscar.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120F));
+        tlBuscar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
+        tlBuscar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60F));
+        var lblBuscarCuenta = new Label
         {
             Text = "BUSCAR CUENTA",
-            Location = new Point(10, 14),
-            AutoSize = true,
+            Dock = DockStyle.Fill,
             Font = Tema.FB(8F),
-            ForeColor = Tema.Apagado
-        });
+            ForeColor = Tema.Apagado,
+            TextAlign = ContentAlignment.MiddleLeft,
+            Margin = new Padding(0)
+        };
         _txtBuscarCuenta = new TextBox
         {
-            Location = new Point(112, 10),
-            Width = 340,
+            Dock = DockStyle.Fill,
+            Margin = new Padding(0, 1, 12, 1),
             PlaceholderText = "Código o nombre de la cuenta..."
         };
-        pnlBuscar.Controls.Add(_txtBuscarCuenta);
-        pnlBuscar.Controls.Add(new Label
+        var lblAyudaBuscar = new Label
         {
             Text = "Escribe y elige de la lista · Enter inserta abajo",
-            Location = new Point(464, 14),
-            AutoSize = true,
+            Dock = DockStyle.Fill,
             Font = Tema.F(8.5F),
-            ForeColor = Tema.Tenue
-        });
+            ForeColor = Tema.Tenue,
+            TextAlign = ContentAlignment.MiddleLeft,
+            AutoEllipsis = true,
+            Margin = new Padding(0)
+        };
+        tlBuscar.Controls.Add(lblBuscarCuenta, 0, 0);
+        tlBuscar.Controls.Add(_txtBuscarCuenta, 1, 0);
+        tlBuscar.Controls.Add(lblAyudaBuscar, 2, 0);
+        pnlBuscar.Controls.Add(tlBuscar);
 
         // Pie de totales: resumen del asiento y sumas alineadas con la tabla.
         var pnlSumas = new Panel { Dock = DockStyle.Bottom, Height = 46, BackColor = Tema.Superficie2 };
