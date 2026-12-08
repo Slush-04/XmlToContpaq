@@ -1,0 +1,1278 @@
+F  41010010000                    
+C  11000000000                    CIRCULANTE                                                                                            00000000000                    A 0 4 0 20040205 11    1    0 0    0  0 0                    
+C  12000000000                    FIJO                                                                                                  00000000000                    A 0 3 0 20040205 11    1    0 0    0  0 0                    
+C  13000000000                    DIFERIDO                                                                                              00000000000                    A 0 3 0 20040205  1    1    0 0    0  0 0                    
+C  11010000000                    CAJA                                                                                                  00000000000                    A 0 1 0 20150806 11    1    0 0    0  0 101                  
+RF 1101       
+C  11010010000                    FONDO FIJO                                                                                            11010000000                    A 0 2 0 20150806 11    1    0 0    0  0 101                  
+RF 1101       
+C  11010020000                    CAJA                                                                                                  11010000000                    A 0 2 0 20150926 11    1    0 0    0  0 101.01               
+RF 1101.01    
+C  11020000000                    BANCOS                                                                                                00000000000                    A 0 1 0 20150806 11    1    0 0    0  0 102                  
+RF 1101       
+C  11020010000                    BANCOS NACIONALES                                                                                     11020000000                    A 0 2 0 20150806 11    1    0 0    0  0 102.01               
+C  11020010001                    SANTANDER 65508025039                                                                                 11020010000                    A 0 2 0 20200506 11    1    0 0    0  0 102.01               
+RF 1101.01    
+C  11020010002                    MERCADO PAGO 2395904236                                                                               11020010000                    A 0 2 0 20260724 11    1    0 0    0  0 102.01               
+RF 1101.01    
+C  11020020000                    BANCOS EXTRANJEROS                                                                                    11020000000                    A 0 2 0 20200506 11    1    0 0    0  0 102.02               
+C  11050000000                    CLIENTES                                                                                              00000000000                    A 0 1 0 20150806 11    1    0 0    0  0 105                  
+RF 1105       
+C  11050010000                    A                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050011000                    ALEJANDRA AVILA AVILA                                                                                 11050010000                    A 1 2 0 20210524 11    1    0 0    0  0 000                  
+C  11050012000                    ALEJANDRO VARGAS CASTILLO                                                                             11050010000                    A 0 2 0 20210524 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010002                    ABCO CORPORATIVO SCP                                                                                  11050010000                    A 0 2 0 20210908 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010003                    AGENCIA DE VIAJES TOH MEXICO DE RL DE CV                                                              11050010000                    A 0 2 0 20220225 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010004                    AUTO PARTES Y MAS                                                                                     11050010000                    A 0 2 0 20220719 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010005                    ARMADORES INTERNACIONALES SA DE CV                                                                    11050010000                    A 0 2 0 20221018 11    1    0 0    0  0 105                  
+RF 1105       
+C  11050010001                    AVILA AVILA ALEJANDRA                                                                                 11050010000                    A 0 2 0 20221019 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010006                    ALBERTO ISRAEL CANTO PEREZ                                                                            11050010000                    A 0 2 0 20221129 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010007                    ALEJANDRO MURILLO VILLARINO                                                                           11050010000                    A 0 2 0 20221228 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010008                    ALVARO AUGUSTO ARAGON DUARTE                                                                          11050010000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010009                    ALEJANDRO ZANABRIA GONZALEZ                                                                           11050010000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010010                    ANTONIO CHAPA RIVERA                                                                                  11050010000                    A 0 2 0 20231009 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010011                    AARON AGUIRRE SEGOVIA                                                                                 11050010000                    A 0 2 0 20231031 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050013000                    ANGEL FERNELLY LOPEZ MIS                                                                              11050010000                    A 0 2 0 20231211 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010012                    ANTONIO GABRIEL BOUZA PENICHE                                                                         11050010000                    A 0 2 0 20231211 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010013                    AUTOTRANSPORTES BURMAN                                                                                11050010000                    A 0 2 0 20240119 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050014000                    ABRAHAM GUTIERREZ CALDERON                                                                            11050010000                    A 0 2 0 20240322 11    1    0 0    0  0 105                  
+C  11050015000                    ARABE TAPATIO DE MÉRIDA, S.A                                                                          11050010000                    A 0 2 0 20240422 11    1    0 0    0  0 105                  
+C  11050010014                    ALEJANDRO VALDEZ LEON                                                                                 11050010000                    A 0 2 0 20240603 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010015                    AGUSTIN ORLANDO BARRERA FERNANDEZ                                                                     11050010000                    A 0 2 0 20241029 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050016000                    ARRENDADORA ACALSI SA DE CV                                                                           11050010000                    A 0 2 0 20241128 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050017000                    ARQUIDIOCESIS DE YUCATAN  ASOCIACION RELIGIOSA                                                        11050010000                    A 0 2 0 20250114 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050018000                    ADRIAN LOPEZ BECKER                                                                                   11050010000                    A 0 2 0 20250502 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050019000                    ALEAD SOCIEDAD POR ACCIONES SIMPLIFICADA DE CV                                                        11050010000                    A 0 2 0 20250502 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010016                    ARELY ALEJANDRA ANGULO MARTIN                                                                         11050010000                    A 0 2 0 20250515 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010017                    ANA PATRICIA MEDINA HERNADEZ                                                                          11050010000                    A 0 2 0 20250620 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050010018                    AGENCIA DE VIAJES KUKUL MEXICO                                                                        11050010000                    A 0 2 0 20250930 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050020000                    B                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050020002                    BOSVA GROUP                                                                                           11050020000                    A 0 2 0 20220607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050020001                    BAP MAQUINARIA                                                                                        11050020000                    A 0 2 0 20220719 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050020003                    BELLO SANCHEZ ANA ISABEL                                                                              11050020000                    A 0 2 0 20240517 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050020004                    BARBARA TURNER VILLARREAL                                                                             11050020000                    A 0 2 0 20250326 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050020005                    BAHIA DE CHELEM SA DE CV                                                                              11050020000                    A 0 2 0 20250515 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030000                    C                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050030001                    COMUNIDAD COOX MEYAJ A.C.                                                                             11050030000                    A 0 2 0 20210224 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030007                    CARLOS JESUS FLEISCHER PINTO                                                                          11050030000                    A 0 2 0 20210826 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030009                    CENTRO DE ATENCION E INVESTIGACION  CLINICA EN  ON                                                    11050030000                    A 0 2 0 20210826 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030012                    COMERCIALIZADORA KUKULCAN DEL SURESTE S.A.S. DE C.                                                    11050030000                    A 0 2 0 20210826 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030013                    CONSTRUCCION Y CONSERVACION VIAL SA DE CV                                                             11050030000                    A 0 2 0 20210826 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030005                    CAMARA MEXICANA DE LA INDUSTRIA DE LA CONSTRUCCION                                                    11050030000                    A 0 2 0 20210826 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030010                    CHRISTOFER JONATHAN MARTIN GOMEZ                                                                      11050030000                    A 0 2 0 20210826 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030003                    CAFÉ CENTRO SA DE CV                                                                                  11050030000                    A 0 2 0 20211104 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030008                    CENTRO AUTOEXPRESIVO INFANTIL PRAXIS                                                                  11050030000                    A 0 2 0 20211104 11    1    0 0    0  0 201.01               
+C  11050030004                    CALAKMUL KA ÁN EXPEDITIONS SC                                                                         11050030000                    A 0 2 0 20220225 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030006                    CARLOS EUGENIO PALOMO COLLI                                                                           11050030000                    A 0 2 0 20220307 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030011                    COMERCIALIZADORA DAJOA SA DE CV                                                                       11050030000                    A 0 2 0 20220520 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030015                    CRISTINA MENDEZ VALLADO                                                                               11050030000                    A 0 2 0 20220607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030002                    COMPAÑIA ICIS MEGA SA DE CV                                                                           11050030000                    A 0 2 0 20220805 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030014                    CORPORACION PESQUERA CAMPECHANA SA DE CV                                                              11050030000                    A 0 2 0 20221018 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030016                    CONSERVAS CAMPECHE                                                                                    11050030000                    A 0 2 0 20221228 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030017                    CRISTOBAL GARCIA TUN                                                                                  11050030000                    A 0 2 0 20230112 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030018                    CORAZÓN DEL CARMEN GARCÍA ARIAS                                                                       11050030000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030019                    COMERCIALIZADORA  DE VALOR AGREGADO                                                                   11050030000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030020                    COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL                                                    11050030000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030021                    CASA PASTEL MALECON                                                                                   11050030000                    A 0 2 0 20231009 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030022                    CONSTRUCCIONES URVITEC                                                                                11050030000                    A 0 2 0 20231031 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030023                    CARLA GUADALUPE ALAYOLA VARGAS                                                                        11050030000                    A 0 2 0 20231113 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030024                    CRISTINA AYLIN VAZQUEZ GONZALES                                                                       11050030000                    A 0 2 0 20231113 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030025                    CITLALI ESCOBAR RIOS                                                                                  11050030000                    A 0 2 0 20231208 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030026                    COMERCIOS GASTRONOMICOS E INMOBILIARIOS ARBAT SA D                                                    11050030000                    A 0 2 0 20240322 11    1    0 0    0  0 105                  
+C  11050030027                    COMISIÓN NACIONAL DE AGUA                                                                             11050030000                    A 0 2 0 20240422 11    1    0 0    0  0 105                  
+C  11050030028                    CANEO LUCERO CESAR ANIBAL                                                                             11050030000                    A 0 2 0 20240517 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030029                    CORPORATIVO APLQ SERVICIOS                                                                            11050030000                    A 0 2 0 20240715 11    1    0 0    0  0 105.01               
+C  11050030030                    CLAUDIA CRISTINA OROSCO CEBALLOS                                                                      11050030000                    A 0 2 0 20241009 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030031                    CUBANQUETES Y EVENTOS                                                                                 11050030000                    A 0 2 0 20241017 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030032                    CARLOS SADEK KELLEHER                                                                                 11050030000                    A 0 2 0 20241125 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030033                    CESAR ANIBAL CANEO LUCERO                                                                             11050030000                    A 0 2 0 20241128 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030034                    COMERCIALIZADORA SISTEMAS STONE                                                                       11050030000                    A 0 2 0 20250515 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030035                    CONSORCIO PARA EDIFICACIONES CABUSA                                                                   11050030000                    A 0 2 0 20250515 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030036                    CARLOS DEMETRIO CISNEROS VALDEZ                                                                       11050030000                    A 0 2 0 20250611 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030037                    CREATIVIDAD E INNOVACION ESTRATEGICA SC                                                               11050030000                    A 0 2 0 20251024 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030038                    CASA YATZIL                                                                                           11050030000                    A 0 2 0 20251024 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050030039                    CLAUDIA BUSTAMANTE MARIN                                                                              11050030000                    A 0 2 0 20260608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050040000                    D                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050040002                    DISTRIBUIDORA FARMACEUTICA CALDERON, S.A. DE C.V.                                                     11050040000                    A 0 2 0 20210524 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050040004                    DOS PLAN SA DE CV                                                                                     11050040000                    A 0 2 0 20210524 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050048000                    ERROR PRAXIS                                                                                          11050040000                    A 0 2 0 20210908 11    1    0 0    0  0 105                  
+RF 1105       
+C  11050040003                    DITHER JESÚS AGUILERA CADENA                                                                          11050040000                    A 0 2 0 20220804 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050040001                    DAVID ERNESTO PECH GONZÁLEZ                                                                           11050040000                    A 0 2 0 20221019 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050040005                    DIANA ISEL QUIJANO SANCHEZ                                                                            11050040000                    A 0 2 0 20230607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050040006                    DAVID ERNESTO CANTO CHAY                                                                              11050040000                    A 0 2 0 20231212 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050040007                    DANIELA ESTRADA MALDONADO                                                                             11050040000                    A 0 2 0 20240715 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050040008                    DIEGO ANTONIO MARAÑON SOTRES                                                                          11050040000                    A 0 2 0 20241029 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050040009                    DANIELA ANGELES MARTINEZ                                                                              11050040000                    A 0 2 0 20250502 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050040010                    DANIELLA GABRIELA MUNGUIA GALLARDO                                                                    11050040000                    A 0 2 0 20250515 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050040011                    DIANA VERONICA CONTERAS HERNANDEZ                                                                     11050040000                    A 0 2 0 20251211 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050000                    E                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050050003                    ELIZABETH AYALA BEDOLLA                                                                               11050050000                    A 0 2 0 20210826 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050002                    EL MAR DE RAY SA DE CV                                                                                11050050000                    A 0 2 0 20220804 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050001                    EDUARDO HERNANDEZ TEJEDA                                                                              11050050000                    A 0 2 0 20221019 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050004                    EVENTOS SABE                                                                                          11050050000                    A 0 2 0 20231113 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050005                    EQUIP-SA REFRIGERACION DEL SURESTE                                                                    11050050000                    A 0 2 0 20231208 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050006                    ESCALANTE SOLIS MARCOS ENRIQUE                                                                        11050050000                    A 0 2 0 20240322 11    1    0 0    0  0 105                  
+C  11050050007                    ESCUELA MONTESSORI DE YUCATAN, A.C                                                                    11050050000                    A 0 2 0 20240422 11    1    0 0    0  0 105                  
+C  11050050008                    EMBAJADA DE LOS ESTADOS UNIDOS DE AMERICA                                                             11050050000                    A 0 2 0 20240603 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050009                    ESTHER AGLAE MORALES ORTIZ                                                                            11050050000                    A 0 2 0 20240715 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050010                    ESTRATEGIAS DE LOGISTICA APLICADA LP DEL SURESTE                                                      11050050000                    A 0 2 0 20250114 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050011                    EVA OLIVIA PEREZ GARCIA                                                                               11050050000                    A 0 2 0 20250502 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050012                    ENRIQUE MEDINA REYES                                                                                  11050050000                    A 0 2 0 20250515 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050013                    EDGAR SANTIAGO ROJAS CASTAÑEDA                                                                        11050050000                    A 0 2 0 20250611 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050014                    EMPRESAS POOL SA DE CV                                                                                11050050000                    A 0 2 0 20250930 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050015                    EDGAR RICARDO SOTELO SOLIS                                                                            11050050000                    A 0 2 0 20251030 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050016                    ECONOFLETE TRANSPORTE DE CARGA SA DE CV                                                               11050050000                    A 0 2 0 20251103 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050017                    ELIAS QABAR                                                                                           11050050000                    A 0 2 0 20260602 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050050018                    EDGAR ARCEO BARANDA                                                                                   11050050000                    A 0 2 0 20261015 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050060000                    F                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050060001                    FERNANDO JOAQUIN AVILA LIZARRAGA                                                                      11050060000                    A 0 2 0 20210826 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050060002                    FRANCISCO EMMANUEL RICO CABAÑAS                                                                       11050060000                    A 0 2 0 20231113 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050060003                    FELIPE ALEXANDER CHACON MEDINA                                                                        11050060000                    A 0 2 0 20231211 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050060004                    FRANCISCO JAVIER PEREZ SOLIS                                                                          11050060000                    A 0 2 0 20231211 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050060005                    FRANK PACHECO ALVAREZ                                                                                 11050060000                    A 0 2 0 20240718 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050060006                    FIANZALMON AGENTE DE FIANZAS SA DE CV                                                                 11050060000                    A 0 2 0 20250115 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050060007                    FANNY TOLEDO GUILLERMO                                                                                11050060000                    A 0 2 0 20250515 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050060008                    FELIX ALEXANDER TORRES VERA                                                                           11050060000                    A 0 2 0 20250714 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050060009                    FACER MANTENIMIENTOS S DE R L DE CV                                                                   11050060000                    A 0 2 0 20251212 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050060010                    FERNANDA ESPARZA TORRES                                                                               11050060000                    A 0 2 0 20261015 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070000                    G                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050070003                    GRUPO PARISINA SA DE CV                                                                               11050070000                    A 0 2 0 20210603 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070001                    GRUPO INDUSTRIAL  PARDA                                                                               11050070000                    A 0 2 0 20210826 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070002                    GRUPO KIMBERLEY SA DE CV                                                                              11050070000                    A 0 2 0 20210908 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070004                    GRUPO PATRONIS SA DE CV                                                                               11050070000                    A 0 2 0 20220225 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070005                    GYPSEA ORGANIC SA DE CV                                                                               11050070000                    A 0 2 0 20220804 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070006                    GEMMA RUIZ ESPINOSA                                                                                   11050070000                    A 0 2 0 20221129 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070007                    GLOBAL MEDICAL SERVICES S DE RL DE CV                                                                 11050070000                    A 0 2 0 20230523 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070008                    GABRIELA SOLIS POLANCO                                                                                11050070000                    A 0 2 0 20230523 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070009                    GRUPO DE ESTUDIOS CLINICOS S&N                                                                        11050070000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070010                    GABRIELA CATALINA GAMBOA CEN                                                                          11050070000                    A 0 2 0 20231009 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070011                    GEORGINA PATRICIA SAADE MANRIQUE                                                                      11050070000                    A 0 2 0 20231113 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070012                    GLORIA CECILIA ROJAS BUSTAMANTE                                                                       11050070000                    A 0 2 0 20231201 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070013                    GENERACION ELECTRICA COAL                                                                             11050070000                    A 0 2 0 20231212 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070014                    GUADALUPE DEL CARMEN COCOM MAS                                                                        11050070000                    A 0 2 0 20240108 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070015                    GRUPO AUTOMOTRIZ MAYORISTA                                                                            11050070000                    A 0 2 0 20240322 11    1    0 0    0  0 105                  
+C  11050070016                    GARCIA  GAYAGA MIGUEL                                                                                 11050070000                    A 0 2 0 20240422 11    1    0 0    0  0 105                  
+C  11050070017                    GRUPO DESARROLLADOR CAS DEL SURESTE, S.A                                                              11050070000                    A 0 2 0 20240422 11    1    0 0    0  0 105                  
+C  11050070018                    GLOBAL CLEAN DEL SURESTE                                                                              11050070000                    A 0 2 0 20240517 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070019                    GORDILLO CAMACHO JOSE ANTONIO                                                                         11050070000                    A 0 2 0 20240517 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070020                    GONGORA PERERA RODRIGO DE JESUS                                                                       11050070000                    A 0 2 0 20240523 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070021                    GRUPO MEDICO YUCATAN                                                                                  11050070000                    A 0 2 0 20240523 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070022                    GUILLERMO ANTONIO VAQUERO RAMIREZ                                                                     11050070000                    A 0 2 0 20240718 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070023                    GASPAR ADOLFO SALGADO AGUILAR                                                                         11050070000                    A 0 2 0 20241029 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070024                    GUADALUPE CANDELARIO ZUMARRAGA LOEZA                                                                  11050070000                    A 0 2 0 20250115 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070025                    GRUPO PVDD PROJECTS S.A. DE C.V.                                                                      11050070000                    A 0 2 0 20250326 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070026                    GUILLERMO IVAN LARA TOLEDANO                                                                          11050070000                    A 0 2 0 20251030 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070027                    GESTION JLL SA DE CV                                                                                  11050070000                    A 0 2 0 20251212 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050070028                    GRUPO PORTILLO, AGENTE DE SEGUROS                                                                     11050070000                    A 0 2 0 20260608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050080000                    H                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050080001                    HACIENDA CHAKKA COMERCIALIZADORA DE ALIMENTOS SA D                                                    11050080000                    A 0 2 0 20220805 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050080002                    HELLEN SUGEI GOMEZ ESQUIVEL                                                                           11050080000                    A 0 2 0 20230112 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050080003                    HECTOR MANUEL SOLIS AVILA                                                                             11050080000                    A 0 2 0 20230112 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050080004                    HERRAJES GOMEZ SUMINISTROS E INSTALACION                                                              11050080000                    A 0 2 0 20231031 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050080005                    HUMBERTO LUIS GUARIN ELGUEDO                                                                          11050080000                    A 0 2 0 20240517 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050080006                    HERRAJES DEL CARIBE                                                                                   11050080000                    A 0 2 0 20251024 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050080007                    HILARIA ACUÑA REQUENA                                                                                 11050080000                    A 0 2 0 20260129 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050080008                    HUMBERTO MANRIQUE REYNOSO                                                                             11050080000                    A 0 2 0 20260504 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050090000                    I                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050090002                    INDEPRO DEVELOPMENTS S.A. DE C.V.                                                                     11050090000                    A 0 2 0 20210524 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050090004                    INTERNATIONAL MONTESORRI MERIDA SRL DE CV                                                             11050090000                    A 0 2 0 20210826 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050090001                    IGNACIO DAVID BAUTISTA PEREIRA                                                                        11050090000                    A 0 2 0 20211104 11    1    0 0    0  0 201.01               
+C  11050090003                    INSTITUTO DE INFORMACION ESTADISTICA, GEOGRAFICA                                                      11050090000                    A 0 2 0 20220420 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050090005                    ILEANA AGUILAR CERVANTES                                                                              11050090000                    A 0 2 0 20230607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050090006                    IMPULSORA YOBAIN                                                                                      11050090000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050090007                    ISABEL PELAEZ MEDINA                                                                                  11050090000                    A 0 2 0 20240531 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050090008                    INMOBILARIA MANNACH                                                                                   11050090000                    A 0 2 0 20240531 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050090009                    INGENIERIA Y CONSTRUCCION ESPECIALIZADA                                                               11050090000                    A 0 2 0 20241017 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050090010                    INSTITUTO DE CULTURA Y ARTES DEL ESTADO                                                               11050090000                    A 0 2 0 20241128 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050090011                    ILEANA MARTIN SANCHEZ GAMA                                                                            11050090000                    A 0 2 0 20241205 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050090012                    INDUSTRIAS Y ACEROS MEDINA SA DE CV                                                                   11050090000                    A 0 2 0 20251212 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050090013                    ISAAC PEREZ NIÑO                                                                                      11050090000                    A 0 2 0 20260109 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050090014                    INSTITUTO DEL BUEN COMER Y BEBER                                                                      11050090000                    A 0 2 0 20260602 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100000                    J                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050100006                    JOSE M BARROSO, BARROSO SA DE CV                                                                      11050100000                    A 0 2 0 20210826 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100005                    JOSE HUMBERTO ARGAEZ GUTIERREZ                                                                        11050100000                    A 0 2 0 20210908 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100003                    JESUS AGUSTIN LINARES SANCHEZ                                                                         11050100000                    A 0 2 0 20211104 11    1    0 0    0  0 201.01               
+C  11050100002                    JAIME JACOB PÁDILLA ÁVALOS                                                                            11050100000                    A 0 2 0 20220607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100004                    JORGE ALEJANDRO GRACIA PECH                                                                           11050100000                    A 0 2 0 20220805 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100007                    JOSE MARIA PINO CASANOVA                                                                              11050100000                    A 0 2 0 20221005 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100008                    JOSE ANGEL GARCIA VEGA                                                                                11050100000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100009                    JOSE MANUEL AVILES LOPEZ                                                                              11050100000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100010                    JOSE ALONSO NOVELO MENDOZA                                                                            11050100000                    A 0 2 0 20231009 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100011                    JUAN PABLO HERNANDEZ ZORRILLA                                                                         11050100000                    A 0 2 0 20231009 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100012                    JUAN CARLOS REBOLLO MORALES                                                                           11050100000                    A 0 2 0 20231113 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100013                    JULIETA MENDOZA RAMIREZ                                                                               11050100000                    A 0 2 0 20231204 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100014                    JOSE ABRAHAM TERRAZAS PEREZ                                                                           11050100000                    A 0 2 0 20231212 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100015                    JRM DISEÑOS E INGENIERIA DE PORYECTOS                                                                 11050100000                    A 0 2 0 20240108 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100016                    JOSE JOAQUIN PALMA RODRIGUEZ                                                                          11050100000                    A 0 2 0 20240117 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100017                    JPO Y ASOCIADOS S.A DE CV                                                                             11050100000                    A 0 2 0 20240322 11    1    0 0    0  0 105                  
+C  11050100018                    JOSE ARMANDO DE JESUS CEBALLOS CHAVEZ                                                                 11050100000                    A 0 2 0 20240531 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100019                    JUAN BERNARDO JASSO MORALES                                                                           11050100000                    A 0 2 0 20240603 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100150                    ANA KAREN PUC MARTNEZ                                                                                 11050100000                    A 0 2 0 20240715 11    1    0 0    0  0 105.01               
+C  11050100020                    JOSE OMAR ELJURE FAJARDO                                                                              11050100000                    A 0 2 0 20240715 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100021                    JOSE PAZ LORETO VALDEZ                                                                                11050100000                    A 0 2 0 20241009 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100151                    JOSE JESUS CONTRERAS GUTIERREZ                                                                        11050100000                    A 0 2 0 20241017 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100152                    JUAN JOSE MOTA RAMIREZ                                                                                11050100000                    A 0 2 0 20250502 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100153                    JOSE MANUEL MORALES ESPAÑA                                                                            11050100000                    A 0 2 0 20250502 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100022                    JOSE REMEDIOS CORTES CARDENAS                                                                         11050100000                    A 0 2 0 20250611 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100023                    JORGE ALBERTO BARRIOS LUEVANO                                                                         11050100000                    A 0 2 0 20250611 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100024                    JOSE ROBERTO AGUILAR JIMENEZ                                                                          11050100000                    A 0 4 0 20250620 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100154                    JULIO SERGIO MOLINA FONSECA                                                                           11050100000                    A 0 2 0 20250714 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100025                    JAZEL ADRIANA MORALES SANCHEZ                                                                         11050100000                    A 0 2 0 20260129 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100155                    JOSE LUIS GONZALEZ GARCIA                                                                             11050100000                    A 0 2 0 20260504 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100026                    JORGE ISRAEL CAMPOS MALDONADO                                                                         11050100000                    A 0 2 0 20260602 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100027                    JIMENA SOSA MONFORTE                                                                                  11050100000                    A 0 2 0 20260608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100055                    JOSE ALBERTO MENDEZ VILLALOBOS                                                                        11050100000                    A 0 2 0 20261015 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050100156                    JORGE Y NICOLAS CAFETERIAS                                                                            11050100000                    A 0 2 0 20261015 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050110000                    K                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050110002                    KOSS METAL S.A. DE C.V.                                                                               11050110000                    A 0 2 0 20210524 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050110001                    KAMBUL.S.C.                                                                                           11050110000                    A 0 2 0 20210603 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050110003                    KAANBAL SA DE CV                                                                                      11050110000                    A 0 2 0 20211104 11    1    0 0    0  0 201.01               
+C  11050110005                    KARINA ESPINOSA LOPEZ                                                                                 11050110000                    A 0 2 0 20211221 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050110007                    KORIANDER S. DE R.L. DE C.V.                                                                          11050110000                    A 0 2 0 20220420 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050110004                    KAJULE COMERCIALIZADORA Y SUMINISTRO                                                                  11050110000                    A 0 2 0 20220520 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050110006                    KORIANDER S DE R.L DE C.V.                                                                            11050110000                    A 0 2 0 20220607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050110008                    KEVIN OCIEL HERNANDEZ VALENCIA                                                                        11050110000                    A 0 2 0 20231009 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050110009                    KARLA ALEJANDRA GONZALEZ OROZCO                                                                       11050110000                    A 0 2 0 20240517 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050110010                    KARLA ELIZABETH ANGULO MORENO                                                                         11050110000                    A 0 2 0 20250515 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050110011                    KIMBERLY SHAY KOENING                                                                                 11050110000                    A 0 2 0 20260109 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050110012                    KARLA DANIELA CHAVEZ ALCOCER                                                                          11050110000                    A 0 2 0 20260122 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120000                    L                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050120004                    LUCIA CARRASCO SCHERER                                                                                11050120000                    A 0 2 0 20220225 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120001                    LA TEXANA FAMILY SAS DE CV                                                                            11050120000                    A 0 2 0 20220307 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120003                    LOURDES CANTA VADILLO SAENZ                                                                           11050120000                    A 0 2 0 20220607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120002                    LILIAN DEL CARMEN GONZALES ESPINOSA                                                                   11050120000                    A 0 2 0 20220719 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120005                    LUISA FERNANDO MORO ISLAS                                                                             11050120000                    A 0 2 0 20221129 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120006                    LUIS FELIPE BUENFIL CASTILLO                                                                          11050120000                    A 0 2 0 20221228 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120007                    LABORATORIO OPTICO DUARTE                                                                             11050120000                    A 0 2 0 20230112 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120008                    LIDIA NELLY SOLIS HERRERA                                                                             11050120000                    A 0 2 0 20230523 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120009                    LUIS ADRIAN BUENFIL SOBERANIS                                                                         11050120000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120010                    LA TRATTO                                                                                             11050120000                    A 0 2 0 20231205 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120011                    LUISA ENRIQUETA HERMANDEZ                                                                             11050120000                    A 0 2 0 20240119 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120012                    LUIS FELIPE HUCHIM PECH                                                                               11050120000                    A 0 2 0 20240119 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120013                    LINDA SUSANNE FINKEL                                                                                  11050120000                    A 0 2 0 20241017 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120014                    LIGIA PAOLA ESTRADA MALDONADO                                                                         11050120000                    A 0 2 0 20241029 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120015                    LUIS ANGEL MARTINEZ FLORES                                                                            11050120000                    A 0 2 0 20241126 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120016                    LUIS MIGUEL ESCOBAR COMPARAN                                                                          11050120000                    A 0 2 0 20241205 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120017                    LIA ALEJANDRINA DE JESUS GONZALEZ LOPE                                                                11050120000                    A 0 2 0 20250515 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120018                    LA BAJA NORTE ES LA 22 SA DE CV                                                                       11050120000                    A 0 2 0 20250714 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120019                    LUCIA GARCIA SANCHEZ                                                                                  11050120000                    A 0 2 0 20250930 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120020                    LAURA PATRICIA ESTRADA                                                                                11050120000                    A 0 2 0 20251024 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120021                    LOREN ANGELA BURR MURO                                                                                11050120000                    A 0 2 0 20251024 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050120022                    LUIS ALFREDO SORIANO OSORIO                                                                           11050120000                    A 0 2 0 20260109 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130000                    M                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050130010                    MYRNA SOLIS AVILA                                                                                     11050130000                    A 0 2 0 20210524 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130009                    MUSIC CLUB INTERNACIONAL                                                                              11050130000                    A 0 2 0 20210524 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130001                    MACER FOOD SERVICE                                                                                    11050130000                    A 0 2 0 20210603 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130004                    MARIO ALBERTO CANCHE CANUL                                                                            11050130000                    A 0 2 0 20210826 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130006                    MEM TRADE AND LOGISTIC                                                                                11050130000                    A 0 2 0 20211104 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130003                    MARIA TERESA FERRAEZ PUC                                                                              11050130000                    A 0 2 0 20220420 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130002                    MARGARITA ROSARIO DE FATIMA RODRIGUEZ HERRERA                                                         11050130000                    A 0 2 0 20220420 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130007                    MONICA CERDA SUAREZ                                                                                   11050130000                    A 0 2 0 20220520 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130005                    MCKILLOP MANUFACTURING SA DE CV                                                                       11050130000                    A 0 2 0 20220719 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130008                    MRC RELACIONES PUBLICAS SA DE CV                                                                      11050130000                    A 0 2 0 20221005 11    1    0 0    0  0 105                  
+RF 1105       
+C  11050130011                    MARCAS NESTLE SA DE CV                                                                                11050130000                    A 0 2 0 20221129 11    1    0 0    0  0 105                  
+RF 1105       
+C  11050130012                    MIGUEL ANGEL KURI HERNANDEZ                                                                           11050130000                    A 0 2 0 20221227 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130013                    MONICA PATRICIA CEBALLOS ALEJANDRE                                                                    11050130000                    A 0 2 0 20221228 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130014                    MAJAN DE MEXICO                                                                                       11050130000                    A 0 2 0 20230112 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130015                    MER INTERNATIONAL SA DE CV                                                                            11050130000                    A 0 2 0 20230523 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130016                    MECARAPE SA DE CV                                                                                     11050130000                    A 0 2 0 20230607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130017                    MARIA GUADALUPE SOLIS FIGUEROA                                                                        11050130000                    A 0 2 0 20230607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130018                    MIGUEL ANGEL VALDIVIA TAPIA                                                                           11050130000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130019                    MARTHS CECILIA LEYVA                                                                                  11050130000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130020                    MARIBEL FLORES LEON                                                                                   11050130000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130021                    MANRIQUE DE DIOS LUNA                                                                                 11050130000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130022                    MURENA EDIFICACIONES                                                                                  11050130000                    A 0 2 0 20231031 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130023                    MAFE DISTRIBUCIONES                                                                                   11050130000                    A 0 2 0 20231113 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130024                    MANREZ DESARROLLO S.A DE C.V                                                                          11050130000                    A 0 2 0 20231201 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130025                    MP RESIDENCIAL Y COMERCIAL                                                                            11050130000                    A 0 2 0 20231212 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130026                    MEXLAM CONCEPTOS                                                                                      11050130000                    A 0 2 0 20240119 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130027                    MONSERRAT, S.A DE C.V                                                                                 11050130000                    A 0 2 0 20240422 11    1    0 0    0  0 105                  
+C  11050130028                    MARCOS ENRIQUE ESCALANTE ORTIZ                                                                        11050130000                    A 0 2 0 20240531 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130029                    MARTIN LOPEZ LOPEZ                                                                                    11050130000                    A 0 2 0 20240718 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130030                    MANUEL ENRIQUE ADAM MEDINA                                                                            11050130000                    A 0 2 0 20240718 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130031                    MM COCINAS INTEGRALES                                                                                 11050130000                    A 0 2 0 20241009 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130032                    MIGUEL GARCIA GAYAGA                                                                                  11050130000                    A 0 2 0 20241009 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130033                    MARIA JOSE BARRERA SANSORES                                                                           11050130000                    A 0 2 0 20241205 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130034                    MILTON AMBROSE MEZETA LOPEZ                                                                           11050130000                    A 0 2 0 20250114 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130035                    MANTENIMIENTO Y AUTOMATIZACION INTEGRAL SA DE CV                                                      11050130000                    A 0 2 0 20250114 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130036                    MARIBEL DEL SOCORRO AVILA CASTAÑON                                                                    11050130000                    A 0 2 0 20250502 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130037                    MARTHA GEORGINA RODRIGUEZ CASTILLO                                                                    11050130000                    A 0 2 0 20250515 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130038                    MRI DEL MAYAB S DE R L DE C V                                                                         11050130000                    A 0 2 0 20250611 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130039                    MIRALVALLE SOLUTIONS SA DE CV                                                                         11050130000                    A 0 2 0 20250620 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130040                    MIDSUR                                                                                                11050130000                    A 0 2 0 20251030 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130041                    MILENA ZULLAY GUTIERREZ MARTINEZ                                                                      11050130000                    A 0 2 0 20251212 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130042                    MARIA DEL SOCORRO CANTO ALBERTOS                                                                      11050130000                    A 0 2 0 20260109 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130043                    MARTHA INES GONGORA ROSADO                                                                            11050130000                    A 0 2 0 20260504 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050130044                    MA CATALINA BARAJAS                                                                                   11050130000                    A 0 2 0 20261014 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050140000                    N                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050146000                    MIGUEL DANIEL BEDOLLA HUERTA                                                                          11050140000                    A 0 2 0 20220307 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050140001                    NADXIELI REYES SERPA                                                                                  11050140000                    A 0 2 0 20230613 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050140002                    NOUVA TEK                                                                                             11050140000                    A 0 2 0 20231009 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050140003                    NEGOCIOS Y ENSAMBLE                                                                                   11050140000                    A 0 2 0 20240517 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050140004                    NOU RETAIL                                                                                            11050140000                    A 0 2 0 20240517 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050140005                    NESTOR IVAN CASTRO TRUJANO                                                                            11050140000                    A 0 2 0 20240718 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050140006                    NILTON JOAO PEREZ SANCHEZ                                                                             11050140000                    A 0 2 0 20241009 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050150000                    O                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050150002                    ORGANIZACIÓN EXPERIMENTADA S.A.  DE C.V.                                                              11050150000                    A 0 2 0 20220607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050150001                    OPERADORA TACO PLAYA CAFE SA DE CV                                                                    11050150000                    A 0 2 0 20221019 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050150003                    OSCAR ABIMAEL GONZALEZ CASTILLO                                                                       11050150000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050150004                    ORTIZ PEREZ DIANA ELIZABETH                                                                           11050150000                    A 0 2 0 20240517 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050150005                    OPERADORA CICSA SA DE CV                                                                              11050150000                    A 0 2 0 20241126 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160000                    P                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050160013                    PROTECCION Y TELECOMUNICACIONES DEL GOLFO S.A. DE                                                     11050160000                    A 0 2 0 20210524 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160008                    PETRONIO AURELIO ANTONIO VELAZQUEZ PACHECO                                                            11050160000                    A 0 2 0 20210908 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160011                    PODER FLUIDO SA DE CV                                                                                 11050160000                    A 0 2 0 20211104 11    1    0 0    0  0 201.01               
+C  11050160002                    PENINSULA STITCHING SAS DE CV                                                                         11050160000                    A 0 2 0 20211221 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160010                    PODER EJECUTIVO DEL ESTADO DE CAMPECHE                                                                11050160000                    A 0 2 0 20220426 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160006                    PESQUERA MARINA DEL GOLFO SA DE CV                                                                    11050160000                    A 0 2 0 20220520 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160005                    PESQUERA MARINA COMERCIAL SA DE CV                                                                    11050160000                    A 0 2 0 20220520 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160001                    PAOLA CASTRO OLIVAS                                                                                   11050160000                    A 0 2 0 20220520 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160012                    PROF. EN EQPOS, SVICIOS Y SPRTE INDSTAL S DE RL.                                                      11050160000                    A 0 2 0 20220607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160014                    PUBLICO EN GENERAL                                                                                    11050160000                    A 0 2 0 20220607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160007                    PESQUERA MEXUSA, S.A. DE C.V                                                                          11050160000                    A 0 2 0 20220607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160009                    PGOSA SA DE CV                                                                                        11050160000                    A 0 2 0 20221012 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160004                    PESQUERA COMERCIAL DE ALTURA DE MEXICO SA DE CV                                                       11050160000                    A 0 2 0 20221018 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160003                    PESCA MARINA COMERCIAL SA DE CV                                                                       11050160000                    A 0 2 0 20221018 11    1    0 0    0  0 105                  
+RF 1105       
+C  11050160015                    PROVEEDORA CAMPECHANA AZEL SA DE CV                                                                   11050160000                    A 0 2 0 20221228 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160016                    PORTEADORA DE BIENES Y SERVICIOS SA DE CV                                                             11050160000                    A 0 2 0 20230607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160017                    POR GRUPO CULINARIO                                                                                   11050160000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160018                    PORFIRIOS PUERTO VALLARTA                                                                             11050160000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160019                    POLIESTIRENOS DEL SURESTE                                                                             11050160000                    A 0 2 0 20241029 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160020                    PROVEEDORA MEXICANA DE MATERIALES SA DE CV                                                            11050160000                    A 0 2 0 20241126 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160021                    PARAISO BORBOLLA                                                                                      11050160000                    A 0 2 0 20250515 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160022                    PRULOPERADORES                                                                                        11050160000                    A 0 2 0 20260602 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050160023                    PRITZKA                                                                                               11050160000                    A 0 2 0 20261014 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050170000                    Q                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180000                    R                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050180003                    RESTAURANTES   TROTTERS SA DE CV                                                                      11050180000                    A 0 2 0 20211104 11    1    0 0    0  0 201.01               
+C  11050180006                    ROGER EDUARDO CONCHA HEREDIA                                                                          11050180000                    A 0 2 0 20211221 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180005                    RICARDO JOSE ORTEGA VARGAZ                                                                            11050180000                    A 0 2 0 20220520 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180004                    RICARDO ARCEO BAEZA                                                                                   11050180000                    A 0 2 0 20220607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180001                    RAFAEL MARTINEZ HERRERA MORO                                                                          11050180000                    A 0 2 0 20220607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180002                    REGINA ALEJANDRA ESCALANTE GALAZ                                                                      11050180000                    A 0 2 0 20221019 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180007                    ROSSANA ABIGAIL CITUK HERMIDA                                                                         11050180000                    A 0 2 0 20230523 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180008                    RESTAURANTES ESPECTACULARES SA DE CV                                                                  11050180000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180009                    ROSALIA MARTINEZ HERNANDEZ                                                                            11050180000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180010                    ROSA MARÍA GONZALEZ HERNANDEZ                                                                         11050180000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180011                    RICARDO IZMAEL PADILLA                                                                                11050180000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180012                    RAYMED MEDICOS                                                                                        11050180000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180013                    RED DE SERVICIOS MARGUZ                                                                               11050180000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180014                    ROBERTO MARTÍNEZ ORDOÑEZ                                                                              11050180000                    A 0 2 0 20240422 11    1    0 0    0  0 105                  
+C  11050180015                    ROSA ESTHER ORTIZ GARCIA                                                                              11050180000                    A 0 2 0 20240718 11    1    0 0    0  0 105.01               
+C  11050180016                    ROSA GUADALUPE MANRIQUE SANTANA                                                                       11050180000                    A 0 2 0 20241009 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180017                    ROS FERRER ASOCIADOS                                                                                  11050180000                    A 0 2 0 20241009 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180018                    ROLEO DISEÑOS Y EDIFICACIONES                                                                         11050180000                    A 0 2 0 20241205 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180019                    REVOLTA TRANSPORTES                                                                                   11050180000                    A 0 2 0 20250620 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050180020                    REVOLTECH ENERGY S A  PROMOTORA DE INVERSION DE CV                                                    11050180000                    A 0 2 0 20251212 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190000                    S                                                                                                     11050000000                    A 0 2 0 20150806 11    1    0 0    0  0 105.01               
+C  11050190005                    SOLUCIONES BIODEGRADABLES                                                                             11050190000                    A 0 2 0 20210312 11    1    0 0    0  0 105                  
+RF 1105       
+C  11050190003                    SERVICIOS ELECTROMECANICOS HADES                                                                      11050190000                    A 0 2 0 20210603 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190006                    SOLUCIONES EN IMAGEN Y SOPORTE  DE VIDA S DE RL DE                                                    11050190000                    A 0 2 0 20210908 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190001                    SERVICIO DENTAL DE LA PENINSULA S.C.P.                                                                11050190000                    A 0 2 0 20220307 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190002                    SERVICIOS CORPORATIVOS VERTUM SAS DE CV                                                               11050190000                    A 0 2 0 20220307 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190004                    SISTEMAS  PROYECTOS Y VIVIENDAS SA DE CV                                                              11050190000                    A 0 2 0 20220307 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190007                    SERVICIOS INNOVADORES DE SALUD Y FARMACE                                                              11050190000                    A 0 2 0 20231204 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190008                    SEGURIDAD PATRIMONIAL, FISCAL Y LEGAL                                                                 11050190000                    A 0 2 0 20231212 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190009                    SERVICIOS MEDICOS YUCATAN                                                                             11050190000                    A 0 2 0 20240119 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190010                    SOFIA OCHOA QUINTERO                                                                                  11050190000                    A 0 2 0 20240603 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190011                    SHANTAL DORANTES GUTIERREZ ZAMORA                                                                     11050190000                    A 0 2 0 20240718 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190012                    SUSHIMILCO SA DE CV                                                                                   11050190000                    A 0 2 0 20250515 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190013                    SUSANA PEREZ LINARES                                                                                  11050190000                    A 0 2 0 20251030 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190014                    SERVICIOS JURIDICOS Y NOTARIALES DE CAMPECHE                                                          11050190000                    A 0 2 0 20260129 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190015                    SERVI LIMPIA                                                                                          11050190000                    A 0 2 0 20260608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190016                    SECRETARIA DE DESARROLLO AGRARIO                                                                      11050190000                    A 0 2 0 20260608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050190017                    SHYRLEY SUHEYDI CATZIN ROSADO                                                                         11050190000                    A 0 2 0 20261015 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050200000                    T                                                                                                     11050000000                    A 0 2 0 20170221 11    1    0 0    0  0 105                  
+RF 1105       
+C  11050200003                    TINNOVAST SA DE CV                                                                                    11050200000                    A 0 2 0 20210603 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050200001                    TECHEMET S.A. DE C.V.                                                                                 11050200000                    A 0 2 0 20210826 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050200002                    TERESITA DE JESUS DELGADO ZETINA                                                                      11050200000                    A 0 2 0 20220804 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050200004                    TRIPLAY DE CAMPECHE                                                                                   11050200000                    A 0 2 0 20230607 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050200005                    TRANSPORTES JULIAN DE OBREGON                                                                         11050200000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050200006                    TRANSPORTADORA B FAST                                                                                 11050200000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050200007                    TALLERES MECANICA TOTAL SA DE CV                                                                      11050200000                    A 0 2 0 20250326 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050200008                    THELMA DIANNE VARELA CETINA                                                                           11050200000                    A 0 2 0 20251024 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050210000                    U                                                                                                     11050000000                    A 0 2 0 20170221 11    1    0 0    0  0 105                  
+RF 1105       
+C  11050210001                    UNIVERSIDAD AUTONOMA DE CAMPECHE                                                                      11050210000                    A 0 2 0 20210826 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050210002                    URUS SURESTE                                                                                          11050210000                    A 0 2 0 20231031 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050220000                    V                                                                                                     11050000000                    A 0 2 0 20170221 11    1    0 0    0  0 105                  
+RF 1105       
+C  11050220002                    VIRIDIANA BONILLA MAZA                                                                                11050220000                    A 0 2 0 20220307 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050220003                    VERXIM DE MEXICO                                                                                      11050220000                    A 0 2 0 20220719 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050220001                    VARGAS CASTILLO ALEJANDRO                                                                             11050220000                    A 0 2 0 20221019 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050220004                    VICTORIA GRACIELLA RICALDE MADERA                                                                     11050220000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050220005                    VIANEY LECHUGA SUAREZ                                                                                 11050220000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050220006                    VALURBA  DESARROLLADORA                                                                               11050220000                    A 0 2 0 20230608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050220007                    VERIFICARE INGENIERIA SUSTENTABLE                                                                     11050220000                    A 0 2 0 20240603 11    1    0 0    0  0 105.01               
+C  11050220008                    VERONICA COPADO CORNEJO                                                                               11050220000                    A 0 2 0 20250714 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050220009                    VIOLETA DENIS CARRILLO LOPEZ                                                                          11050220000                    A 0 2 0 20251024 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050220010                    VICTOR HONORIO OLIVARES ALVAREZ                                                                       11050220000                    A 0 2 0 20260608 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050230000                    W                                                                                                     11050000000                    A 0 2 0 20170221 11    1    0 0    0  0 105                  
+RF 1105       
+C  11050230001                    WILLIAM GREGORIO UICAB TEPAL                                                                          11050230000                    A 0 2 0 20211104 11    1    0 0    0  0 201.01               
+C  11050230002                    WILBERTH GASPAR VARGUEZ BALAM                                                                         11050230000                    A 0 2 0 20221125 11    1    0 0    0  0 105                  
+RF 1105       
+C  11050230003                    WILBERTH ARMANDO SANCHEZ ENRIQUEZ                                                                     11050230000                    A 0 2 0 20231113 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050230004                    WILBERTH DE JESUS ZEL RODRIGUEZ                                                                       11050230000                    A 0 2 0 20251024 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050240000                    X                                                                                                     11050000000                    A 0 2 0 20170221 11    1    0 0    0  0 105                  
+RF 1105       
+C  11050250000                    Y                                                                                                     11050000000                    A 0 2 0 20170221 11    1    0 0    0  0 105                  
+RF 1105       
+C  11050250001                    YANNIN SALLY VILLEGAS FLORES                                                                          11050250000                    A 0 2 0 20241017 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050250002                    YSAMAR LIBERTAD PINO                                                                                  11050250000                    A 0 2 0 20241017 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050250003                    YOLANDA DE JESUS ALVARADO CASTILLO                                                                    11050250000                    A 0 2 0 20250326 11    1    0 0    0  0 105.01               
+RF 1105.03    
+C  11050260000                    Z                                                                                                     11050000000                    A 0 2 0 20170221 11    1    0 0    0  0 105                  
+RF 1105       
+C  11050260001                    ZAZIL GUADALUPE ARCINIEGA ROMERO                                                                      11050260000                    A 0 2 0 20231113 11    1    0 0    0  0 000                  
+C  11060000000                    DEUDORES DIVERSOS                                                                                     00000000000                    A 0 1 0 20150806 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060010000                    A                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060010001                    AVILA AVILA ALEJANDRA                                                                                 11060010000                    A 0 2 0 20250207 11    1    0 0    0  0 107                  
+C  11060010002                    AVILA ANA                                                                                             11060010000                    A 0 2 0 20250408 11    1    0 0    0  0 107                  
+C  11060020000                    B                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060030000                    C                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060040000                    D                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060050000                    E                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060060000                    F                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060070000                    G                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060080000                    H                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060090000                    I                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+C  11060100000                    J                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060110000                    K                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060120000                    L                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060130000                    M                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060140000                    N                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060150000                    O                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060160000                    P                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060170000                    Q                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060180000                    R                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060190000                    S                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060200000                    T                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060210000                    U                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060220000                    V                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060230000                    W                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060240000                    X                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060250000                    Y                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11060260000                    Z                                                                                                     11060000000                    A 0 2 0 20200506 11    1    0 0    0  0 107                  
+RF 1107       
+C  11070000000                    IVA ACREDITABLE PAGADO                                                                                00000000000                    A 0 1 0 20150806 11    1    0 0    0  0 118.01               
+RF 1103.01    
+C  11070010000                    IVA ACREDITABLE PAGADO                                                                                11070000000                    A 0 2 0 20190701 11    1    0 0    0  0 118.01               
+RF 1103.01    
+C  11080000000                    IVA ACREDITABLE NO PAGADO                                                                             00000000000                    A 0 1 0 20150806 11    1    0 0    0  0 213.01               
+C  11080010000                    IVA ACREDITABLE NO PAGADO                                                                             11080000000                    A 0 2 0 20190701 11    1    0 0    0  0 213.01               
+C  11110000000                    SUBSIDIO AL EMPLEO                                                                                    00000000000                    A 0 1 0 20150806 11    1    0 0    0  0 113.06               
+RF 1103.01    
+C  11110010000                    SUBSIDIO AL EMPLEO                                                                                    11110000000                    A 0 2 0 20190701 11    1    0 0    0  0 113.06               
+RF 1103.01    
+C  12040000000                    MOBILIARIO Y EQUIPO DE OFICINA                                                                        00000000000                    A 0 1 0 20150806 11    1    0 0    0  0 155                  
+RF 1201       
+C  12041000000                    LOCKER METALICO                                                                                       12040000000                    A 0 2 0 20210222 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12042000000                    ALCATEL 3G 5006G 3C NEGRO                                                                             12040000000                    A 0 2 0 20210222 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12043000000                    EQUIPO DE TELEFONIA ALCATEL                                                                           12040000000                    A 0 2 0 20210222 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12044000000                    IMPRESORA HP DESKJET                                                                                  12040000000                    A 0 2 0 20210302 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12045000000                    ESCRITORIO CRISTAL TEMPLADO                                                                           12040000000                    A 0 2 0 20210618 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12046000000                    SILLA  PARA OFICINA                                                                                   12040000000                    A 0 2 0 20210618 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12047000000                    ARCHIVERO MOVIL                                                                                       12040000000                    A 0 2 0 20210618 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12048000000                    IMPRESORA MULTIFUNCIONAL EPSON ECOTANK L3210                                                          12040000000                    A 0 2 0 20240123 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12049000000                    IMPRESORA XEROX B225 BLANCA                                                                           12040000000                    A 0 2 0 20240326 11    1    0 0    0  0 156                  
+C  12040010000                    GABINETE GETTTECH 6CM-ASGX1-OIWH                                                                      12040000000                    A 0 2 0 20240614 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040020000                    SILLA 1                                                                                               12040000000                    A 0 2 0 20240703 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040030000                    MESA 1                                                                                                12040000000                    A 0 2 0 20240703 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040040000                    ESCRITORIO 1                                                                                          12040000000                    A 0 2 0 20240703 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040050000                    SILLA PARA OFICINA 2                                                                                  12040000000                    A 0 2 0 20240709 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040060000                    SILLA PARA OFICINA 3                                                                                  12040000000                    A 0 2 0 20240710 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040070000                    SILLA EJECUTIVA 1                                                                                     12040000000                    A 0 2 0 20240715 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040080000                    ESCRITORIO PLEGABLE MODULAR                                                                           12040000000                    A 0 2 0 20240716 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040090000                    SILLA EJECUTIVA 2                                                                                     12040000000                    A 0 2 0 20240716 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040100000                    SILLA EJECUTIVA 3                                                                                     12040000000                    A 0 2 0 20240716 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040110000                    LOCKER METALICO 2                                                                                     12040000000                    A 0 2 0 20240718 11    1    0 0    0  0 155.01               
+C  12040120000                    ESCRITORIO EJECUTIVO                                                                                  12040000000                    A 0 2 0 20240718 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040130000                    ESCRITORIO DE MADERA CON CAJONERAS                                                                    12040000000                    A 0 2 0 20241031 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040140000                    SILLA EJECUTIVA 4                                                                                     12040000000                    A 0 2 0 20241119 11    1    0 0    0  0 155                  
+C  12040150000                    FRIGOBAR CONTINENT                                                                                    12040000000                    A 0 2 0 20241120 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040160000                    ARCHIVERO CON ENTREPAÑOS                                                                              12040000000                    A 0 2 0 20241127 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040170000                    REFRIGERADOR HISENSE                                                                                  12040000000                    A 0 2 0 20250508 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040180000                    PERSIANAS ENRROLLABLES                                                                                12040000000                    A 0 2 0 20250523 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040190000                    LUMINARIO TIPO C                                                                                      12040000000                    A 0 2 0 20250623 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040200000                    ESCRITORIO DE OFICINA 60" x 24"                                                                       12040000000                    A 0 2 0 20260211 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040210000                    ESCRITORIO DE OFICINA CON SILLA                                                                       12040000000                    A 0 2 0 20260211 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040220000                    SILLA EJECUTIVA E                                                                                     12040000000                    A 0 2 0 20260507 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040230000                    ARCHIVERO PROFESIONAL MOBI 4                                                                          12040000000                    A 0 2 0 20260507 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12040240000                    ESCRITORIO EN L                                                                                       12040000000                    A 0 2 0 20260603 11    1    0 0    0  0 155.01               
+RF 1201.08    
+C  12050000000                    DEPRECIACION ACUMULADA DE MOB. Y EQ. DE OFICINA                                                       00000000000                    B 0 1 0 20150806 11    1    0 0    0  0 171.02               
+RF 1201.05    
+C  12050010000                    DEPRECIACION ACUMULADA DE MOB. Y EQ. DE OFICINA                                                       12050000000                    B 0 2 0 20200505 11    1    0 0    0  0 171.04               
+RF 1201.09    
+C  12060000000                    EQUIPO DE TRANSPORTE                                                                                  00000000000                    A 0 1 0 20150806 11    1    0 0    0  0 601.16               
+C  12070000000                    DEPRECIACION ACUMULADA DE EQUIPO DE TRANSPORTE                                                        00000000000                    B 0 1 0 20150806 11    1    0 0    0  0 171.03               
+RF 1201.07    
+C  12070010000                    DEPRECIACION ACUMULADA DE EQUIPO DE TRANSPORTE                                                        12070000000                    B 0 2 0 20200505 11    1    0 0    0  0 171.03               
+RF 1201.07    
+C  12080000000                    EQUIPO DE COMPUTO                                                                                     00000000000                    A 0 1 0 20150806 11    1    0 0    0  0 156                  
+RF 1201       
+C  12080000001                    LAPTOP HP 14-DQ 0500                                                                                  12080000000                    A 0 2 0 20231207 11    1    0 0    0  0 156.01               
+RF 1201.10    
+C  12080000002                    COMPUTADORA ALL IN ONE HP CELERON                                                                     12080000000                    A 0 2 0 20231207 11    1    0 0    0  0 156.01               
+RF 1201.10    
+C  12080000003                    XAOMI REDMI NOTE 12 6.67; DUAL SIM                                                                    12080000000                    A 0 2 0 20240117 11    1    0 0    0  0 156.01               
+RF 1201.10    
+C  12080000004                    COMPUTADORA LENOVO ALL IN ONE BUSINESS DESKTOP                                                        12080000000                    A 0 2 0 20240123 11    1    0 0    0  0 156.01               
+RF 1201.10    
+C  12080000005                    PC LENOVO AIO 23.8" 8GB 256SSD                                                                        12080000000                    A 0 2 0 20240325 11    1    0 0    0  0 156                  
+C  12080000006                    COMPUTADORA HP ALL IN ONE BLANCA                                                                      12080000000                    A 0 2 0 20240430 11    1    0 0    0  0 156                  
+C  12080000007                    LAPTOP HP 14-DQ 0500 INTEL CELERON                                                                    12080000000                    A 0 2 0 20240703 11    1    0 0    0  0 156.01               
+RF 1201.10    
+C  12080000008                    ALL IN ONE HP CELERON /4GB RAM                                                                        12080000000                    A 0 2 0 20240703 11    1    0 0    0  0 156.01               
+RF 1201.10    
+C  12080000009                    TARJETA DE VIDEO ASUS NVIDIA FUT GAMING GEFORCE                                                       12080000000                    A 0 2 0 20240708 11    1    0 0    0  0 156.01               
+RF 1201.10    
+C  12080000010                    MONITOR ACTECK SP240                                                                                  12080000000                    A 0 2 0 20240715 11    1    0 0    0  0 156.01               
+RF 1201.10    
+C  12080000011                    FUENTE DE PODER XZEAL 650W                                                                            12080000000                    A 0 2 0 20240715 11    1    0 0    0  0 156.01               
+C  12080000012                    COMPUTADORA  ARMADA 1                                                                                 12080000000                    A 0 2 0 20240716 11    1    0 0    0  0 156.01               
+RF 1201.10    
+C  12080000013                    TARJETA DE VIDEO ASROCK RX 6600                                                                       12080000000                    A 0 2 0 20241014 11    1    0 0    0  0 156.01               
+RF 1201.10    
+C  12080000014                    XIAOMI REDMI NOTE 13 4G DUAL SIM 128 GB                                                               12080000000                    A 0 2 0 20250513 11    1    0 0    0  0 156.01               
+RF 1201.10    
+C  12090000000                    DEPRECIACION ACUMULADA DE EQ. DE COMPUTO                                                              00000000000                    B 0 1 0 20150806 11    1    0 0    0  0 171.05               
+RF 1201.11    
+C  12090010000                    DEPRECIACION ACUMULADA DE EQ. DE COMPUTO                                                              12090000000                    B 0 2 0 20200505 11    1    0 0    0  0 171.05               
+RF 1201.11    
+C  11130000000                    DEPOSITOS EN GARANTIA                                                                                 00000000000                    A 0 1 0 20150820 11    1    0 0    0  0 000                  
+C  11130010000                    DEPOSITOS EN GARANTIA                                                                                 11130000000                    A 0 2 0 20200505 11    1    0 0    0  0 106                  
+RF 1106       
+C  11140000000                    PAGOS PROVISIONALES ISR                                                                               00000000000                    A 0 1 0 20200506 11    1    0 0    0  0 114                  
+RF 1103       
+C  11140010000                    PAGOS PROVISIONALES ISR                                                                               11140000000                    A 0 2 0 20200506 11    1    0 0    0  0 114.01               
+RF 1103.01    
+C  11150000000                    PAGOS MENSUALES DE IVA                                                                                00000000000                    A 0 1 0 20200506 11    1    0 0    0  0 114                  
+RF 1103       
+C  11150010000                    PAGOS MENSUALES DE IVA                                                                                11150000000                    A 0 2 0 20200506 11    1    0 0    0  0 114                  
+RF 1103       
+C  12100000000                    MAQUINARIA Y EQUIPO                                                                                   00000000000                    A 0 1 0 20210223 11    1    0 0    0  0 153                  
+RF 1201       
+C  12101000000                    ATOMIZADOR ELECTRICO  HUDSON                                                                          12100000000                    A 0 2 0 20210223 11    1    0 0    0  0 153.01               
+RF 1201.04    
+C  12102000000                    MINI TERMO INSECT PROPANE FOGGER                                                                      12100000000                    A 0 2 0 20210224 11    1    0 0    0  0 153.01               
+RF 1201.04    
+C  12103000000                    ASPERSORA ELECTRICA  20L HUSKY                                                                        12100000000                    A 0 2 0 20211104 11    1    0 0    0  0 153.01               
+RF 1201.04    
+C  12104000000                    ASPERSORA PARIHUELA POWER CAT PWC                                                                     12100000000                    A 0 2 0 20220225 11    1    0 0    0  0 153.01               
+RF 1201.04    
+C  12105000000                    ASPERSORA MANUAL B&G CAPACIDAD  4L                                                                    12100000000                    A 0 2 0 20220225 11    1    0 0    0  0 153.01               
+RF 1201.04    
+C  12106000000                    TERMONEBULIZADOR FOG 131 MARCA HUSKY                                                                  12100000000                    A 0 2 0 20220225 11    1    0 0    0  0 153.01               
+RF 1201.04    
+C  12107000000                    ASPERSORA MOTORIZADA AGRICOLA 666.500                                                                 12100000000                    A 0 2 0 20220309 11    1    0 0    0  0 153.01               
+RF 1201.04    
+C  12108000000                    SWISSMEX TERMONEBULIZADOR PEST MASTER SSF-150                                                         12100000000                    A 0 2 0 20240123 11    1    0 0    0  0 153.01               
+RF 1201.04    
+C  12109000000                    FUMIGADORA ASPERSORA SWEDISH HUSKY POWE                                                               12100000000                    A 0 2 0 20240123 11    1    0 0    0  0 153.01               
+RF 1201.04    
+C  12100000001                    ASPERSORA BOMBA FUMIGADORA MOCHILA MOTOR                                                              12100000000                    A 0 2 0 20240703 11    1    0 0    0  0 153.01               
+RF 1201.04    
+C  12100000002                    MINI ASPERSORA 1 Y PARIHUELA DE 120 LT                                                                12100000000                    A 0 2 0 20260123 11    1    0 0    0  0 153.01               
+RF 1201.04    
+C  12100000003                    MINI ASPERSORA 2 Y PARIHUELA DE 120 LT                                                                12100000000                    A 0 2 0 20260123 11    1    0 0    0  0 153.01               
+RF 1201.04    
+C  12100000004                    MINI ASPERSORA 3 Y PARIHUELA DE 120 LT                                                                12100000000                    A 0 2 0 20260123 11    1    0 0    0  0 153.01               
+RF 1201.04    
+C  12100000005                    MINI ASPERSORA 4 Y PARIHUELA DE 120 LT                                                                12100000000                    A 0 2 0 20260123 11    1    0 0    0  0 153.01               
+RF 1201.04    
+C  12100000006                    MINI ASPERSORA 5 Y PARIHUELA DE 120 LT                                                                12100000000                    A 0 2 0 20260123 11    1    0 0    0  0 153.01               
+RF 1201.04    
+C  12110000000                    DEPRECIACION ACUMULADA MAQUINARIA Y EQUIPO                                                            00000000000                    B 0 1 0 20210223 11    1    0 0    0  0 171.02               
+RF 1201.05    
+C  12111000000                    DEPRECIACION ACUMULDAD DE MAQ Y EQ                                                                    12110000000                    B 0 2 0 20210223 11    1    0 0    0  0 171.02               
+RF 1201.05    
+C  11090000000                    IMPUESTOS A FAVOR                                                                                     00000000000                    A 0 1 0 20210302 11    1    0 0    0  0 113                  
+RF 1103       
+C  11091000000                    IVA A FAVOR                                                                                           11090000000                    A 0 2 0 20210302 11    1    0 0    0  0 113.01               
+RF 1103.01    
+C  11092000000                    ISR A FAVOR                                                                                           11090000000                    A 0 2 0 20240611 11    1    0 0    0  0 113.02               
+RF 1103.01    
+C  11030000000                    ALMACEN                                                                                               00000000000                    A 0 1 0 20210908 11    1    0 0    0  0 115                  
+RF 1110       
+C  11030030000                    GENERADOR DE OZONO MODELO ADM-100 MG 03/H                                                             11030000000                    A 0 2 0 20210908 11    1    0 0    0  0 115.01               
+RF 1110.01    
+C  11030040000                    GENERADOR DE OZONO MODELO ADM 150 MG 03/H                                                             11030000000                    A 0 2 0 20210908 11    1    0 0    0  0 115.01               
+RF 1110.01    
+C  11160000000                    ANTICIPO A PROVEEDORES                                                                                00000000000                    A 0 1 0 20210908 11    1    0 0    0  0 120                  
+RF 1109       
+C  11161000000                    ESGES,S.A. DE C.V.                                                                                    11160000000                    A 0 2 0 20210908 11    1    0 0    0  0 120.01               
+RF 1109.04    
+C  11162000000                    JUAN RODRIGO TZEL BRITO SALIM                                                                         11160000000                    A 0 2 0 20211222 11    1    0 0    0  0 120.01               
+RF 1109.04    
+C  11163000000                    JUAN MIGUEL ISLAS GONZALES                                                                            11160000000                    A 0 2 0 20220309 11    1    0 0    0  0 120.01               
+RF 1109.04    
+C  11160010000                    HERRAMIENTAS Y MAQUINARIAS BURGOS                                                                     11160000000                    A 0 2 0 20240716 11    1    0 0    0  0 120.01               
+RF 1109.04    
+C  11100000000                    IVA ACREDITABLE DE IMPORTACION                                                                        00000000000                    A 0 1 0 20240201 11    1    0 0    0  0 118                  
+RF 1103       
+C  11100010000                    IVA ACREDITABLE DE IMPORTACIÓN                                                                        11100000000                    A 0 2 0 20240201 11    1    0 0    0  0 118.02               
+RF 1103.01    
+C  20000000000                    PASIVO                                                                                                00000000000                    D 0 3 0 20040205  1    1    0 0    0  0 0                    
+C  21000000000                    CIRCULANTE                                                                                            00000000000                    D 0 3 0 20040205  1    1    0 0    0  0 0                    
+C  21010000000                    PROVEEDORES                                                                                           00000000000                    D 0 1 0 20150806 11    1    0 0    0  0 201.01               
+RF 2102.03    
+C  21010010000                    A                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010020000                    B                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010030000                    C                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010030001                    CURI WABI JORGE ALBERTO                                                                               21010030000                    D 0 2 0 20210224 11    1    0 0    0  0 201.01               
+RF 2102.03    
+C  21010040000                    D                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010050000                    E                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010060000                    F                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010070000                    G                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010080000                    H                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010080001                    HOKA EVALUADORES Y AUDITORES                                                                          21010080000                    D 0 2 0 20240906 11    1    0 0    0  0 201.01               
+RF 2102.03    
+C  21010080002                    HERRAMIENTAS Y MAQUINARIA BURGOS                                                                      21010080000                    D 0 2 0 20241114 11    1    0 0    0  0 201.01               
+RF 2102.03    
+C  21010090000                    I                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010091000                    IMPULSORA ACROPECUARIA E INDUSTRIAL SA DE CV                                                          21010090000                    D 0 2 0 20220331 11    1    0 0    0  0 201.01               
+RF 2102.03    
+C  21010100000                    J                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010100001                    JIMENEZ MARTINEZ RAUL JERONIMO                                                                        21010100000                    D 0 2 0 20210223 11    1    0 0    0  0 201.01               
+RF 2102.03    
+C  21010110000                    K                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010120000                    L                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010120001                    LUIS ANASTASIO GONZALEZ MARTIN                                                                        21010120000                    D 0 2 0 20221202 11    1    0 0    0  0 201.01               
+RF 2102.03    
+C  21010130000                    M                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010140000                    N                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010150000                    O                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010160000                    P                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010170000                    Q                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010180000                    R                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010180001                    RAUL GERONIMO JIMENEZ MARTINEZ                                                                        21010180000                    D 0 2 0 20220811 11    1    0 0    0  0 201.01               
+RF 2102.03    
+C  21010190000                    S                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010190001                    SEGUROS AXA                                                                                           21010190000                    D 0 2 0 20240716 11    1    0 0    0  0 201.01               
+RF 2102.03    
+C  21010200000                    T                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010200001                    TELEFONOS DE MEXICO S.A.B. DE C.V. NO SE PAGO                                                         21010200000                    D 0 2 0 20221207 11    1    0 0    0  0 201                  
+C  21010200002                    TODO PARA EL CONTROL DE PLAGAS                                                                        21010200000                    D 0 2 0 20231211 11    1    0 0    0  0 201.01               
+RF 2102.03    
+C  21010210000                    U                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010220000                    V                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010230000                    W                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010240000                    X                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010250000                    Y                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21010260000                    Z                                                                                                     21010000000                    D 0 2 0 20200506 11    1    0 0    0  0 201                  
+C  21020000000                    ACREEDORES DIVERSOS                                                                                   00000000000                    D 0 1 0 20150806 11    1    0 0    0  0 205                  
+C  21020010000                    A                                                                                                     21020000000                    D 0 2 0 20150820 11    1    0 0    0  0 205                  
+C  21020010001                    ANA AVILA                                                                                             21020010000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020010002                    AVILA AVILA ALEJANDRA                                                                                 21020010000                    D 0 2 0 20231023 11    1    0 0    0  0 205.02               
+RF 2105.03    
+C  21020020000                    B                                                                                                     21020000000                    D 0 2 0 20150820 11    1    0 0    0  0 205                  
+C  21020030000                    C                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020040000                    D                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020050000                    E                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020060000                    F                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020070000                    G                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020080000                    H                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020080001                    HERRAMIENTAS Y MAQUINARIA BURGOS                                                                      21020080000                    D 0 2 0 20231023 11    1    0 0    0  0 205.02               
+RF 2105.03    
+C  21020090000                    I                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020100000                    J                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020110000                    K                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020110001                    KANTUN COBOS HORTA Y ASOCIADOS                                                                        21020110000                    D 0 2 0 20240109 11    1    0 0    0  0 205.02               
+RF 2105.03    
+C  21020120000                    L                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020130000                    M                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020140000                    N                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020140001                    NOMINA PROVISION                                                                                      21020140000                    D 0 2 0 20240610 11    1    0 0    0  0 205                  
+C  21020150000                    O                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020160000                    P                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020160001                    PANPOLAR SA DE CV                                                                                     21020160000                    D 0 2 0 20230621 11    1    0 0    0  0 205.02               
+RF 2105.03    
+C  21020170000                    Q                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020180000                    R                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020180001                    RADIOMOVIL DISPAL                                                                                     21020180000                    D 0 2 0 20240719 11    1    0 0    0  0 205.02               
+RF 2105.03    
+C  21020190000                    S                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020190001                    SEGUROS AXA                                                                                           21020190000                    D 0 2 0 20240515 11    1    0 0    0  0 205.02               
+RF 2105.03    
+C  21020200000                    T                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020210000                    U                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020220000                    V                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020230000                    W                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020240000                    X                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020250000                    Y                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21020260000                    Z                                                                                                     21020000000                    D 0 2 0 20200506 11    1    0 0    0  0 205                  
+C  21030000000                    IMPUESTOS POR PAGAR                                                                                   00000000000                    D 0 1 0 20150806 11    1    0 0    0  0 119                  
+C  21030010000                    ISR POR PAGAR                                                                                         21030000000                    D 0 2 0 20150806 11    1    0 0    0  0 213.03               
+RF 2106.01    
+C  21030020000                    ISR POR SALARIOS                                                                                      21030000000                    D 0 2 0 20150806 11    1    0 0    0  0 213.03               
+RF 2106.01    
+C  21030030000                    IVA POR PAGAR                                                                                         21030000000                    D 0 2 0 20150806 11    1    0 0    0  0 213.01               
+RF 2109.07    
+C  21030040000                    10% RETENCION DE ISR                                                                                  21030000000                    D 0 2 0 20150806 11    1    0 0    0  0 213.03               
+RF 2106.01    
+C  21030050000                    RETENCIONES DE IVA                                                                                    21030000000                    D 0 2 0 20150806 11    1    0 0    0  0 213.01               
+RF 2109.07    
+C  21030060000                    ISR ASIMILADO A SALARIOS                                                                              21030000000                    D 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  21030070000                    CUOTAS IMSS                                                                                           21030000000                    D 0 2 0 20150806 11    1    0 0    0  0 601.26               
+C  21030080000                    RETIRO                                                                                                21030000000                    D 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  21030090000                    INFONAVIT                                                                                             21030000000                    D 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  21030100000                    IMPUESTO SOBRE NOMINA                                                                                 21030000000                    D 0 2 0 20150806 11    1    0 0    0  0 213.04               
+RF 2109.07    
+C  21030110000                    IMPUESTO ADICIONAL                                                                                    21030000000                    D 0 2 0 20150806 11    1    0 0    0  0 213.05               
+RF 2109.07    
+C  21030120000                    RETENCION ISR RESICO                                                                                  21030000000                    D 0 2 0 20220525 11    1    0 0    0  0 216.04               
+RF 2109.01    
+C  21030130000                    AMORTIZACION CREDITO INFONAVIT                                                                        21030000000                    D 0 2 0 20240610 11    1    0 0    0  0 000                  
+C  21040000000                    PTU POR PAGAR                                                                                         00000000000                    D 0 1 0 20150806 11    1    0 0    0  0 000                  
+C  21040010000                    PTU POR PAGAR                                                                                         21040000000                    D 0 2 0 20200506 11    1    0 0    0  0 215                  
+C  21050000000                    IVA TRASLADADO COBRADO                                                                                00000000000                    D 0 1 0 20150806 11    1    0 0    0  0 208.01               
+RF 2109.02    
+C  21050010000                    IVA TRASLADADO COBRADO                                                                                21050000000                    D 0 2 0 20150806 11    1    0 0    0  0 208.01               
+RF 2109.02    
+C  21060000000                    IVA TRASLADADO NO COBRADO                                                                             00000000000                    D 0 1 0 20150806 11    1    0 0    0  0 209.01               
+RF 2109.03    
+C  21060010000                    IVA TRASLADADO NO COBRADO                                                                             21060000000                    D 0 2 0 20150806 11    1    0 0    0  0 209.01               
+RF 2109.03    
+C  21070000000                    ANTICIPO DE CLIENTES                                                                                  00000000000                    D 0 1 0 20150806 11    1    0 0    0  0 000                  
+C  21070010000                    ANTICIPO DE CLIENTES                                                                                  21070000000                    D 0 2 0 20200506 11    1    0 0    0  0 206                  
+RF 2107       
+C  22000000000                    FIJO                                                                                                  00000000000                    D 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  22010000000                    DOCUMENTOS POR PAGAR                                                                                  00000000000                    D 0 1 0 20150806 11    1    0 0    0  0 000                  
+C  22010010000                    DOCUMENTOS POR PAGAR                                                                                  22010000000                    D 0 2 0 20200506 11    1    0 0    0  0 202                  
+RF 2101       
+C  31020000000                    RESERVA LEGAL                                                                                         00000000000                    D 0 1 0 20150806 11    1    0 0    0  0 303                  
+C  31020010000                    RESERVA LEGAL                                                                                         31020000000                    D 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  50000000000                    RESULTADO DEUDORAS                                                                                    00000000000                    D 0 1 0 20150806 11    1    0 0    0  0 000                  
+C  21080000000                    IVA TRASLADADO DE IMPORTACION                                                                         00000000000                    D 0 1 0 20240201 11    1    0 0    0  0 119                  
+RF 1103       
+C  21080010000                    IVA TRASLADADO DE IMPORTACIÓN                                                                         21080000000                    D 0 2 0 20240201 11    1    0 0    0  0 119.02               
+RF 1103.01    
+C  41020000000                    PRODUCTOS FINANCIEROS                                                                                 00000000000                    H 0 1 0 20150806 11    1    0 0    0  0 000                  
+C  41020010000                    INTERESES BANCARIOS                                                                                   41020000000                    H 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  41020020000                    UTILIDAD CAMBIARIA                                                                                    41020000000                    H 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  41020030000                    DESCUENTOS POR PRONTO PAGO                                                                            41020000000                    H 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  41010000000                    INGRESOS                                                                                              00000000000                    H 0 1 0 20150806 11    1    0 0    0  0 000                  
+C  41010010000                    INGRESOS POR SERVICIOS                                                                                41010000000                    H 0 2 1 20150806 11    1    0 0    0  0 000                  
+C  41010020000                    VENTAS                                                                                                41010000000                    H 0 2 0 20210908 11    1    0 0    0  0 401.01               
+RF 4101.01    
+C  41030000000                    OTROS PRODUCTOS                                                                                       00000000000                    H 0 1 0 20150806 11    1    0 0    0  0 000                  
+C  41030010000                    VARIOS                                                                                                41030000000                    H 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  41030020000                    UTILIDAD EN VENTA DE ACTIVOS                                                                          41030000000                    H 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  41030030000                    ACTUALIZACION DE IMPUESTOS                                                                            41030000000                    H 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  41040000000                    OTROS INGRESOS                                                                                        00000000000                    H 0 1 0 20150806 11    1    0 0    0  0 000                  
+C  41040010000                    OTROS INGRESOS                                                                                        41040000000                    H 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  41040020000                    RECUPERACION DE COSTOS DE CELULARES                                                                   41040000000                    H 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  41040030000                    RECUPERACION POR SUBARRENDAMIENTO                                                                     41040000000                    H 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  52010000000                    GASTOS GENERALES                                                                                      00000000000                    G 0 1 0 20190704 11    1    0 0    0  0 601                  
+C  52010010000                    SUELDOS Y SALARIOS                                                                                    52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010050000                    VACACIONES                                                                                            52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010060000                    PRIMA VACACIONAL                                                                                      52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010070000                    GRATIFICACIONES                                                                                       52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010080000                    AGUINALDOS                                                                                            52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010090000                    FESTIVIDAD AL PERSONAL                                                                                52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010100000                    HONORARIOS MEDICOS                                                                                    52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010110000                    INDEMNIZACIONES                                                                                       52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010120000                    CUOTAS IMSS                                                                                           52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010130000                    INFONAVIT                                                                                             52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010140000                    RCV                                                                                                   52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010150000                    2% SOBRE NOMINA                                                                                       52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010160000                    IMPUESTO PRESERV. DEL PATRIMONIO                                                                      52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010170000                    CUOTAS Y CURSOS CCPC                                                                                  52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010180000                    ARRENDAMIENTO                                                                                         52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010190000                    ENERGIA ELECTRICA                                                                                     52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010200000                    PROPAGANDA Y PUBLICIDAD                                                                               52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010210000                    TELEFONOS E INTERNET                                                                                  52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010220000                    TELEFONOS CELULARES                                                                                   52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010230000                    DEPRECIACION                                                                                          52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010231000                    DEP. ACUM. MOB. Y EQ. DE OFI.                                                                         52010230000                    G 0 2 0 20210301 11    1    0 0    0  0 171.04               
+C  52010232000                    DEP. ACUM. MAQ. Y EQ.                                                                                 52010230000                    G 0 2 0 20210301 11    1    0 0    0  0 171.02               
+C  52010233000                    DEP. ACUM. EQ. DE COMP.                                                                               52010230000                    G 0 2 0 20240710 11    1    0 0    0  0 504.11               
+C  52010240000                    AMORTIZACIONES                                                                                        52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010250000                    CAFETERIA                                                                                             52010000000                    G 0 2 0 20190704 11    1    0 0    0  0 601                  
+C  52010260000                    COMIDA DE TRABAJO                                                                                     52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010270000                    MEMBRESIAS                                                                                            52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010280000                    HONORARIOS PROFESIONALES                                                                              52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010290000                    SERVICIOS JURIDICOS                                                                                   52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010300000                    FLETES Y ACARREOS                                                                                     52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010310000                    COMBUSTIBLES Y LUBRICANTES                                                                            52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010320000                    GASTOS DE VIAJE                                                                                       52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010330000                    AGUA PURIFICADA                                                                                       52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010340000                    DIVERSOS                                                                                              52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010350000                    ASEO Y LIMPIEZA                                                                                       52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010360000                    PAPELERIA Y ARTICULOS DE OFICINA                                                                      52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010370000                    EQUIPO DE PROTECCION                                                                                  52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010380000                    HERRAMIENTAS DE TRABAJO                                                                               52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010390000                    MANTENIMIENTO DE OFICINAS                                                                             52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010400000                    MANTENIMIENTO DE EQUIPO DE OFICINA                                                                    52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010410000                    MANTENIMIENTO DE EQUIPO DE COMPUTO                                                                    52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010420000                    MANTENIMIENTO DE EQUIPO DE TRANSPORTE                                                                 52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010430000                    ACCESORIOS DE TELEFONIA Y COMPUTO                                                                     52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010440000                    INSECTICIDAS Y TRAMPAS                                                                                52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010450000                    UNIFORMES                                                                                             52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010460000                    BOTIQUIN                                                                                              52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010470000                    ELIMINAR                                                                                              52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010470001                    ELIMINAR                                                                                              52010470000                    G 0 2 0 20210226 11    1    0 0    0  0 601                  
+C  52010480000                    RECARGOS                                                                                              52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010490000                    COMISIONES BANCARIAS                                                                                  52010000000                    G 0 2 0 20190705 11    1    0 0    0  0 601                  
+C  52010500000                    NO DEDUCIBLE                                                                                          52010000000                    G 0 2 0 20190712 11    1    0 0    0  0 601                  
+C  52010510000                    OTROS GASTOS                                                                                          52010000000                    G 0 2 0 20210223 11    1    0 0    0  0 601                  
+C  52010520000                    MANTENIMIENTO DE EQUIPO DE TRABAJO                                                                    52010000000                    G 0 2 0 20230622 11    1    0 0    0  0 601.56               
+RF 5201.01    
+C  52010530000                    SOFTWARE                                                                                              52010000000                    G 0 2 0 20231205 11    1    0 0    0  0 601.84               
+RF 5201.01    
+C  52010540000                    ACCESORIOS Y SERVICIO DE MONITOREO                                                                    52010000000                    G 0 2 0 20240109 11    1    0 0    0  0 601.84               
+RF 5201.01    
+C  52010550000                    DERECHOS, PRODUCTOS Y APROVECHAMIENTOS                                                                52010000000                    G 0 2 0 20240713 11    1    0 0    0  0 601                  
+C  52010560000                    MANTENIMIENTO DE MAQUINARIA Y EQUIPO                                                                  52010000000                    G 0 2 0 20240716 11    1    0 0    0  0 601.56               
+C  52010570000                    PAYCLIP                                                                                               52010000000                    G 0 2 0 20241015 11    1    0 0    0  0 601                  
+C  52010580000                    ENVIOS Y MENSAJERIA                                                                                   52010000000                    G 0 2 0 20241022 11    1    0 0    0  0 601                  
+C  52010590000                    CURSOS CONTROLADORES                                                                                  52010000000                    G 0 2 0 20241031 11    1    0 0    0  0 601                  
+C  52010600000                    OTROS IMPUESTOS                                                                                       52010000000                    G 0 2 0 20250707 11    1    0 0    0  0 601                  
+C  52030000000                    OTROS GASTOS                                                                                          00000000000                    G 0 1 0 20150806 11    1    0 0    0  0 000                  
+C  52030010000                    OTROS GASTOS                                                                                          52030000000                    G 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  52030020000                    PERDIDA EN VENTA DE ACTIVO                                                                            52030000000                    G 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  52030030000                    VARIOS                                                                                                52030000000                    G 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  52030040000                    PROVISION PTU                                                                                         52030000000                    G 0 2 0 20200506 11    1    0 0    0  0 601.84               
+RF 5201.01    
+C  51000000000                    COSTOS                                                                                                00000000000                    G 0 3 0 20150806 11    1    0 0    0  0 501                  
+C  52020000000                    GASTOS FINANCIEROS                                                                                    00000000000                    G 0 1 0 20150806 11    1    0 0    0  0 000                  
+C  52020010000                    INTERESES BANCARIOS                                                                                   52020000000                    G 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  53000000000                    PROVISION ISR                                                                                         00000000000                    G 0 1 0 20150806 11    1    0 0    0  0 000                  
+C  53000010000                    PROVISION ISR                                                                                         53000000000                    G 0 2 0 20200506 11    1    0 0    0  0 000                  
+C  53000020000                    PAGO PROVISION ISR                                                                                    53000000000                    G 0 2 0 20220525 11    1    0 0    0  0 213.03               
+C  51010000000                    COSTO POR SERVICIOS                                                                                   00000000000                    G 0 1 0 20150806 11    1    0 0    0  0 501                  
+C  51010010000                    GX                                                                                                    51010000000                    G 0 2 0 20150806 11    1    0 0    0  0 501.01               
+RF 5102.07    
+C  51010020000                    XGENERADOR DE OZONO ADM 150                                                                           51010000000                    G 0 2 0 20150806 11    1    0 0    0  0 501.01               
+RF 5102.07    
+C  51010030000                    GRATIFICACION ASOCIADOS                                                                               51010000000                    G 0 2 0 20161021 11    1    0 0    0  0 501                  
+C  51010040000                    SERVICIOS DE CONTADURIA SUBCONTRATADOS                                                                51010000000                    G 0 2 0 20161215 11    1    0 0    0  0 501                  
+C  51010050000                    SERVICIOS CONTABLES SUBCONTRATADOS                                                                    51010000000                    G 0 2 0 20200506 11    1    0 0    0  0 501                  
+C  51010060000                    SEGUROS Y FIANZAS                                                                                     51010000000                    G 0 2 0 20200506 11    1    0 0    0  0 501                  
+C  51010070000                    VECTOR PLASMA ONE 15WW 45207715 IMP                                                                   51010000000                    G 0 2 0 20220524 11    1    0 0    0  0 501.01               
+RF 5102.07    
+C  51010080000                    SERVICIO POR RECLUTAMIENTO DE PERSONAL                                                                51010000000                    G 0 2 0 20241021 11    1    0 0    0  0 501.02               
+C  51010090000                    SERVICIOS DE LABORATORIO                                                                              51010000000                    G 0 2 0 20241031 11    1    0 0    0  0 501                  
+C  52000000000                    GASTOS                                                                                                00000000000                    G 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  13010000000                    MEJORAS Y AMORTIZACION DE MUEBLES SUBARRENDADOS                                                       00000000000                    G 0 1 0 20200506 11    1    0 0    0  0 183                  
+C  51020000000                    COSTO POR VENTAS                                                                                      00000000000                    G 0 1 0 20210908 11    1    0 0    0  0 501.01               
+RF 5102.07    
+C  51021000000                    ASPERSORA CIL. PACTO 7 319. 030 5 LT.                                                                 51020000000                    G 0 2 0 20220608 11    1    0 0    0  0 501.01               
+RF 5102.07    
+C  31030000000                    RESULTADO DE EJERCICIOS ANTERIORES                                                                    00000000000                    F 0 1 0 20150806 11    1    0 0    0  0 000                  
+C  30000000000                    CAPITAL                                                                                               00000000000                    F 0 3 0 20150806 11    1    0 0    0  0 000                  
+C  31000000000                    CAPITAL                                                                                               00000000000                    F 0 2 0 20150806 11    1    0 0    0  0 000                  
+C  31010000000                    CAPITAL SOCIAL                                                                                        00000000000                    F 0 1 0 20150806 11    1    0 0    0  0 301                  
+RF 3101       
+C  31010010000                    CAPITAL SOCIAL                                                                                        31010000000                    F 0 2 0 20150806 11    1    0 0    0  0 301                  
+RF 3101       
+C  31010010001                    ANA AVILA                                                                                             31010010000                    F 0 2 0 20151008 11    1    0 0    0  0 301                  
+RF 3101       
+C  31010010002                    ALEJANDRA KANTUN DZUL                                                                                 31010010000                    F 0 2 0 20190603 11    1    0 0    0  0 301                  
+RF 3101       
+C  31040000000                    RESULTADO DEL EJERCICIO                                                                               00000000000                    F 0 1 0 20150806 11    1    0 0    0  0 000                  
