@@ -257,7 +257,11 @@ public static class CopiadoraXmlService
         double umbral = UmbralConfianza,
         bool incluirPagos = false,
         bool incluirEgresos = false,
-        IReadOnlyDictionary<string, string>? cuentasProveedor = null)
+        IReadOnlyDictionary<string, string>? cuentasProveedor = null,
+        string modoReferencia = PreferenciasContabilizador.ReferenciaFolioXml,
+        string prefijoReferencia = "",
+        string modoConcepto = PreferenciasContabilizador.ConceptoProveedorFolio,
+        string prefijoConcepto = "")
     {
         var resultado = new ResultadoCopiadora();
         int folio = Math.Max(1, folioInicial);
@@ -347,10 +351,28 @@ public static class CopiadoraXmlService
 
             bool confiable = !usoCuadre && score >= umbral;
 
-            string concepto = $"PROVISION {info.SerieFolio} {info.NombreEmisor}".Trim();
+            string conceptoActual = $"PROVISION {info.SerieFolio} {info.NombreEmisor}".Trim();
+            string descripcionXml = (info.Descripcion ?? "").Trim();
+            string concepto = modoConcepto switch
+            {
+                PreferenciasContabilizador.ConceptoXml =>
+                    string.IsNullOrWhiteSpace(descripcionXml) ? conceptoActual : descripcionXml,
+                PreferenciasContabilizador.ConceptoPrefijoXml =>
+                    UnirTexto(prefijoConcepto, string.IsNullOrWhiteSpace(descripcionXml) ? conceptoActual : descripcionXml),
+                PreferenciasContabilizador.ConceptoManual => "",
+                _ => conceptoActual
+            };
             if (concepto.Length > 100) concepto = concepto[..100];
-            string referencia = string.IsNullOrWhiteSpace(info.SerieFolio) ? info.Uuid : info.SerieFolio;
-            if (referencia.Length > 10) referencia = referencia[..10];
+
+            string folioXml = !string.IsNullOrWhiteSpace(info.Folio)
+                ? info.Folio.Trim()
+                : string.IsNullOrWhiteSpace(info.SerieFolio) ? info.Uuid : info.SerieFolio;
+            string referencia = modoReferencia switch
+            {
+                PreferenciasContabilizador.ReferenciaPrefijoFolio => ReferenciaConPrefijo(prefijoReferencia, folioXml),
+                PreferenciasContabilizador.ReferenciaManual => "",
+                _ => Limitar(folioXml, 10)
+            };
 
             var mov = new FacturaMovimientos
             {
@@ -460,6 +482,34 @@ public static class CopiadoraXmlService
 
     private static string PrimeroNoVacio(params string?[] valores) =>
         valores.FirstOrDefault(v => !string.IsNullOrWhiteSpace(v))?.Trim() ?? "";
+
+    private static string UnirTexto(string? prefijo, string? texto)
+    {
+        string a = (prefijo ?? "").Trim();
+        string b = (texto ?? "").Trim();
+        if (a.Length == 0) return b;
+        if (b.Length == 0) return a;
+        return $"{a} {b}";
+    }
+
+    private static string ReferenciaConPrefijo(string? prefijo, string folio)
+    {
+        const int maximo = 10;
+        string p = (prefijo ?? "").Trim();
+        string f = Limitar(folio, maximo);
+        if (p.Length == 0) return f;
+        if (f.Length >= maximo) return f;
+
+        int espacioDisponible = Math.Max(0, maximo - f.Length - 1);
+        p = Limitar(p, espacioDisponible);
+        return UnirTexto(p, f);
+    }
+
+    private static string Limitar(string? texto, int maximo)
+    {
+        string valor = (texto ?? "").Trim();
+        return valor.Length > maximo ? valor[..maximo] : valor;
+    }
 
     /// <summary>Movimientos de una factura, antes de agrupar.</summary>
     private sealed class FacturaMovimientos

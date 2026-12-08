@@ -16,6 +16,7 @@ public sealed class CfdiConcepto
 public sealed class CfdiInfo
 {
     public string SerieFolio { get; init; } = "";
+    public string Folio { get; init; } = "";
     public string RutaXml { get; init; } = "";
     public string Uuid { get; init; } = "";
     public string TotalTexto { get; init; } = "0";
@@ -218,6 +219,8 @@ public sealed class PlantillaAsiento
 
 public sealed class PlantillaLinea
 {
+    public string ImporteOrigen { get; set; } = "Sin asignar";
+    public bool DetectarProveedorXml { get; set; }
     public int Orden { get; set; }
     public string Cuenta { get; set; } = "";
     public string Concepto { get; set; } = "";

@@ -31,20 +31,15 @@ public sealed class VisorXmlForm : Form
     private readonly string _cuadre;
 
     private ListBox _lstCarpetas = null!;
-    private TextBox _txtBuscar = null!;
     private CheckBox _chkRecursivo = null!;
     private CheckBox _chkIndexados = null!;
     private CheckBox _chkSoloRecibidas = null!;
-    private ComboBox _cmbPeriodo = null!;
+    private DateTimePicker _dtpDesde = null!, _dtpHasta = null!;
     private ComboBox _cmbOrigen = null!;
     private ComboBox _cmbFuente = null!;
     private Button _btnFavoritosFuente = null!;
     private Label _lblFuenteInfo = null!;
-    private TextBox _txtBuscarRfc = null!, _txtBuscarNombre = null!, _txtBuscarMonto = null!, _txtBuscarTolerancia = null!;
-    private ComboBox _cmbBuscarDireccion = null!, _cmbBuscarTipo = null!;
-    private Button _btnBuscarFactura = null!, _btnLimpiarBusqueda = null!;
     private TextBox _filtroTotal = null!;
-    private Label _lblBusqueda = null!;
     private DataTable _dt = null!;
     private DataGridView _grid = null!;
     private Panel _pnlFiltro = null!;
@@ -54,7 +49,6 @@ public sealed class VisorXmlForm : Form
     private Button _btnGenerar = null!, _btnDetalle = null!, _btnMetadatos = null!, _btnAbrir = null!, _btnCopiar = null!;
 
     private bool _ocupado;
-    private string _periodoFiltro = "";
 
     private bool _fuenteEsAdd;
     private string _empresaAddGuid = "";
@@ -62,9 +56,6 @@ public sealed class VisorXmlForm : Form
     private string _empresaAddRfc = "";
     private readonly Dictionary<string, string> _guidsAdd = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, string> _xmlAdd = new(StringComparer.OrdinalIgnoreCase);
-    private readonly Dictionary<string, int> _scoreBusqueda = new(StringComparer.OrdinalIgnoreCase);
-    private readonly Dictionary<string, string> _motivoBusqueda = new(StringComparer.OrdinalIgnoreCase);
-    private bool _busquedaActiva;
 
     /// <summary>Asientos generados al presionar «Generar movimientos».</summary>
     public List<AsientoManual> AsientosGenerados { get; } = new();
@@ -84,7 +75,11 @@ public sealed class VisorXmlForm : Form
         _plantilla = plantillaInicial;
         _modo = modo;
         _cuadre = cuentaCuadre ?? "";
-        _periodoFiltro = PeriodoUtil.Normalizar(periodo);
+        if (!PeriodoUtil.Rango(periodo, out var fechaInicio, out var fechaFin))
+        {
+            fechaInicio = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+            fechaFin = fechaInicio.AddMonths(1).AddDays(-1);
+        }
         _folioInicial = Math.Max(1, folioInicial);
 
         Text = "Visor de XML · Generar movimientos";
@@ -97,8 +92,8 @@ public sealed class VisorXmlForm : Form
         CargarCarpetasGuardadas();
 
         _dt = new DataTable();
-        foreach (string c in new[] { "Sel", "Origen", "Fecha", "Tipo", "SerieFolio", "Emisor", "Rfc", "Receptor", "Total", "Cuenta", "NombreCuenta", "Sim", "Estado", "Motivo", "PeriodoAux", "Ruta", "Uuid", "Score" })
-            _dt.Columns.Add(c, c == "Sel" ? typeof(bool) : c == "Total" ? typeof(decimal) : c == "Score" ? typeof(int) : typeof(string));
+        foreach (string c in new[] { "Sel", "Origen", "Fecha", "FechaValor", "Tipo", "SerieFolio", "Emisor", "Rfc", "Receptor", "Total", "Cuenta", "NombreCuenta", "Sim", "Estado", "Ruta", "Uuid" })
+            _dt.Columns.Add(c, c == "Sel" ? typeof(bool) : c == "Total" ? typeof(decimal) : c == "FechaValor" ? typeof(DateTime) : typeof(string));
 
         // ---------------------------------------------------------------
         // Barra superior: carpetas + filtros
@@ -165,32 +160,26 @@ public sealed class VisorXmlForm : Form
         pnlTop.Controls.Add(_lblFuenteInfo);
 
         // Fila de filtros
-        pnlTop.Controls.Add(Etiqueta("PERIODO", 14, 194));
-        _cmbPeriodo = new ComboBox { Location = new Point(14, 214), Width = 150, DropDownStyle = ComboBoxStyle.DropDownList, Font = Tema.F(8.5F) };
-        _cmbPeriodo.SelectedIndexChanged += PeriodoCambiado;
-        pnlTop.Controls.Add(_cmbPeriodo);
+        pnlTop.Controls.Add(Etiqueta("DESDE", 14, 194));
+        _dtpDesde = new DateTimePicker { Location = new Point(14, 212), Width = 150, Format = DateTimePickerFormat.Custom, CustomFormat = "dd/MM/yyyy", Value = fechaInicio };
+        pnlTop.Controls.Add(_dtpDesde);
+        pnlTop.Controls.Add(Etiqueta("HASTA", 180, 194));
+        _dtpHasta = new DateTimePicker { Location = new Point(180, 212), Width = 150, Format = DateTimePickerFormat.Custom, CustomFormat = "dd/MM/yyyy", Value = fechaFin };
+        pnlTop.Controls.Add(_dtpHasta);
+        _dtpDesde.ValueChanged += (_, _) => FechaDesdeCambiada();
+        _dtpHasta.ValueChanged += (_, _) => FechaHastaCambiada();
 
-        pnlTop.Controls.Add(Etiqueta("ORIGEN", 180, 194));
-        _cmbOrigen = new ComboBox { Location = new Point(180, 214), Width = 170, DropDownStyle = ComboBoxStyle.DropDownList, Font = Tema.F(8.5F) };
+        pnlTop.Controls.Add(Etiqueta("ORIGEN", 350, 194));
+        _cmbOrigen = new ComboBox { Location = new Point(350, 212), Width = 170, DropDownStyle = ComboBoxStyle.DropDownList, Font = Tema.F(8.5F) };
         _cmbOrigen.Items.Add("Todos");
         _cmbOrigen.SelectedIndex = 0;
         _cmbOrigen.SelectedIndexChanged += (_, _) => AplicarFiltroYCarga();
         pnlTop.Controls.Add(_cmbOrigen);
 
-        pnlTop.Controls.Add(Etiqueta("BUSCAR", 366, 194));
-        _txtBuscar = new TextBox
-        {
-            Location = new Point(366, 214), Width = 520, Font = Tema.F(9.5F),
-            PlaceholderText = "Serie-folio, emisor, RFC, receptor…"
-        };
-        _txtBuscar.TextChanged += (_, _) => AplicarFiltroYCarga();
-        pnlTop.Controls.Add(_txtBuscar);
-
         void AjustarBarra()
         {
             cardResumen.Left = 800;
             cardResumen.Width = Math.Max(260, pnlTop.ClientSize.Width - 812);
-            _txtBuscar.Width = Math.Max(240, pnlTop.ClientSize.Width - 382);
         }
         pnlTop.Resize += (_, _) => AjustarBarra();
         AjustarBarra();
@@ -202,60 +191,9 @@ public sealed class VisorXmlForm : Form
         Tema.EstilizarTarjeta(cardLista);
         _pnlFiltro = new Panel { Dock = DockStyle.Top, Height = 48, BackColor = Tema.Papel };
 
-        // Barra de busqueda tipo "Buscar Factura" (RFC, nombre, monto, tolerancia y direccion).
-        var pnlBusqueda = new Panel { Dock = DockStyle.Top, Height = 66, BackColor = Tema.Superficie2, Padding = new Padding(10, 6, 10, 4) };
-        pnlBusqueda.Controls.Add(new Label
-        {
-            Text = "BUSCAR FACTURA", Location = new Point(12, 8), AutoSize = true,
-            Font = Tema.FB(8F), ForeColor = Tema.Apagado
-        });
-
-        pnlBusqueda.Controls.Add(Etiqueta("RFC", 12, 32));
-        _txtBuscarRfc = new TextBox { Location = new Point(48, 29), Width = 90, Font = Tema.F(8.7F), PlaceholderText = "RFC" };
-        pnlBusqueda.Controls.Add(_txtBuscarRfc);
-
-        pnlBusqueda.Controls.Add(Etiqueta("NOMBRE", 148, 32));
-        _txtBuscarNombre = new TextBox { Location = new Point(204, 29), Width = 200, Font = Tema.F(8.7F), PlaceholderText = "Razón social" };
-        pnlBusqueda.Controls.Add(_txtBuscarNombre);
-
-        pnlBusqueda.Controls.Add(Etiqueta("MONTO", 414, 32));
-        _txtBuscarMonto = new TextBox { Location = new Point(464, 29), Width = 90, Font = Tema.F(8.7F), PlaceholderText = "0.00" };
-        pnlBusqueda.Controls.Add(_txtBuscarMonto);
-
-        pnlBusqueda.Controls.Add(Etiqueta("TOL.", 564, 32));
-        _txtBuscarTolerancia = new TextBox { Location = new Point(600, 29), Width = 58, Font = Tema.F(8.7F), Text = "1.00" };
-        pnlBusqueda.Controls.Add(_txtBuscarTolerancia);
-
-        _cmbBuscarDireccion = new ComboBox { Location = new Point(668, 28), Width = 140, DropDownStyle = ComboBoxStyle.DropDownList, Font = Tema.F(8.5F) };
-        _cmbBuscarDireccion.Items.AddRange(new object[] { "Ambas partes", "Me pagaron", "Yo pagué" });
-        _cmbBuscarDireccion.SelectedIndex = 0;
-        pnlBusqueda.Controls.Add(_cmbBuscarDireccion);
-
-        _cmbBuscarTipo = new ComboBox { Location = new Point(818, 28), Width = 100, DropDownStyle = ComboBoxStyle.DropDownList, Font = Tema.F(8.5F) };
-        _cmbBuscarTipo.Items.AddRange(new object[] { "Todos", "Ingreso (I)", "Egreso (E)", "Pago (P)" });
-        _cmbBuscarTipo.SelectedIndex = 0;
-        pnlBusqueda.Controls.Add(_cmbBuscarTipo);
-
-        _btnBuscarFactura = Boton("Buscar", 928, 26, 88, 30);
-        Tema.EstilizarBoton(_btnBuscarFactura, primario: true);
-        _btnBuscarFactura.Click += (_, _) => BuscarFactura();
-        pnlBusqueda.Controls.Add(_btnBuscarFactura);
-
-        _btnLimpiarBusqueda = Boton("Limpiar", 1022, 26, 80, 30);
-        _btnLimpiarBusqueda.Click += (_, _) => LimpiarBusqueda();
-        pnlBusqueda.Controls.Add(_btnLimpiarBusqueda);
-
-        _lblBusqueda = new Label
-        {
-            Location = new Point(1112, 32), AutoSize = true, Font = Tema.F(8.3F),
-            ForeColor = Tema.Apagado, AutoEllipsis = true
-        };
-        pnlBusqueda.Controls.Add(_lblBusqueda);
-
         ConstruirGridXml();
         cardLista.Controls.Add(_grid);
         cardLista.Controls.Add(_pnlFiltro);
-        cardLista.Controls.Add(pnlBusqueda);
         cardLista.Controls.Add(Titulo("XML DISPONIBLES · marca los que quieras provisionar · doble clic para ver el detalle"));
 
         // ---------------------------------------------------------------
@@ -347,10 +285,8 @@ public sealed class VisorXmlForm : Form
         AgregarCol("NombreCuenta", "Nombre de la cuenta", 170, true);
         AgregarCol("Sim", "Sim.", 46, true);
         AgregarCol("Estado", "Estado", 110, true);
-        AgregarCol("Motivo", "Coincidencia", 190, true);
         AgregarCol("Ruta", "Ruta", 100, true, visible: false);
         AgregarCol("Uuid", "Uuid", 100, true, visible: false);
-        AgregarCol("Score", "Score", 50, true, visible: false);
         _grid.Columns["Uuid"]!.Name = "Uuid";
 
         _grid.DataSource = _dt;
@@ -586,14 +522,9 @@ public sealed class VisorXmlForm : Form
             _guidsAdd.Clear();
             _xmlAdd.Clear();
             _dt.Rows.Clear();
-            _busquedaActiva = false;
-            _scoreBusqueda.Clear();
-            _motivoBusqueda.Clear();
-            _lblBusqueda.Text = "";
             foreach (var (info, origen) in encontrados)
                 AgregarFila(info, origen);
 
-            RefrescarPeriodos();
             RefrescarOrigenes();
             if (_filtros.Count == 0) CrearFiltroColumnas();
             RefrescarMatches();
@@ -617,6 +548,7 @@ public sealed class VisorXmlForm : Form
         row["Sel"] = false;
         row["Origen"] = origen;
         row["Fecha"] = info.Fecha?.ToString("dd/MM/yyyy") ?? "";
+        row["FechaValor"] = info.Fecha.HasValue ? info.Fecha.Value.Date : DBNull.Value;
         row["Tipo"] = info.TipoComprobante;
         row["SerieFolio"] = info.SerieFolio;
         row["Emisor"] = info.NombreEmisor;
@@ -627,11 +559,8 @@ public sealed class VisorXmlForm : Form
         row["NombreCuenta"] = "";
         row["Sim"] = "";
         row["Estado"] = "";
-        row["Motivo"] = "";
-        row["PeriodoAux"] = PeriodoUtil.Etiqueta(PeriodoUtil.DeFecha(info.Fecha));
         row["Ruta"] = info.RutaXml;
         row["Uuid"] = info.Uuid;
-        row["Score"] = 0;
         _dt.Rows.Add(row);
     }
 
@@ -680,15 +609,8 @@ public sealed class VisorXmlForm : Form
         SetOcupado(true, "Consultando documentos del ADD…");
         try
         {
-            DateTime? desde = null, hasta = null;
-            if (PeriodoUtil.Rango(_periodoFiltro, out var d, out var h))
-            {
-                desde = d;
-                hasta = h;
-            }
-
             var listado = await AddMetadataService.ListarDocumentosAsync(
-                _empresaAddGuid, desde, hasta, maxDocumentos: 2000);
+                _empresaAddGuid, _dtpDesde.Value.Date, _dtpHasta.Value.Date.AddDays(1).AddTicks(-1), maxDocumentos: 2000);
             var docs = listado.Documentos;
             if (IsDisposed) return;
 
@@ -697,11 +619,6 @@ public sealed class VisorXmlForm : Form
             _guidsAdd.Clear();
             _xmlAdd.Clear();
             _dt.Rows.Clear();
-            _busquedaActiva = false;
-            _scoreBusqueda.Clear();
-            _motivoBusqueda.Clear();
-            _lblBusqueda.Text = "";
-
             foreach (var doc in docs.OrderByDescending(x => x.Fecha ?? DateTime.MinValue)
                                     .ThenBy(x => x.SerieFolio, StringComparer.OrdinalIgnoreCase))
             {
@@ -723,7 +640,7 @@ public sealed class VisorXmlForm : Form
             Estado(_dt.Rows.Count == 0
                 ? (listado.Incompleto && aviso.Length > 0
                     ? aviso
-                    : $"No hay XML en {(_periodoFiltro.Length > 0 ? PeriodoUtil.Etiqueta(_periodoFiltro) : "el ADD")} para {_empresaAddNombre}.")
+                    : $"No hay XML del {_dtpDesde.Value:dd/MM/yyyy} al {_dtpHasta.Value:dd/MM/yyyy} para {_empresaAddNombre}.")
                 : $"{_dt.Rows.Count} XML del ADD · {_empresaAddNombre}." +
                   (aviso.Length > 0 ? " " + aviso : ""),
                 _dt.Rows.Count == 0);
@@ -790,68 +707,16 @@ public sealed class VisorXmlForm : Form
         finally { SetOcupado(false); }
     }
 
-    private void RefrescarPeriodos()
+    private void FechaDesdeCambiada()
     {
-        var valores = _xmls.Select(x => PeriodoUtil.DeFecha(x.Fecha)).Where(p => p.Length > 0)
-            .Distinct(StringComparer.OrdinalIgnoreCase).OrderByDescending(p => p, StringComparer.OrdinalIgnoreCase).ToList();
-        if (_periodoFiltro.Length > 0 && !valores.Contains(_periodoFiltro, StringComparer.OrdinalIgnoreCase))
-            valores.Insert(0, _periodoFiltro);
-
-        _cmbPeriodo.SelectedIndexChanged -= PeriodoCambiado;
-        _cmbPeriodo.BeginUpdate();
-        _cmbPeriodo.Items.Clear();
-        _cmbPeriodo.Items.Add(new PeriodoItem { Valor = "" });
-        foreach (string p in valores) _cmbPeriodo.Items.Add(new PeriodoItem { Valor = p });
-        int idx = 0;
-        for (int i = 1; i < _cmbPeriodo.Items.Count; i++)
-            if (_cmbPeriodo.Items[i] is PeriodoItem it && it.Valor.Equals(_periodoFiltro, StringComparison.OrdinalIgnoreCase)) { idx = i; break; }
-        _cmbPeriodo.SelectedIndex = idx;
-        _periodoFiltro = (_cmbPeriodo.SelectedItem as PeriodoItem)?.Valor ?? "";
-        _cmbPeriodo.SelectedIndexChanged += PeriodoCambiado;
-        _cmbPeriodo.EndUpdate();
+        if (_dtpDesde.Value.Date > _dtpHasta.Value.Date) _dtpHasta.Value = _dtpDesde.Value.Date;
+        if (_fuenteEsAdd) Cargar(); else AplicarFiltroYCarga();
     }
 
-    private void PeriodoCambiado(object? sender, EventArgs e)
+    private void FechaHastaCambiada()
     {
-        _periodoFiltro = (_cmbPeriodo.SelectedItem as PeriodoItem)?.Valor ?? "";
-        if (_fuenteEsAdd) Cargar();
-        else AplicarFiltroYCarga();
-    }
-
-    /// <summary>Periodos disponibles para el ADD (ultimos 60 meses + todos).</summary>
-    private void PrepararPeriodosAdd()
-    {
-        _cmbPeriodo.SelectedIndexChanged -= PeriodoCambiado;
-        _cmbPeriodo.BeginUpdate();
-        try
-        {
-            _cmbPeriodo.Items.Clear();
-            _cmbPeriodo.Items.Add(new PeriodoItem { Valor = "" });
-
-            string actual = PeriodoUtil.Normalizar(_periodoFiltro);
-
-            string p = PeriodoUtil.Actual();
-            for (int i = 0; i < 60; i++)
-            {
-                _cmbPeriodo.Items.Add(new PeriodoItem { Valor = p });
-                p = PeriodoUtil.Desplazar(p, -1);
-            }
-
-            int idx = 0;
-            if (actual.Length > 0)
-                for (int i = 1; i < _cmbPeriodo.Items.Count; i++)
-                    if (_cmbPeriodo.Items[i] is PeriodoItem it &&
-                        it.Valor.Equals(actual, StringComparison.OrdinalIgnoreCase))
-                    { idx = i; break; }
-
-            _cmbPeriodo.SelectedIndex = idx;
-            _periodoFiltro = (_cmbPeriodo.SelectedItem as PeriodoItem)?.Valor ?? "";
-        }
-        finally
-        {
-            _cmbPeriodo.EndUpdate();
-            _cmbPeriodo.SelectedIndexChanged += PeriodoCambiado;
-        }
+        if (_dtpHasta.Value.Date < _dtpDesde.Value.Date) _dtpDesde.Value = _dtpHasta.Value.Date;
+        if (_fuenteEsAdd) Cargar(); else AplicarFiltroYCarga();
     }
 
     // -----------------------------------------------------------------------
@@ -995,7 +860,6 @@ public sealed class VisorXmlForm : Form
         if (esAdd)
         {
             _lblFuenteInfo.Text = $"XML ya cargados en el ADD · {item!.Nombre}";
-            PrepararPeriodosAdd();
         }
         else
         {
@@ -1021,116 +885,6 @@ public sealed class VisorXmlForm : Form
         Cargar();
     }
 
-    // -----------------------------------------------------------------------
-    // Buscar factura (RFC, nombre, monto y direccion)
-    // -----------------------------------------------------------------------
-
-    private void BuscarFactura()
-    {
-        if (_xmls.Count == 0)
-        {
-            Aviso("Primero carga los XML (carpeta o empresa del ADD) para poder buscarlos.");
-            return;
-        }
-
-        var criterios = new CriteriosBusqueda
-        {
-            Rfc = _txtBuscarRfc.Text.Trim(),
-            Nombre = _txtBuscarNombre.Text.Trim(),
-            Monto = BusquedaFacturaService.TryParseMonto(_txtBuscarMonto.Text, out var monto) ? monto : null,
-            Tolerancia = BusquedaFacturaService.TryParseMonto(_txtBuscarTolerancia.Text, out var tol) ? tol : 1m,
-            Direccion = _cmbBuscarDireccion.SelectedIndex switch
-            {
-                1 => DireccionBusqueda.MePagaron,
-                2 => DireccionBusqueda.YoPague,
-                _ => DireccionBusqueda.Ambas
-            },
-            TipoComprobante = _cmbBuscarTipo.SelectedIndex switch
-            {
-                1 => "I",
-                2 => "E",
-                3 => "P",
-                _ => ""
-            }
-        };
-
-        if (PeriodoUtil.Rango(_periodoFiltro, out var desde, out var hasta))
-        {
-            criterios = new CriteriosBusqueda
-            {
-                Rfc = criterios.Rfc,
-                Nombre = criterios.Nombre,
-                Monto = criterios.Monto,
-                Tolerancia = criterios.Tolerancia,
-                Direccion = criterios.Direccion,
-                TipoComprobante = criterios.TipoComprobante,
-                Desde = desde,
-                Hasta = hasta
-            };
-        }
-
-        if (!criterios.TieneCriterios)
-        {
-            Aviso("Captura al menos un RFC, una razón social o un monto para buscar.");
-            return;
-        }
-
-        var candidatos = BusquedaFacturaService.Buscar(_xmls, criterios);
-
-        _scoreBusqueda.Clear();
-        _motivoBusqueda.Clear();
-        foreach (var c in candidatos)
-        {
-            string clave = ClaveDe(c.Xml);
-            _scoreBusqueda[clave] = c.Score;
-            _motivoBusqueda[clave] = c.Motivos;
-        }
-
-        _busquedaActiva = true;
-        AplicarScoresBusqueda();
-        AplicarFiltroYCarga();
-
-        int visibles = _grid.Rows.Cast<DataGridViewRow>().Count(r => !r.IsNewRow && r.Visible);
-        _lblBusqueda.Text = visibles == 0
-            ? "Sin coincidencias"
-            : $"{visibles} coincidencia(s) · mejor {candidatos.FirstOrDefault()?.Score ?? 0}%";
-        _lblBusqueda.ForeColor = visibles == 0 ? Tema.Tinta : Tema.Apagado;
-    }
-
-    private void LimpiarBusqueda()
-    {
-        _txtBuscarRfc.Clear();
-        _txtBuscarNombre.Clear();
-        _txtBuscarMonto.Clear();
-        _txtBuscarTolerancia.Text = "1.00";
-        _cmbBuscarDireccion.SelectedIndex = 0;
-        _cmbBuscarTipo.SelectedIndex = 0;
-
-        _busquedaActiva = false;
-        _scoreBusqueda.Clear();
-        _motivoBusqueda.Clear();
-        _lblBusqueda.Text = "";
-        _lblBusqueda.ForeColor = Tema.Apagado;
-
-        AplicarScoresBusqueda();
-        AplicarFiltroYCarga();
-    }
-
-    /// <summary>Pasa el score/motivo de la búsqueda a las columnas ocultas del grid.</summary>
-    private void AplicarScoresBusqueda()
-    {
-        if (_dt.Rows.Count == 0) return;
-        _grid.EndEdit();
-        foreach (DataRow row in _dt.Rows)
-        {
-            string clave = row["Uuid"]?.ToString() ?? "";
-            if (clave.Length == 0) clave = row["Ruta"]?.ToString() ?? "";
-
-            row["Score"] = _busquedaActiva && _scoreBusqueda.TryGetValue(clave, out var score) ? score : 0;
-            row["Motivo"] = _busquedaActiva && _motivoBusqueda.TryGetValue(clave, out var motivo) ? motivo : "";
-        }
-    }
-
     private void RefrescarOrigenes()
     {
         var origenes = _dt.Rows.Cast<DataRow>().Select(r => r["Origen"]?.ToString() ?? "")
@@ -1147,13 +901,13 @@ public sealed class VisorXmlForm : Form
 
     private void OrigenCambiado(object? sender, EventArgs e) => AplicarFiltroYCarga();
 
-    /// <summary>Aplica los filtros (generales y por columna) y recalcula la selección.</summary>
+    /// <summary>Aplica el rango de fechas y los filtros disponibles.</summary>
     private void AplicarFiltroYCarga()
     {
         var condiciones = new List<string>();
 
-        if (_periodoFiltro.Length > 0)
-            condiciones.Add($"[PeriodoAux] = '{EscaparSql(PeriodoUtil.Etiqueta(_periodoFiltro))}'");
+        condiciones.Add($"[FechaValor] >= #{_dtpDesde.Value.ToString("MM/dd/yyyy", CultureInfo.InvariantCulture)}#");
+        condiciones.Add($"[FechaValor] < #{_dtpHasta.Value.Date.AddDays(1).ToString("MM/dd/yyyy", CultureInfo.InvariantCulture)}#");
 
         if (_chkSoloRecibidas.Checked)
         {
@@ -1161,13 +915,6 @@ public sealed class VisorXmlForm : Form
                 ? (SesionCliente.Actual?.Rfc ?? "").Trim()
                 : _empresaAddRfc.Trim();
             if (rfc.Length > 0) condiciones.Add($"[Rfc] <> '{EscaparSql(rfc)}'");
-        }
-
-        string busqueda = _txtBuscar.Text.Trim();
-        if (busqueda.Length > 0)
-        {
-            string q = EscaparSql(busqueda);
-            condiciones.Add($"([SerieFolio] LIKE '%{q}%' OR [Emisor] LIKE '%{q}%' OR [Rfc] LIKE '%{q}%' OR [Receptor] LIKE '%{q}%')");
         }
 
         if (_cmbOrigen.SelectedItem is string origen && origen != "Todos")
@@ -1186,12 +933,10 @@ public sealed class VisorXmlForm : Form
             if (condicionTotal.Length > 0) condiciones.Add(condicionTotal);
         }
 
-        if (_busquedaActiva) condiciones.Add("[Score] > 0");
-
         try
         {
             _dt.DefaultView.RowFilter = string.Join(" AND ", condiciones);
-            _dt.DefaultView.Sort = _busquedaActiva ? "Score DESC" : "";
+            _dt.DefaultView.Sort = "";
         }
         catch
         {
@@ -1248,22 +993,7 @@ public sealed class VisorXmlForm : Form
     private void AplicarSeleccionPorFiltros()
     {
         // Marca automáticamente lo visible (facturas I/E); el usuario puede desmarcar a mano.
-        // Con una búsqueda activa no se marca todo: varias facturas pueden coincidir y
-        // el usuario debe elegir la correcta antes de generar movimientos. Si solo hay
-        // una coincidencia visible, se marca para agilizar.
         if (_dt.Rows.Count == 0) return;
-
-        if (_busquedaActiva)
-        {
-            var visibles = _grid.Rows.Cast<DataGridViewRow>()
-                .Where(r => !r.IsNewRow && r.Visible).ToList();
-            if (visibles.Count == 1 && visibles[0].Cells["Sel"].Value is not true)
-            {
-                visibles[0].Cells["Sel"].Value = true;
-                ActualizarHabilitados();
-            }
-            return;
-        }
 
         _grid.EndEdit();
         _grid.EndEdit();
@@ -1322,8 +1052,6 @@ public sealed class VisorXmlForm : Form
             row["Sim"] = score > 0 ? score.ToString("P0") : "-";
             row["Estado"] = estado;
         }
-
-        AplicarScoresBusqueda();
     }
 
     private static string EscaparSql(string s) => s.Replace("'", "''");
@@ -1424,8 +1152,7 @@ public sealed class VisorXmlForm : Form
     private List<CfdiInfo> FilasMarcadas()
     {
         var lista = new List<CfdiInfo>();
-        // Solo se generan las filas visibles con el filtro/búsqueda actual; así una
-        // búsqueda no arrastra comprobantes ocultos que quedaron marcados.
+        // Solo se generan las filas visibles con los filtros actuales.
         foreach (DataGridViewRow row in _grid.Rows)
         {
             if (row.IsNewRow || !row.Visible) continue;
@@ -1470,11 +1197,14 @@ public sealed class VisorXmlForm : Form
 
         var resultado = CopiadoraXmlService.GenerarAsientos(
             plantilla, seleccionados, CuentasDisponibles.Todas, _folioInicial,
-            _modo, _cuadre, CopiadoraXmlService.UmbralConfianza, false, false, overrides);
+            _modo, _cuadre, CopiadoraXmlService.UmbralConfianza, false, false, overrides,
+            PreferenciasContabilizador.ModoReferencia, PreferenciasContabilizador.PrefijoReferencia,
+            PreferenciasContabilizador.ModoConcepto, PreferenciasContabilizador.PrefijoConcepto);
 
         AsientosGenerados.Clear();
         AsientosGenerados.AddRange(resultado.Asientos);
-        PeriodoGenerado = resultado.Asientos.Select(a => a.Periodo).FirstOrDefault(p => p.Length > 0) ?? _periodoFiltro;
+        PeriodoGenerado = resultado.Asientos.Select(a => a.Periodo).FirstOrDefault(p => p.Length > 0)
+            ?? PeriodoUtil.De(_dtpDesde.Value.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture));
 
         if (resultado.Asientos.Count == 0)
         {
@@ -1592,7 +1322,8 @@ public sealed class VisorXmlForm : Form
         foreach (var b in new[] { _btnAgregar, _btnQuitar, _btnRecargar, _btnFavoritosFuente })
             b.Enabled = !ocupado;
         _cmbFuente.Enabled = !ocupado;
-        _cmbPeriodo.Enabled = !ocupado;
+        _dtpDesde.Enabled = !ocupado;
+        _dtpHasta.Enabled = !ocupado;
         if (mensaje != null) Estado(mensaje, false);
     }
 
@@ -1635,9 +1366,4 @@ public sealed class VisorXmlForm : Form
         public override string ToString() => EsCarpeta ? Nombre : $"ADD · {Nombre}";
     }
 
-    private sealed class PeriodoItem
-    {
-        public string Valor { get; init; } = "";
-        public override string ToString() => Valor.Length == 0 ? "Todos los periodos" : PeriodoUtil.Etiqueta(Valor);
-    }
 }

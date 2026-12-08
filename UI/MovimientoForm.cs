@@ -154,13 +154,7 @@ public sealed class MovimientoForm : Form
         _txtReferencia.Text = referencia;
         _txtConcepto.Text = concepto;
 
-        _ = CuentasDisponibles.Todas; // asegura el catálogo cargado
-        var sugerencias = new AutoCompleteStringCollection();
-        var catalogo = CuentasDisponibles.ConstruirSugerencias();
-        if (catalogo.Length > 0) sugerencias.AddRange(catalogo);
-        _txtCuenta.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
-        _txtCuenta.AutoCompleteSource = AutoCompleteSource.CustomSource;
-        _txtCuenta.AutoCompleteCustomSource = sugerencias;
+        CuentasDisponibles.Habilitar(_txtCuenta);
 
         _txtCuenta.Leave += (_, _) => ActualizarNombre();
         _txtCargo.TextChanged += (_, _) => ActualizarTotalesDialogo();

@@ -53,6 +53,8 @@ public sealed class PlantillaForm : Form
         _dt.Columns.Add("Movimiento");
         _dt.Columns.Add("Concepto");
         _dt.Columns.Add("Referencia");
+        _dt.Columns.Add("ImporteOrigen");
+        _dt.Columns.Add("DetectarProveedorXml", typeof(bool));
 
         // --- Encabezado ---
         Controls.Add(Etiqueta("NOMBRE DE LA PLANTILLA *", 24, 16));
@@ -85,7 +87,7 @@ public sealed class PlantillaForm : Form
         Controls.Add(Etiqueta("CUENTA DE CUADRE (movimientos sin cuenta)", 24, 182));
         _txtCuadre.Location = new Point(24, 202);
         _txtCuadre.Width = 380;
-        ConfigurarAutocompletado(_txtCuadre);
+        CuentasDisponibles.Habilitar(_txtCuadre);
         _txtCuadre.Leave += (_, _) => _lblCuadre.Text = NombreCuenta(_txtCuadre.Text);
         Controls.Add(_txtCuadre);
         _lblCuadre.Location = new Point(414, 204);
@@ -106,7 +108,7 @@ public sealed class PlantillaForm : Form
         {
             tb.Location = new Point(14, y);
             tb.Width = 300;
-            ConfigurarAutocompletado(tb);
+            CuentasDisponibles.Habilitar(tb);
             _pnlXml.Controls.Add(tb);
             lbl.Location = new Point(324, y + 2);
             lbl.Size = new Size(470, 20);
@@ -146,12 +148,17 @@ public sealed class PlantillaForm : Form
         _grid.BackgroundColor = Tema.Papel;
         _grid.RowHeadersVisible = false;
         _grid.AllowUserToAddRows = false;
+        _grid.ColumnHeadersHeight = 42;
         _grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         _grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "Cuenta", Name = "Cuenta", HeaderText = "Cuenta", Width = 120 });
         _grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "Nombre", Name = "Nombre", HeaderText = "Nombre", Width = 200, ReadOnly = true });
         var colMov = new DataGridViewComboBoxColumn { DataPropertyName = "Movimiento", Name = "Movimiento", HeaderText = "Cargo/Abono", Width = 110 };
         colMov.Items.AddRange("Cargo", "Abono");
         _grid.Columns.Add(colMov);
+        var colImporte = new DataGridViewComboBoxColumn { DataPropertyName = "ImporteOrigen", Name = "ImporteOrigen", HeaderText = "Importe a usar", Width = 110 };
+        colImporte.Items.AddRange("Sin asignar", "Subtotal", "IVA", "Total");
+        _grid.Columns.Add(colImporte);
+        _grid.Columns.Add(new DataGridViewCheckBoxColumn { DataPropertyName = "DetectarProveedorXml", HeaderText = "Detectar proveedor XML", Width = 105 });
         _grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "Concepto", Name = "Concepto", HeaderText = "Concepto", Width = 200 });
         _grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "Referencia", Name = "Referencia", HeaderText = "Referencia", Width = 120 });
         _grid.DataSource = _dt;
@@ -175,6 +182,11 @@ public sealed class PlantillaForm : Form
         btnQuitar.Click += (_, _) => QuitarLinea();
         _pnlManual.Controls.Add(btnAgregar);
         _pnlManual.Controls.Add(btnQuitar);
+        _pnlManual.Controls.Add(new Label
+        {
+            Text = "Para generar desde un total o XML, asigna Total, Subtotal o IVA a cada cuenta. Marca «Detectar proveedor XML» solo en la cuenta que debe buscarse por emisor.",
+            Location = new Point(12, 278), Size = new Size(788, 36), Font = Tema.F(8F), ForeColor = Tema.Apagado
+        });
         Controls.Add(_pnlManual);
 
         // --- Botones ---
@@ -203,7 +215,7 @@ public sealed class PlantillaForm : Form
             _rbXml.Checked = existente.EsPlantillaXml;
             _rbManual.Checked = !existente.EsPlantillaXml;
             foreach (var lin in existente.Lineas)
-                _dt.Rows.Add(lin.Cuenta, NombreCuenta(lin.Cuenta), lin.TipoMov == 0 ? "Cargo" : "Abono", lin.Concepto, lin.Referencia);
+                _dt.Rows.Add(lin.Cuenta, NombreCuenta(lin.Cuenta), lin.TipoMov == 0 ? "Cargo" : "Abono", lin.Concepto, lin.Referencia, lin.ImporteOrigen, lin.DetectarProveedorXml);
         }
         else
         {
@@ -221,16 +233,6 @@ public sealed class PlantillaForm : Form
         Text = texto, Location = new Point(x, y), AutoSize = true,
         Font = Tema.FB(8F), ForeColor = Tema.Apagado
     };
-
-    private static void ConfigurarAutocompletado(TextBox tb)
-    {
-        var fuente = new AutoCompleteStringCollection();
-        var sugerencias = CuentasDisponibles.ConstruirSugerencias();
-        if (sugerencias.Length > 0) fuente.AddRange(sugerencias);
-        tb.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
-        tb.AutoCompleteSource = AutoCompleteSource.CustomSource;
-        tb.AutoCompleteCustomSource = fuente;
-    }
 
     private static string NombreCuenta(string? codigo)
     {
@@ -257,7 +259,7 @@ public sealed class PlantillaForm : Form
 
     private void AgregarLinea()
     {
-        _dt.Rows.Add("", "", "Cargo", "", "");
+        _dt.Rows.Add("", "", "Cargo", "", "", "Sin asignar", false);
         int idx = _dt.Rows.Count - 1;
         if (_grid.IsHandleCreated && idx >= 0 && idx < _grid.Rows.Count)
             _grid.CurrentCell = _grid.Rows[idx].Cells["Cuenta"];
@@ -323,6 +325,8 @@ public sealed class PlantillaForm : Form
                     Cuenta = cta,
                     Concepto = r["Concepto"]?.ToString() ?? "",
                     Referencia = r["Referencia"]?.ToString() ?? "",
+                    ImporteOrigen = r["ImporteOrigen"]?.ToString() ?? "Sin asignar",
+                    DetectarProveedorXml = r["DetectarProveedorXml"] is true,
                     TipoMov = string.Equals(r["Movimiento"]?.ToString(), "Abono", StringComparison.OrdinalIgnoreCase) ? 1 : 0
                 });
             }

@@ -54,6 +54,42 @@ public static class CuentasDisponibles
             .Select(Etiqueta)
             .ToArray();
 
+    /// <summary>Abre el buscador común con F4 o doble clic sobre un campo de cuenta.</summary>
+    public static void Habilitar(TextBox textBox)
+    {
+        _ = Todas;
+        var fuente = new AutoCompleteStringCollection();
+        lock (_fuentes) _fuentes.Add(fuente);
+        textBox.Disposed += (_, _) =>
+        {
+            lock (_fuentes) _fuentes.Remove(fuente);
+        };
+        var inicial = ConstruirSugerencias();
+        if (inicial.Length > 0) fuente.AddRange(inicial);
+        textBox.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+        textBox.AutoCompleteSource = AutoCompleteSource.CustomSource;
+        textBox.AutoCompleteCustomSource = fuente;
+        if (string.IsNullOrWhiteSpace(textBox.PlaceholderText))
+            textBox.PlaceholderText = "Cuenta · F4 o doble clic para buscar";
+
+        void Buscar()
+        {
+            var seleccionada = SelectorCuentaForm.Abrir(textBox.FindForm(), textBox.Text);
+            if (seleccionada == null) return;
+            textBox.Text = seleccionada.Codigo;
+            textBox.SelectionStart = textBox.TextLength;
+        }
+
+        textBox.KeyDown += (_, e) =>
+        {
+            if (e.KeyCode != Keys.F4) return;
+            Buscar();
+            e.Handled = true;
+            e.SuppressKeyPress = true;
+        };
+        textBox.MouseDoubleClick += (_, _) => Buscar();
+    }
+
     /// <summary>
     /// Activa el autocompletado del catálogo en una o varias columnas de texto de un grid.
     /// Al confirmar la celda se guarda únicamente el código (sin " · nombre").
@@ -63,6 +99,9 @@ public static class CuentasDisponibles
         if (columnas.Length == 0) return;
 
         var objetivo = new HashSet<string>(columnas, StringComparer.OrdinalIgnoreCase);
+        foreach (var columna in grid.Columns.Cast<DataGridViewColumn>())
+            if (objetivo.Contains(columna.Name))
+                columna.HeaderCell.ToolTipText = "Doble clic o F4 para buscar una cuenta del catálogo";
         var fuente = new AutoCompleteStringCollection();
 
         lock (_fuentes)
@@ -112,6 +151,65 @@ public static class CuentasDisponibles
                 e.ParsingApplied = true;
             }
         };
+
+        grid.CellDoubleClick += (_, e) =>
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0 ||
+                !objetivo.Contains(grid.Columns[e.ColumnIndex].Name)) return;
+            ElegirCuentaEnCelda(grid);
+        };
+
+        grid.KeyDown += (_, e) =>
+        {
+            if (e.KeyCode != Keys.F4 || grid.CurrentCell == null ||
+                !objetivo.Contains(grid.Columns[grid.CurrentCell.ColumnIndex].Name)) return;
+            ElegirCuentaEnCelda(grid);
+            e.Handled = true;
+        };
+
+        grid.EditingControlShowing += (_, e) =>
+        {
+            if (grid.CurrentCell == null ||
+                !objetivo.Contains(grid.Columns[grid.CurrentCell.ColumnIndex].Name) ||
+                e.Control is not TextBox tb) return;
+
+            KeyEventHandler buscar = (_, args) =>
+            {
+                if (args.KeyCode != Keys.F4) return;
+                ElegirCuentaEnCelda(grid);
+                args.Handled = true;
+                args.SuppressKeyPress = true;
+            };
+            if (tb.Tag is KeyEventHandler anterior) tb.KeyDown -= anterior;
+            tb.Tag = buscar;
+            tb.KeyDown += buscar;
+        };
+    }
+
+    private static void ElegirCuentaEnCelda(DataGridView grid)
+    {
+        var celda = grid.CurrentCell;
+        if (celda == null || celda.RowIndex < 0) return;
+        string actual = celda.EditedFormattedValue?.ToString() ?? celda.Value?.ToString() ?? "";
+        var cuenta = SelectorCuentaForm.Abrir(grid.FindForm(), actual);
+        if (cuenta == null) return;
+
+        grid.EndEdit();
+        grid.CurrentCell = celda;
+        if (grid.BeginEdit(true) && grid.EditingControl is TextBox editor)
+        {
+            editor.Text = cuenta.Codigo;
+            grid.EndEdit(); // dispara CellEndEdit para las pantallas que guardan al terminar la edición
+        }
+        else
+        {
+            celda.Value = cuenta.Codigo;
+        }
+        foreach (string columnaNombre in new[] { "Nombre", "NombreCuenta" })
+        {
+            if (grid.Columns.Contains(columnaNombre))
+                grid.Rows[celda.RowIndex].Cells[columnaNombre].Value = cuenta.Nombre;
+        }
     }
 
     /// <summary>Devuelve el código limpio si el usuario escribió/pegó "código · nombre".</summary>

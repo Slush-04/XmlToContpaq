@@ -184,6 +184,7 @@ public static class AppService
         return new CfdiInfo
         {
             SerieFolio = key,
+            Folio = folio,
             RutaXml = archivo,
             Uuid = uuid,
             TotalTexto = comp.Attribute("Total")?.Value ?? "0",

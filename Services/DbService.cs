@@ -688,6 +688,8 @@ public static class DbService
 
         // Bases creadas antes de la columna Referencia: se agrega sin perder datos.
         AsegurarColumna(conn, "plantilla_lineas", "referencia", "TEXT NOT NULL DEFAULT ''");
+        AsegurarColumna(conn, "plantilla_lineas", "importe_origen", "TEXT NOT NULL DEFAULT 'Sin asignar'");
+        AsegurarColumna(conn, "plantilla_lineas", "detectar_proveedor_xml", "INTEGER NOT NULL DEFAULT 0");
         AsegurarColumna(conn, "asiento_lineas", "referencia", "TEXT NOT NULL DEFAULT ''");
 
         // Plantillas de provisión desde XML (copiadora) y observaciones de asientos.
@@ -859,11 +861,11 @@ public static class DbService
         using var conn = new SqliteConnection(ConnectionString);
         conn.Open();
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = "SELECT orden, cuenta, concepto, referencia, tipo_mov FROM plantilla_lineas WHERE plantilla_id=@i ORDER BY orden;";
+        cmd.CommandText = "SELECT orden, cuenta, concepto, referencia, tipo_mov, importe_origen, detectar_proveedor_xml FROM plantilla_lineas WHERE plantilla_id=@i ORDER BY orden;";
         cmd.Parameters.AddWithValue("@i", id);
         using var r = cmd.ExecuteReader();
         while (r.Read())
-            l.Add(new PlantillaLinea { Orden = r.GetInt32(0), Cuenta = r.GetString(1), Concepto = r.GetString(2), Referencia = r.GetString(3), TipoMov = r.GetInt32(4) });
+            l.Add(new PlantillaLinea { Orden = r.GetInt32(0), Cuenta = r.GetString(1), Concepto = r.GetString(2), Referencia = r.GetString(3), TipoMov = r.GetInt32(4), ImporteOrigen = r.GetString(5), DetectarProveedorXml = r.GetInt32(6) != 0 });
         return l;
     }
 
@@ -915,7 +917,9 @@ public static class DbService
         foreach (var lin in p.Lineas)
         {
             using var li = conn.CreateCommand();
-            li.CommandText = "INSERT INTO plantilla_lineas (plantilla_id, orden, cuenta, concepto, referencia, tipo_mov) VALUES (@p,@o,@c,@co,@r,@t);";
+            li.CommandText = "INSERT INTO plantilla_lineas (plantilla_id, orden, cuenta, concepto, referencia, tipo_mov, importe_origen, detectar_proveedor_xml) VALUES (@p,@o,@c,@co,@r,@t,@io,@dp);";
+            li.Parameters.AddWithValue("@io", lin.ImporteOrigen);
+            li.Parameters.AddWithValue("@dp", lin.DetectarProveedorXml ? 1 : 0);
             li.Parameters.AddWithValue("@p", id);
             li.Parameters.AddWithValue("@o", orden++);
             li.Parameters.AddWithValue("@c", lin.Cuenta ?? "");
