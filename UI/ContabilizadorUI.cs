@@ -23,6 +23,7 @@ public sealed partial class PaginaContabilizador : TabPage
     private TextBox _txtCuadre = null!;
     private Label _lblCuadre = null!;
     private ListBox _lstAsientos = null!;
+    private Button _btnEliminarAsiento = null!;
     private ComboBox _cmbPeriodo = null!;
     private Label _lblPeriodoInfo = null!;
     private Panel _pnlAsientos = null!;
@@ -608,7 +609,7 @@ public sealed partial class PaginaContabilizador : TabPage
         {
             Dock = DockStyle.Fill,
             ColumnCount = 1,
-            RowCount = 5,
+            RowCount = 6,
             Padding = new Padding(10, 8, 10, 8),
             BackColor = Tema.Papel,
             Margin = new Padding(0)
@@ -618,6 +619,7 @@ public sealed partial class PaginaContabilizador : TabPage
         tlDer.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
         tlDer.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
         tlDer.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        tlDer.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
 
         var cabeceraAsientos = new Panel { Dock = DockStyle.Fill, BackColor = Tema.Papel };
         var lblTituloAsientos = new Label
@@ -670,6 +672,18 @@ public sealed partial class PaginaContabilizador : TabPage
             IntegralHeight = false
         };
         _lstAsientos.DoubleClick += (_, _) => CargarAsiento();
+        _btnEliminarAsiento = new Button
+        {
+            Text = "Eliminar asiento seleccionado",
+            Dock = DockStyle.Fill,
+            Enabled = false,
+            Margin = new Padding(0, 6, 0, 4),
+            Cursor = Cursors.Hand
+        };
+        Tema.EstilizarBoton(_btnEliminarAsiento);
+        _btnEliminarAsiento.Click += (_, _) => EliminarAsientoSeleccionado();
+        _lstAsientos.SelectedIndexChanged += (_, _) =>
+            _btnEliminarAsiento.Enabled = _lstAsientos.SelectedItem is AsientoLista;
 
         var lblHintAsientos = new Label
         {
@@ -686,6 +700,7 @@ public sealed partial class PaginaContabilizador : TabPage
         tlDer.Controls.Add(_cmbPeriodo, 0, 2);
         tlDer.Controls.Add(_lblPeriodoInfo, 0, 3);
         tlDer.Controls.Add(_lstAsientos, 0, 4);
+        tlDer.Controls.Add(_btnEliminarAsiento, 0, 5);
         cardDer.Controls.Add(tlDer);
         cardDer.Controls.Add(lblHintAsientos);
         pnlDer.Controls.Add(cardDer);

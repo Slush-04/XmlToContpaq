@@ -754,6 +754,37 @@ public sealed partial class PaginaContabilizador
         AlternarAsientos(false);
     }
 
+    private void EliminarAsientoSeleccionado()
+    {
+        if (_lstAsientos.SelectedItem is not AsientoLista item) return;
+        var asiento = item.Asiento;
+        var respuesta = MessageBox.Show(this,
+            $"¿Eliminar el asiento guardado {asiento.Folio} del {asiento.Fecha}?\n\n" +
+            $"{asiento.Concepto}\n\nTambién se eliminarán sus movimientos guardados.",
+            "Eliminar asiento", MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
+            MessageBoxDefaultButton.Button2);
+        if (respuesta != DialogResult.Yes) return;
+
+        try
+        {
+            DbService.EliminarAsiento(asiento.Id);
+            Recargar();
+            if (_editandoId == asiento.Id)
+            {
+                _editandoId = 0;
+                _dtLineas.Rows.Clear();
+                _txtConcepto.Clear();
+                _txtFolio.Text = CopiadoraXmlService.SiguienteFolio(_asientos).ToString();
+                ActualizarTotales();
+            }
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, "No se pudo eliminar el asiento: " + ex.Message,
+                "Contabilizador", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
     /// <summary>
     /// Muestra u oculta el panel de asientos guardados. Oculto, la tabla de movimientos
     /// ocupa todo el ancho; el botón «Asientos» de la barra superior lo despliega.

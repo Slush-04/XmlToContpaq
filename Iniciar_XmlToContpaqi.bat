@@ -12,7 +12,7 @@ if exist "%ROOT%.build-tools\dotnet\dotnet.exe" (
     set "DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1"
 )
 
-rem Iniciar la version actual del visor XML con grupos Emitidas y Recibidas, cada uno con Facturas y Pagos.
+rem Iniciar la version actual tras las mejoras del Contabilizador y el visor XML.
 rem Elegir la compilacion mas reciente, incluidas las hechas mientras otra version estaba abierta.
 for /f "usebackq delims=" %%F in (`powershell -NoProfile -Command "$best = Get-ChildItem -LiteralPath '%ROOT%bin' -Filter XmlToContpaqi.exe -Recurse -File -ErrorAction SilentlyContinue | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1; if ($best) { $best.FullName }"`) do set "EXE=%%F"
 

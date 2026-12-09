@@ -1082,8 +1082,10 @@ public static class DbService
         AsegurarTablasContabilizador();
         using var conn = new SqliteConnection(ConnectionString);
         conn.Open();
-        using (var a = conn.CreateCommand()) { a.CommandText = "DELETE FROM asiento_lineas WHERE asiento_id=@i;"; a.Parameters.AddWithValue("@i", id); a.ExecuteNonQuery(); }
-        using (var b = conn.CreateCommand()) { b.CommandText = "DELETE FROM asientos WHERE id=@i;"; b.Parameters.AddWithValue("@i", id); b.ExecuteNonQuery(); }
+        using var transaccion = conn.BeginTransaction();
+        using (var a = conn.CreateCommand()) { a.Transaction = transaccion; a.CommandText = "DELETE FROM asiento_lineas WHERE asiento_id=@i;"; a.Parameters.AddWithValue("@i", id); a.ExecuteNonQuery(); }
+        using (var b = conn.CreateCommand()) { b.Transaction = transaccion; b.CommandText = "DELETE FROM asientos WHERE id=@i;"; b.Parameters.AddWithValue("@i", id); b.ExecuteNonQuery(); }
+        transaccion.Commit();
     }
 }
 
