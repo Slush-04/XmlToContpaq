@@ -26,7 +26,7 @@ public sealed partial class PaginaContabilizador
             _txtConcepto.Text = plantilla.Descripcion;
         }
         foreach (var linea in dialogo.Lineas)
-            NuevaFila(linea.Cuenta, linea.Concepto, linea.Referencia, linea.Cargo.ToString("F2"), linea.Abono.ToString("F2"));
+            NuevaFila(linea.Cuenta, linea.Concepto, linea.Referencia, linea.Cargo.ToString("N2"), linea.Abono.ToString("N2"));
         Renumerar();
         ActualizarTotales();
         _lblAyudaBuscar.Text = $"Se agregaron {dialogo.Lineas.Count} movimientos. Guarda el asiento para conservarlos.";

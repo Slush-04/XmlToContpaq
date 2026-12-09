@@ -26,9 +26,6 @@ public sealed class PaginaCatalogo : TabPage
         var btnAddMayor = new Button { Text = "Cuenta mayor", Width = 140, Height = 32, BackColor = Tema.Papel, ForeColor = Tema.Tinta, FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand, Margin = new Padding(0, 4, 6, 0) };
         Tema.EstilizarBoton(btnAddMayor, primario: false);
         btnAddMayor.Click += (_, _) => AgregarMayor();
-        var btnImportar = new Button { Text = "Importar CONTPAQi", Width = 176, Height = 32, BackColor = Tema.Papel, ForeColor = Tema.Tinta, FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand, Margin = new Padding(0, 4, 6, 0) };
-        Tema.EstilizarBoton(btnImportar, primario: false);
-        btnImportar.Click += (_, _) => ImportarContpaqi();
         var btnAddSub = new Button { Text = "Subcuenta", Width = 130, Height = 32, BackColor = Tema.Papel, ForeColor = Tema.Tinta, FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand, Margin = new Padding(0, 4, 6, 0) };
         Tema.EstilizarBoton(btnAddSub, primario: false);
         btnAddSub.Click += (_, _) => AgregarSub();
@@ -39,7 +36,6 @@ public sealed class PaginaCatalogo : TabPage
         Tema.EstilizarBoton(btnSave, primario: true);
         btnSave.Click += (_, _) => Guardar();
         pnlBar.Controls.Add(_txtBuscar); pnlBar.Controls.Add(btnAddMayor);
-        pnlBar.Controls.Add(btnImportar);
         pnlBar.Controls.Add(btnAddSub); pnlBar.Controls.Add(btnDel); pnlBar.Controls.Add(btnSave);
 
         var body = new TableLayoutPanel
@@ -113,6 +109,13 @@ public sealed class PaginaCatalogo : TabPage
         Controls.Add(body);
         Controls.Add(pnlBar);
         Tema.Aplicar(this);
+        Recargar();
+    }
+
+    public void RefrescarDesdeConfiguracion()
+    {
+        _expandidos.Clear();
+        _arbolInicializado = false;
         Recargar();
     }
 
@@ -296,17 +299,6 @@ public sealed class PaginaCatalogo : TabPage
         }
 
         return lista;
-    }
-
-    private void ImportarContpaqi()
-    {
-        using var dlg = new ImportarCatalogoForm();
-        if (dlg.ShowDialog(this) == DialogResult.OK)
-        {
-            _expandidos.Clear();
-            _arbolInicializado = false;
-            Recargar();
-        }
     }
 
     private void SembrarBase()

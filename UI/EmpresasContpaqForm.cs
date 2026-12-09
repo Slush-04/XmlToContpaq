@@ -51,7 +51,6 @@ public sealed class EmpresasContpaqForm : Form
     private readonly BindingList<FilaEmpresa> _filas = new();
     private readonly BindingSource _origen = new();
 
-    private TextBox _txtCarpeta = null!;
     private Label _lblResumen = null!;
     private Label _lblAdd = null!;
     private DataGridView _grid = null!;
@@ -89,45 +88,6 @@ public sealed class EmpresasContpaqForm : Form
             Height = 38,
             Padding = new Padding(26, 0, 24, 0)
         };
-
-        var pnlCarpeta = new Panel
-        {
-            Dock = DockStyle.Top,
-            Height = 56,
-            Padding = new Padding(24, 10, 24, 8),
-            BackColor = Tema.Papel
-        };
-        var lblCarpeta = new Label
-        {
-            Text = "CARPETA BASE",
-            AutoSize = true,
-            Location = new Point(24, 8),
-            Font = Tema.FB(8F),
-            ForeColor = Tema.Apagado
-        };
-        _txtCarpeta = new TextBox
-        {
-            Location = new Point(24, 26),
-            Width = 660,
-            ReadOnly = true,
-            Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
-        };
-        var btnCarpeta = new Button
-        {
-            Text = "Cambiar carpeta…",
-            Location = new Point(694, 24),
-            Width = 150,
-            Height = 28,
-            FlatStyle = FlatStyle.Flat,
-            Cursor = Cursors.Hand,
-            Anchor = AnchorStyles.Top | AnchorStyles.Right
-        };
-        Tema.EstilizarBoton(btnCarpeta, primario: false);
-        btnCarpeta.Click += (_, _) => CambiarCarpeta();
-
-        pnlCarpeta.Controls.Add(lblCarpeta);
-        pnlCarpeta.Controls.Add(_txtCarpeta);
-        pnlCarpeta.Controls.Add(btnCarpeta);
 
         _lblResumen = new Label
         {
@@ -278,7 +238,6 @@ public sealed class EmpresasContpaqForm : Form
         Controls.Add(pnlBot);
         Controls.Add(_lblAdd);
         Controls.Add(_lblResumen);
-        Controls.Add(pnlCarpeta);
         Controls.Add(lblS);
         Controls.Add(lblT);
 
@@ -287,7 +246,7 @@ public sealed class EmpresasContpaqForm : Form
         CancelButton = btnCancelar;
 
         pnlBot.Resize += (_, _) => AjustarBotones();
-        Load += (_, _) => { AjustarBotones(); _txtCarpeta.Text = ContpaqEmpresaService.CarpetaBase; };
+        Load += (_, _) => AjustarBotones();
 
         Shown += async (_, _) => await CargarAsync();
         FormClosed += (_, _) => { try { _cts?.Cancel(); } catch { } };
@@ -312,7 +271,6 @@ public sealed class EmpresasContpaqForm : Form
         _grid.DataSource = null;
         _filas.Clear();
 
-        _txtCarpeta.Text = ContpaqEmpresaService.CarpetaBase;
 
         var existentes = ClienteService.Listar();
         foreach (var empresa in ContpaqEmpresaService.Listar())
@@ -336,8 +294,7 @@ public sealed class EmpresasContpaqForm : Form
 
         if (_filas.Count == 0)
         {
-            _lblAdd.Text = "No se encontraron carpetas de empresa en la carpeta base. " +
-                           "Usa «Cambiar carpeta…» para señalar la ubicación correcta.";
+            _lblAdd.Text = "No se encontraron empresas. Revisa la carpeta base en Configuración y Base de datos.";
             return;
         }
 
@@ -395,23 +352,6 @@ public sealed class EmpresasContpaqForm : Form
         }
         _grid.Refresh();
         ActualizarResumen();
-    }
-
-    private void CambiarCarpeta()
-    {
-        using var dlg = new FolderBrowserDialog
-        {
-            Description = "Selecciona la carpeta donde CONTPAQi guarda sus empresas (por ejemplo C:\\Compac\\Empresas).",
-            SelectedPath = Directory.Exists(ContpaqEmpresaService.CarpetaBase)
-                ? ContpaqEmpresaService.CarpetaBase
-                : @"C:\Compac\Empresas",
-            ShowNewFolderButton = false
-        };
-        if (dlg.ShowDialog(this) != DialogResult.OK) return;
-
-        ContpaqEmpresaService.GuardarCarpetaBase(dlg.SelectedPath);
-        _txtCarpeta.Text = ContpaqEmpresaService.CarpetaBase;
-        _ = CargarAsync();
     }
 
     private void Importar()

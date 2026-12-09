@@ -29,17 +29,26 @@ pasar a la lista con la flecha abajo y abrir la selección con Enter.
 
 **Pestañas (barra lateral izquierda, con iconos monocromos):**
 
-- **Dashboard & CFDIs** — Resumen de XMLs indexados, KPIs, selector de carpeta XML
 - **Generador de Pólizas** — Tabla editable de pólizas con auto-completado por reglas
 - **Mapeo RFC** — Mapeo de cuentas contables por RFC del emisor
 - **Reglas de Clasificación** — Reglas de palabras clave con **simulador en tiempo real**
 - **Configuración & Datos** — Carpeta XML, BD SQLite, historial de exportaciones, guía CONTPAQi
-- **Contabilizador** — Barra de iconos (Guardar, Borrar, Copiar, Imprimir, plantillas, ADD, Facturas XML, Asientos y Exportar TXT), encabezado del asiento, tabla de movimientos, panel desplegable de asientos guardados por periodo y exportación del TXT
+- **Contabilizador** — Barra de iconos (Guardar, Borrar, Copiar, Imprimir, plantillas, Facturas XML, Asientos y Exportar TXT), encabezado del asiento, tabla de movimientos, panel desplegable de asientos guardados por periodo y exportación del TXT
 - **Catálogo de Cuentas** — Catálogo jerárquico importado de CONTPAQi (mayores y subcuentas)
-- **Metadatos ADD** — Referencia y Observaciones de los XML ya cargados en el ADD (sin F7/F8)
+- **Conciliación bancaria** — compara movimientos de un estado PDF contra el auxiliar de CONTPAQi, señala diferencias y sugiere CFDI de forma opcional
 - **Visor XML** (dentro del Contabilizador → **Facturas XML**) — busca facturas por RFC, monto y razón social, elige entre la carpeta del proyecto o una empresa favorita del ADD y contabiliza los XML
 
+La aplicación abre en **Generador de Pólizas**. La carpeta XML se cambia desde **Configuración & Datos** y los comprobantes se revisan desde **Contabilizador → Facturas XML**.
+
 Al generar, el programa valida cada fila (fecha, folio, tipo, que exista el XML) y muestra la lista exacta de errores antes de crear el TXT.
+
+### Conciliación bancaria: estado PDF contra auxiliar de CONTPAQi
+
+Abre **Conciliación bancaria** en la barra lateral. Carga el estado bancario PDF y el reporte **Movimientos, auxiliares del catálogo** de CONTPAQi exportado a Excel `.xlsx`, CSV o TXT. La app extrae movimientos del PDF e importa el auxiliar; compara fecha, importe y sentido (depósitos contra cargos a la cuenta bancaria, retiros contra abonos), y muestra **Conciliado**, **Revisar**, **Sólo estado de cuenta** o **Sólo CONTPAQi**. Las diferencias de hasta cinco días se proponen como coincidencias por revisar. Puedes corregir los retiros y depósitos extraídos y exportar la conciliación completa a CSV.
+
+Activa **Sugerir CFDI** para buscar posibles facturas por importe y fecha entre los XML ya cargados. Es una referencia opcional: puede haber pagos parciales, agrupados o facturas fuera del periodo. La comparación principal sigue siendo banco contra auxiliar.
+
+La extracción del estado funciona con PDF que contienen texto seleccionable; los estados escaneados como imagen necesitan OCR. Los formatos bancarios varían; si no se encuentran movimientos, **Ver texto extraído** ayuda a revisar el contenido y ajustar el formato. El auxiliar Excel debe incluir encabezados reconocibles como Fecha, Concepto, Cargo y Abono.
 
 ### Barra lateral auto-ocultable
 
@@ -99,27 +108,15 @@ un tema, la app toma el modo configurado en Windows. La paleta oscura conserva e
 diseño monocromático editorial: fondos carbón (`#101010`–`#1F1F1F`), texto claro y bordes
 luminosos para mantener el contraste.
 
-### Metadatos del ADD (Referencia / Observaciones)
+### Referencia y observaciones al exportar
 
-La pestaña **Metadatos ADD** elimina el F7/F8 manual en el flujo estado de cuenta → póliza.
-
-**Atajo desde pólizas:** en la **Vista previa de pólizas** hay un botón
-`Metadatos ADD (n)` que abre esta pestaña con los UUID de esa vista previa ya cargados.
-El TXT no se genera en ese momento; vuelve a *Generar TXT* cuando termines la captura.
-
-1. Elige la **empresa (índice) del ADD**. La elección se guarda por cliente.
-2. Carga los UUID de cualquiera de estas formas:
-   - **Usar XMLs cargados**: toma los XML de la carpeta que ya escaneó la app.
-   - **Carpeta XML...**: escanea otra carpeta en ese momento.
-   - **Importar CSV/TXT**: lista simple de UUID o CSV con `UUID;Referencia;Observacion`.
-   - **Agregar UUID**: pega uno o varios.
-3. Revisa la **Referencia** (por defecto `C`, el valor literal que usa el ADD).
-4. **Consultar estado** solo lee. **Aplicar PROVISION** escribe `PROVISION` y
-   **Aplicar TRANSFERENCIA** escribe `TRANSFERENCIA` cuando se registra el ingreso.
-
-Si un UUID no existe en la empresa elegida se reporta como **NO ENCONTRADO**; no se
-busca en otras empresas. Las dos SOLCOM DEL SURESTE son índices distintos: usa el
-GUID correcto (el de más documentos suele ser el que tiene los CFDI descargados).
+En el último paso de **Exportar TXT** del Contabilizador se pregunta si deseas añadir
+referencia y observaciones. **No** exporta sin cambiar los campos; **Sí** permite
+capturar primero la referencia de los movimientos y la observación del TXT. Si los
+asientos provienen de XML con UUID, después puedes elegir la empresa del ADD y capturar
+la **referencia del visor** y sus observaciones. Esta referencia pertenece al documento
+del ADD y es independiente de la referencia de 10 caracteres del movimiento en el TXT.
+Si no hay XML asociados, solo aparece la captura para el TXT.
 
 La app invoca `tools/ActualizarMetadatosADD.ps1` con Windows PowerShell 5.1 porque
 las DLL del SACI son binarios .NET Framework. El script se copia junto al ejecutable
@@ -161,8 +158,7 @@ El grid se ordena por **Score** (RFC 50, nombre 30, importe 20) y explica cada c
 **Referencia y Observaciones al exportar.** Al confirmar la vista previa de pólizas, si hay XML con
 UUID la app pregunta si quieres capturar **Referencia** y **Observación** y escribirlas en una empresa
 del ADD. Puedes elegir la empresa, capturar los valores y **Guardar y exportar**, u **Omitir y exportar**
-para generar el TXT sin tocar el ADD. La pestaña *Metadatos ADD* sigue disponible para capturas
-masivas o para enviar UUID desde el Visor.
+para generar el TXT sin tocar el ADD.
 
 ### Publicar un ejecutable distribuible
 
@@ -176,7 +172,7 @@ dotnet publish XmlToContpaqi.csproj -c Release -r win-x64 --self-contained true 
 
 Después copia la carpeta `XMLs\`, `reglas.csv` y la carpeta `tools\` junto al `.exe`.
 `dotnet publish` ya copia `tools\ActualizarMetadatosADD.ps1`; si distribuyes solo el
-`.exe`, la pestaña **Metadatos ADD** no podrá funcionar (las demás sí).
+`.exe`, la captura del ADD durante la exportación no podrá funcionar (las demás sí).
 
 ---
 
@@ -218,7 +214,7 @@ XmlToContpaqi/
 │   ├── ContabilizadorUI.cs   # Pestaña del Contabilizador y asientos
 │   ├── BuscarFacturaUI.cs    # UI heredada de conciliación (hoy la búsqueda vive en VisorXmlForm)
 │   ├── VisorXmlForm.cs       # Visor XML: búsqueda, origen carpeta/ADD y generación de movimientos
-│   ├── AddMetadataUI.cs      # Pestaña para asignación de metadatos en el ADD
+│   ├── AddMetadataUI.cs      # Captura heredada de metadatos del ADD
 │   ├── ReferenciaExportForm.cs # Referencia/Observaciones al exportar el TXT
 │   ├── EmpresasFavoritasForm.cs # Selección de empresas favoritas del ADD
 │   ├── PreviewPolizasForm.cs # Diálogo modal de vista previa antes de generar TXT
@@ -309,7 +305,7 @@ compactos**, inspirada en el orden y tamaño de CONTPAQi pero con las acciones p
 sistema:
 
 - **Barra de herramientas**: **Guardar · Borrar · Copiar · Imprimir | Guardar plantilla ·
-  Plantillas | ADD · Facturas XML · Asientos · Exportar TXT**, agrupadas por tipo de acción.
+  Plantillas | Facturas XML · Asientos · Exportar TXT**, agrupadas por tipo de acción.
 - **Encabezado** con Fecha, Tipo, Número y Concepto.
 - **Parámetros** de plantilla, modo de generación y cuenta de cuadre.
 - **Tabla de movimientos** con buscador de cuentas y pie de **CARGOS, ABONOS y
@@ -334,8 +330,8 @@ Flujo recomendado:
    - **Sin factura**: en **Plantillas → Sin factura: capturar montos…** se cargan los
      movimientos de la plantilla y se captura el importe de cada uno.
 4. Los movimientos quedan en el Contabilizador (filtrados por **PERIODO**), listos para
-   **Guardar** o **Exportar TXT**. Antes de exportar se piden **Referencia** y
-   **Observaciones**.
+   **Guardar** o **Exportar TXT**. Al final puedes elegir si capturas **Referencia** y
+   **Observaciones** o exportas sin cambios.
 
 #### Cuenta de cuadre
 

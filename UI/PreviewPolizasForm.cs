@@ -6,9 +6,6 @@ public sealed class PreviewPolizasForm : Form
 {
     public bool Confirmado { get; private set; }
 
-    /// <summary>True si el usuario pidio abrir la captura de metadatos del ADD.</summary>
-    public bool AbrirMetadatosAdd { get; private set; }
-
     /// <summary>UUIDs de los XML incluidos en esta vista previa, sin repetir.</summary>
     public IReadOnlyList<AddTrabajo> UuidsMetadatos { get; private set; } = Array.Empty<AddTrabajo>();
 
@@ -281,24 +278,8 @@ public sealed class PreviewPolizasForm : Form
         Tema.EstilizarBoton(btnExportar, primario: true);
         btnExportar.Click += (_, _) => Confirmado = true;
 
-        var btnMetadatos = new Button
-        {
-            Text = $"Metadatos ADD ({uuidsMetadatos.Count})",
-            Width = 190,
-            Height = 36,
-            FlatStyle = FlatStyle.Flat,
-            BackColor = Tema.Papel,
-            ForeColor = Tema.Tinta,
-            Font = Tema.F(9F),
-            Cursor = Cursors.Hand,
-            Enabled = uuidsMetadatos.Count > 0
-        };
-        Tema.EstilizarBoton(btnMetadatos, primario: false);
-        btnMetadatos.Click += (_, _) => SolicitarMetadatosAdd(uuidsMetadatos);
-
         pnlBotones.Controls.Add(btnCancelar);
         pnlBotones.Controls.Add(btnExportar);
-        pnlBotones.Controls.Add(btnMetadatos);
 
         Controls.Add(pnlTxtHost);
         if (pnlWarningBanner != null)
@@ -307,22 +288,6 @@ public sealed class PreviewPolizasForm : Form
         Controls.Add(pnlBotones);
 
         Tema.Aplicar(this);
-    }
-
-    private void SolicitarMetadatosAdd(IReadOnlyList<AddTrabajo> trabajos)
-    {
-        if (trabajos.Count == 0) return;
-
-        string pregunta =
-            $"Se abrirá la pestaña «Metadatos ADD» con {trabajos.Count} documento(s) de esta vista previa.\n\n" +
-            "El TXT todavía no se genera: podrás generarlo al terminar la captura.\n\n¿Continuar?";
-
-        if (MessageBox.Show(this, pregunta, "Metadatos ADD",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
-            return;
-
-        AbrirMetadatosAdd = true;
-        DialogResult = DialogResult.Cancel;
     }
 }
 

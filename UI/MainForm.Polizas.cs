@@ -13,10 +13,9 @@ public sealed partial class MainForm
 
         DataTable dtActual = _tabMain.SelectedIndex switch
         {
-            0 => _dtXmls,
-            1 => _dtPolizas,
-            2 => _dtCuentas,
-            3 => _dtReglas,
+            0 => _dtPolizas,
+            1 => _dtCuentas,
+            2 => _dtReglas,
             _ => null!
         };
 
@@ -689,23 +688,13 @@ public sealed partial class MainForm
             return;
         }
 
-        string rutaInicial = SesionCliente.CarpetaSalidaSugerida;
-        using var dlgGuardar = new SaveFileDialog
+        string rutaFinal;
+        try { rutaFinal = ConfiguracionRutas.NuevaRutaSalida("polizas_importar", ".txt"); }
+        catch (Exception ex)
         {
-            Title = "Guardar el TXT de pólizas para CONTPAQi",
-            Filter = "TXT CONTPAQi (*.txt)|*.txt|Todos los archivos (*.*)|*.*",
-            FileName = "polizas_importar.txt",
-            InitialDirectory = Directory.Exists(rutaInicial) ? rutaInicial : SesionCliente.CarpetaDatos,
-            OverwritePrompt = true,
-            RestoreDirectory = true
-        };
-        if (dlgGuardar.ShowDialog(this) != DialogResult.OK)
-        {
-            _lblStatusText.Text = "Generación cancelada: no se eligió dónde guardar el TXT.";
+            MessageBox.Show(this, ex.Message, "Carpeta de salida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
-
-        string rutaFinal = dlgGuardar.FileName;
         string rutaTemporal = Path.Combine(AppPaths.BaseDir, "polizas_preview.tmp");
 
         try
@@ -714,17 +703,6 @@ public sealed partial class MainForm
 
             using var preview = new PreviewPolizasForm(_polizas, _xmlIndice, _reglas, rutaTemporal, rutaFinal, _mapaHistorialExportaciones, _tipoPolGlobal);
             var resultadoPreview = preview.ShowDialog(this);
-
-            // El usuario prefirio capturar primero Referencia/Observacion en el ADD.
-            if (preview.AbrirMetadatosAdd)
-            {
-                IrAPestana(7);
-                int cargados = _paginaAddMetadata.Precargar(preview.UuidsMetadatos, "la vista previa de pólizas");
-                _lblStatusText.Text =
-                    $"Metadatos ADD: {cargados} UUID(s) de la vista previa. " +
-                    "Elige la empresa, consulta o aplica PROVISION/TRANSFERENCIA; el TXT aún no se generó.";
-                return;
-            }
 
             if (resultadoPreview != DialogResult.OK)
             {

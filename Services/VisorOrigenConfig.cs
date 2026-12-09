@@ -10,6 +10,7 @@ namespace XmlToContpaqi;
 public static class VisorOrigenConfig
 {
     public const string OrigenCarpeta = "carpeta";
+    public const string OrigenCarpetasConfiguradas = "carpetas_configuradas";
 
     private const string ClaveOrigen = "xml_origen";
     private const string ClaveFavoritas = "add_empresas_favoritas";
@@ -26,7 +27,8 @@ public static class VisorOrigenConfig
     }
 
     public static bool EsCarpeta => Origen.Length == 0 ||
-        Origen.Equals(OrigenCarpeta, StringComparison.OrdinalIgnoreCase);
+        Origen.Equals(OrigenCarpeta, StringComparison.OrdinalIgnoreCase) ||
+        Origen.Equals(OrigenCarpetasConfiguradas, StringComparison.OrdinalIgnoreCase);
 
     public static string EmpresaGuidSeleccionada => EsCarpeta ? "" : Origen;
 
@@ -36,7 +38,8 @@ public static class VisorOrigenConfig
         try
         {
             DbService.GuardarConfig(ClaveOrigen, valor);
-            if (!valor.Equals(OrigenCarpeta, StringComparison.OrdinalIgnoreCase))
+            if (!valor.Equals(OrigenCarpeta, StringComparison.OrdinalIgnoreCase) &&
+                !valor.Equals(OrigenCarpetasConfiguradas, StringComparison.OrdinalIgnoreCase))
                 DbService.GuardarConfig(ClaveEmpresaAdd, valor);
         }
         catch { }

@@ -161,12 +161,22 @@ public sealed class MovimientoForm : Form
         _txtAbono.TextChanged += (_, _) => ActualizarTotalesDialogo();
         _txtCargo.Leave += (_, _) =>
         {
-            if (Importe(_txtCargo.Text) > 0) _txtAbono.Text = "";
+            decimal importe = Importe(_txtCargo.Text);
+            if (importe > 0)
+            {
+                _txtCargo.Text = importe.ToString("N2");
+                _txtAbono.Text = "";
+            }
             ActualizarTotalesDialogo();
         };
         _txtAbono.Leave += (_, _) =>
         {
-            if (Importe(_txtAbono.Text) > 0) _txtCargo.Text = "";
+            decimal importe = Importe(_txtAbono.Text);
+            if (importe > 0)
+            {
+                _txtAbono.Text = importe.ToString("N2");
+                _txtCargo.Text = "";
+            }
             ActualizarTotalesDialogo();
         };
 

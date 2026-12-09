@@ -16,28 +16,24 @@ namespace XmlToContpaqi;
 /// </summary>
 public sealed class VisorXmlForm : Form
 {
-    private const string ClaveCarpetas = "xml_visor_carpetas";
-
-    private readonly Func<IReadOnlyList<CfdiInfo>>? _proveedorIndexados;
     private readonly List<string> _carpetas = new();
     private readonly List<CfdiInfo> _xmls = new();
     private readonly Dictionary<string, CfdiInfo> _porClave = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _cuentasManuales = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, TextBox> _filtros = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, Label> _titulosCol = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<int> _anchosManuales = new();
+    private bool _ajustandoColumnas;
 
     private readonly PlantillaAsiento? _plantilla;
     private readonly ModoGeneracion _modo;
     private readonly string _cuadre;
 
-    private ListBox _lstCarpetas = null!;
     private CheckBox _chkRecursivo = null!;
-    private CheckBox _chkIndexados = null!;
-    private CheckBox _chkSoloRecibidas = null!;
     private DateTimePicker _dtpDesde = null!, _dtpHasta = null!;
-    private ComboBox _cmbOrigen = null!;
+    private GroupBox _grupoEmitidas = null!, _grupoRecibidas = null!;
+    private bool _emitidasSeleccionadas, _pagosSeleccionados;
     private ComboBox _cmbFuente = null!;
-    private Button _btnFavoritosFuente = null!;
     private Label _lblFuenteInfo = null!;
     private TextBox _filtroTotal = null!;
     private DataTable _dt = null!;
@@ -45,8 +41,8 @@ public sealed class VisorXmlForm : Form
     private Panel _pnlFiltro = null!;
     private Label _lblResumenGen = null!;
     private Label _lblEstado = null!;
-    private Button _btnAgregar = null!, _btnQuitar = null!, _btnRecargar = null!;
-    private Button _btnGenerar = null!, _btnDetalle = null!, _btnMetadatos = null!, _btnAbrir = null!, _btnCopiar = null!;
+    private Button _btnRecargar = null!;
+    private Button _btnGenerar = null!, _btnDetalle = null!, _btnAbrir = null!, _btnCopiar = null!;
 
     private bool _ocupado;
 
@@ -68,10 +64,8 @@ public sealed class VisorXmlForm : Form
         ModoGeneracion modo,
         string cuentaCuadre,
         string periodo,
-        int folioInicial,
-        Func<IReadOnlyList<CfdiInfo>>? proveedorIndexados = null)
+        int folioInicial)
     {
-        _proveedorIndexados = proveedorIndexados;
         _plantilla = plantillaInicial;
         _modo = modo;
         _cuadre = cuentaCuadre ?? "";
@@ -92,40 +86,22 @@ public sealed class VisorXmlForm : Form
         CargarCarpetasGuardadas();
 
         _dt = new DataTable();
-        foreach (string c in new[] { "Sel", "Origen", "Fecha", "FechaValor", "Tipo", "SerieFolio", "Emisor", "Rfc", "Receptor", "Total", "Cuenta", "NombreCuenta", "Sim", "Estado", "Ruta", "Uuid" })
+        foreach (string c in new[] { "Sel", "Fecha", "FechaValor", "FechaPago", "Tipo", "Serie", "Folio", "FormaPago", "Emisor", "Rfc", "Receptor", "RfcReceptor", "Total", "Cuenta", "NombreCuenta", "Sim", "Estado", "Ruta", "Uuid" })
             _dt.Columns.Add(c, c == "Sel" ? typeof(bool) : c == "Total" ? typeof(decimal) : c == "FechaValor" ? typeof(DateTime) : typeof(string));
 
         // ---------------------------------------------------------------
         // Barra superior: carpetas + filtros
         // ---------------------------------------------------------------
-        var pnlTop = new Panel { Dock = DockStyle.Top, Height = 250, BackColor = Tema.Papel, Padding = new Padding(12, 8, 12, 8) };
+        var pnlTop = new Panel { Dock = DockStyle.Top, Height = 185, BackColor = Tema.Papel, Padding = new Padding(12, 8, 12, 8) };
         Tema.EstilizarTarjeta(pnlTop);
 
-        pnlTop.Controls.Add(Etiqueta("CARPETAS DE XML", 14, 8));
-        _lstCarpetas = new ListBox { Location = new Point(14, 28), Size = new Size(300, 104), IntegralHeight = false };
-        _lstCarpetas.DoubleClick += (_, _) => AbrirCarpetaListada();
-        Tema.EstilizarLista(_lstCarpetas);
-        pnlTop.Controls.Add(_lstCarpetas);
-
-        _btnAgregar = Boton("Agregar carpeta…", 322, 28, 130, 30);
-        _btnAgregar.Click += (_, _) => AgregarCarpeta();
-        _btnQuitar = Boton("Quitar", 322, 64, 130, 30);
-        _btnQuitar.Click += (_, _) => QuitarCarpeta();
-        _btnRecargar = Boton("Recargar", 322, 100, 130, 30);
+        _btnRecargar = Boton("Recargar XML", 14, 36, 130, 30);
         _btnRecargar.Click += (_, _) => Cargar();
-        pnlTop.Controls.Add(_btnAgregar);
-        pnlTop.Controls.Add(_btnQuitar);
         pnlTop.Controls.Add(_btnRecargar);
 
-        _chkRecursivo = new CheckBox { Text = "Incluir subcarpetas", Checked = true, Location = new Point(470, 32), AutoSize = true, Font = Tema.F(8.5F), ForeColor = Tema.Texto };
-        _chkIndexados = new CheckBox { Text = "XMLs ya cargados (índice / ADD)", Location = new Point(470, 58), AutoSize = true, Font = Tema.F(8.5F), ForeColor = Tema.Texto };
-        _chkSoloRecibidas = new CheckBox { Text = "Solo recibidas (proveedores)", Checked = true, Location = new Point(470, 84), AutoSize = true, Font = Tema.F(8.5F), ForeColor = Tema.Texto };
+        _chkRecursivo = new CheckBox { Text = "Incluir subcarpetas", Checked = true, Location = new Point(162, 41), AutoSize = true, Font = Tema.F(8.5F), ForeColor = Tema.Texto };
         pnlTop.Controls.Add(_chkRecursivo);
-        pnlTop.Controls.Add(_chkIndexados);
-        pnlTop.Controls.Add(_chkSoloRecibidas);
         _chkRecursivo.CheckedChanged += (_, _) => Cargar();
-        _chkIndexados.CheckedChanged += (_, _) => Cargar();
-        _chkSoloRecibidas.CheckedChanged += (_, _) => AplicarSeleccionPorFiltros();
 
         // Resumen de lo que se usará al generar (se define en el Contabilizador).
         var cardResumen = new Panel
@@ -143,38 +119,51 @@ public sealed class VisorXmlForm : Form
         });
         pnlTop.Controls.Add(cardResumen);
 
-        // Fila de origen de los XML: carpeta del proyecto o empresa favorita del ADD.
-        pnlTop.Controls.Add(Etiqueta("FUENTE DE XML", 14, 140));
-        _cmbFuente = new ComboBox { Location = new Point(14, 160), Width = 340, DropDownStyle = ComboBoxStyle.DropDownList, Font = Tema.F(8.5F) };
+        pnlTop.Controls.Add(Etiqueta("FUENTE DE XML", 14, 8));
+        _cmbFuente = new ComboBox { Location = new Point(14, 28), Width = 580, DropDownStyle = ComboBoxStyle.DropDownList, Font = Tema.F(8.5F) };
         pnlTop.Controls.Add(_cmbFuente);
-
-        _btnFavoritosFuente = Boton("Favoritos…", 362, 158, 110, 30);
-        _btnFavoritosFuente.Click += (_, _) => AdministrarFavoritos();
-        pnlTop.Controls.Add(_btnFavoritosFuente);
+        _btnRecargar.Location = new Point(610, 28);
+        _chkRecursivo.Location = new Point(14, 59);
 
         _lblFuenteInfo = new Label
         {
-            Location = new Point(484, 164), AutoSize = true, Font = Tema.F(8.5F),
+            Location = new Point(14, 80), Size = new Size(760, 20), Font = Tema.F(8.5F),
             ForeColor = Tema.Apagado, AutoEllipsis = true
         };
         pnlTop.Controls.Add(_lblFuenteInfo);
 
         // Fila de filtros
-        pnlTop.Controls.Add(Etiqueta("DESDE", 14, 194));
-        _dtpDesde = new DateTimePicker { Location = new Point(14, 212), Width = 150, Format = DateTimePickerFormat.Custom, CustomFormat = "dd/MM/yyyy", Value = fechaInicio };
+        pnlTop.Controls.Add(Etiqueta("DESDE", 14, 112));
+        _dtpDesde = new DateTimePicker { Location = new Point(14, 132), Width = 150, Format = DateTimePickerFormat.Custom, CustomFormat = "dd/MM/yyyy", Value = fechaInicio };
         pnlTop.Controls.Add(_dtpDesde);
-        pnlTop.Controls.Add(Etiqueta("HASTA", 180, 194));
-        _dtpHasta = new DateTimePicker { Location = new Point(180, 212), Width = 150, Format = DateTimePickerFormat.Custom, CustomFormat = "dd/MM/yyyy", Value = fechaFin };
+        pnlTop.Controls.Add(Etiqueta("HASTA", 180, 112));
+        _dtpHasta = new DateTimePicker { Location = new Point(180, 132), Width = 150, Format = DateTimePickerFormat.Custom, CustomFormat = "dd/MM/yyyy", Value = fechaFin };
         pnlTop.Controls.Add(_dtpHasta);
         _dtpDesde.ValueChanged += (_, _) => FechaDesdeCambiada();
         _dtpHasta.ValueChanged += (_, _) => FechaHastaCambiada();
 
-        pnlTop.Controls.Add(Etiqueta("ORIGEN", 350, 194));
-        _cmbOrigen = new ComboBox { Location = new Point(350, 212), Width = 170, DropDownStyle = ComboBoxStyle.DropDownList, Font = Tema.F(8.5F) };
-        _cmbOrigen.Items.Add("Todos");
-        _cmbOrigen.SelectedIndex = 0;
-        _cmbOrigen.SelectedIndexChanged += (_, _) => AplicarFiltroYCarga();
-        pnlTop.Controls.Add(_cmbOrigen);
+        _grupoEmitidas = new GroupBox { Text = "EMITIDAS", Location = new Point(350, 106), Size = new Size(188, 68), Font = Tema.FB(8F), ForeColor = Tema.Apagado };
+        _grupoRecibidas = new GroupBox { Text = "RECIBIDAS", Location = new Point(548, 106), Size = new Size(188, 68), Font = Tema.FB(8F), ForeColor = Tema.Apagado };
+        var emitidasFacturas = new RadioButton { Text = "Facturas", Location = new Point(10, 28), Width = 85, Font = Tema.F(8.5F) };
+        var emitidasPagos = new RadioButton { Text = "Pagos", Location = new Point(98, 28), Width = 75, Font = Tema.F(8.5F) };
+        var recibidasFacturas = new RadioButton { Text = "Facturas", Location = new Point(10, 28), Width = 85, Font = Tema.F(8.5F), Checked = true };
+        var recibidasPagos = new RadioButton { Text = "Pagos", Location = new Point(98, 28), Width = 75, Font = Tema.F(8.5F) };
+        _grupoEmitidas.Controls.AddRange(new Control[] { emitidasFacturas, emitidasPagos });
+        _grupoRecibidas.Controls.AddRange(new Control[] { recibidasFacturas, recibidasPagos });
+        pnlTop.Controls.Add(_grupoEmitidas);
+        pnlTop.Controls.Add(_grupoRecibidas);
+        var opciones = new[] { emitidasFacturas, emitidasPagos, recibidasFacturas, recibidasPagos };
+        void Elegir(RadioButton opcion, bool emitidas, bool pagos)
+        {
+            if (!opcion.Checked) return;
+            foreach (var otra in opciones)
+                if (!ReferenceEquals(otra, opcion)) otra.Checked = false;
+            SeleccionarVista(emitidas, pagos);
+        }
+        emitidasFacturas.CheckedChanged += (_, _) => Elegir(emitidasFacturas, true, false);
+        emitidasPagos.CheckedChanged += (_, _) => Elegir(emitidasPagos, true, true);
+        recibidasFacturas.CheckedChanged += (_, _) => Elegir(recibidasFacturas, false, false);
+        recibidasPagos.CheckedChanged += (_, _) => Elegir(recibidasPagos, false, true);
 
         void AjustarBarra()
         {
@@ -192,6 +181,7 @@ public sealed class VisorXmlForm : Form
         _pnlFiltro = new Panel { Dock = DockStyle.Top, Height = 48, BackColor = Tema.Papel };
 
         ConstruirGridXml();
+        ActualizarColumnasDireccion();
         cardLista.Controls.Add(_grid);
         cardLista.Controls.Add(_pnlFiltro);
         cardLista.Controls.Add(Titulo("XML DISPONIBLES · marca los que quieras provisionar · doble clic para ver el detalle"));
@@ -209,7 +199,7 @@ public sealed class VisorXmlForm : Form
 
         _lblEstado = new Label
         {
-            Dock = DockStyle.Fill, Text = "Agrega carpetas de XML o carga los ya indexados.",
+            Dock = DockStyle.Fill, Text = "Las carpetas y la fuente se administran en Configuración y Base de datos.",
             TextAlign = ContentAlignment.MiddleLeft, Font = Tema.F(8.5F), ForeColor = Tema.Apagado, AutoEllipsis = true
         };
 
@@ -219,15 +209,12 @@ public sealed class VisorXmlForm : Form
         _btnGenerar.Click += (_, _) => Generar();
         _btnDetalle = Boton("Ver detalle", 0, 0, 110, 32);
         _btnDetalle.Click += (_, _) => AbrirDetalleSeleccionado();
-        _btnMetadatos = Boton("Enviar UUID a Metadatos ADD", 0, 0, 205, 32);
-        _btnMetadatos.Click += (_, _) => EnviarAMetadatos();
         _btnAbrir = Boton("Abrir XML", 0, 0, 96, 32);
         _btnAbrir.Click += (_, _) => AbrirXmlSeleccionado();
         _btnCopiar = Boton("Copiar UUID", 0, 0, 108, 32);
         _btnCopiar.Click += (_, _) => CopiarUuid();
         flujo.Controls.Add(_btnGenerar);
         flujo.Controls.Add(_btnDetalle);
-        flujo.Controls.Add(_btnMetadatos);
         flujo.Controls.Add(_btnAbrir);
         flujo.Controls.Add(_btnCopiar);
 
@@ -240,7 +227,6 @@ public sealed class VisorXmlForm : Form
 
         Tema.Aplicar(this);
         CargarFuentes();
-        RefrescarListaCarpetas();
         InicializarResumen();
         ActualizarHabilitados();
         Shown += (_, _) => { if (_dt.Rows.Count == 0) Cargar(); };
@@ -269,13 +255,15 @@ public sealed class VisorXmlForm : Form
         };
 
         _grid.Columns.Add(new DataGridViewCheckBoxColumn { DataPropertyName = "Sel", Name = "Sel", HeaderText = "", Width = 32 });
-        AgregarCol("Origen", "Origen", 100, true);
         AgregarCol("Fecha", "Fecha", 78, true);
-        AgregarCol("Tipo", "Tipo", 42, true);
-        AgregarCol("SerieFolio", "Serie-Folio", 98, true);
+        AgregarCol("FechaPago", "Fecha de pago", 105, true, visible: false);
+        AgregarCol("Serie", "Serie", 65, true);
+        AgregarCol("Folio", "Folio", 85, true);
+        AgregarCol("FormaPago", "Forma de pago", 105, true);
         AgregarCol("Emisor", "Emisor", 190, true);
         AgregarCol("Rfc", "RFC emisor", 100, true);
         AgregarCol("Receptor", "Receptor", 160, true);
+        AgregarCol("RfcReceptor", "RFC receptor", 100, true);
         _grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             DataPropertyName = "Total", Name = "Total", HeaderText = "Total", Width = 90, ReadOnly = true,
@@ -315,6 +303,7 @@ public sealed class VisorXmlForm : Form
         _grid.ColumnWidthChanged += (_, _) => SincronizarFiltroColumnas();
         _grid.Resize += (_, _) => SincronizarFiltroColumnas();
         _grid.Scroll += (_, _) => SincronizarFiltroColumnas();
+        _grid.ColumnWidthChanged += (_, e) => { if (!_ajustandoColumnas) _anchosManuales.Add(e.Column.Index); };
         return _grid;
     }
 
@@ -362,6 +351,58 @@ public sealed class VisorXmlForm : Form
                 _filtros[col.Name] = tb;
             }
         }
+        SincronizarFiltroColumnas();
+    }
+
+    private string TipoSeleccionado => _pagosSeleccionados ? "P" : "I";
+    private string VistaSeleccionada => _pagosSeleccionados
+        ? (_emitidasSeleccionadas ? "pagos emitidos" : "pagos recibidos")
+        : (_emitidasSeleccionadas ? "facturas emitidas" : "facturas recibidas");
+
+    private void SeleccionarVista(bool emitidas, bool pagos)
+    {
+        bool cambiarTipo = _pagosSeleccionados != pagos;
+        _emitidasSeleccionadas = emitidas;
+        _pagosSeleccionados = pagos;
+        ActualizarColumnasDireccion();
+        _grid.Columns["FechaPago"]!.Visible = pagos;
+        ReconstruirFiltrosColumnas();
+        if (_fuenteEsAdd && cambiarTipo) Cargar();
+        else { AplicarFiltroYCarga(); AjustarAnchosAlContenido(); }
+    }
+
+    private void ActualizarColumnasDireccion()
+    {
+        bool emitidas = _emitidasSeleccionadas;
+        _grid.Columns["Emisor"]!.Visible = !emitidas;
+        _grid.Columns["Rfc"]!.Visible = !emitidas;
+        _grid.Columns["Receptor"]!.Visible = emitidas;
+        _grid.Columns["RfcReceptor"]!.Visible = emitidas;
+    }
+
+    private void ReconstruirFiltrosColumnas()
+    {
+        _pnlFiltro.Controls.Clear();
+        _filtros.Clear();
+        _titulosCol.Clear();
+        _filtroTotal = null!;
+        CrearFiltroColumnas();
+    }
+
+    private void AjustarAnchosAlContenido()
+    {
+        _ajustandoColumnas = true;
+        try
+        {
+            foreach (DataGridViewColumn col in _grid.Columns)
+            {
+                if (!col.Visible || _anchosManuales.Contains(col.Index) || col.Name == "Sel") continue;
+                int preferido = Math.Max(col.GetPreferredWidth(DataGridViewAutoSizeColumnMode.AllCells, true),
+                    TextRenderer.MeasureText(col.HeaderText, Tema.FB(7.8F)).Width + 10);
+                col.Width = Math.Clamp(preferido + 8, 55, col.Name is "Emisor" or "Receptor" or "NombreCuenta" ? 230 : 145);
+            }
+        }
+        finally { _ajustandoColumnas = false; }
         SincronizarFiltroColumnas();
     }
 
@@ -417,61 +458,10 @@ public sealed class VisorXmlForm : Form
 
     private void CargarCarpetasGuardadas()
     {
-        string guardadas = DbService.ObtenerConfig(ClaveCarpetas, "");
-        foreach (string linea in (guardadas ?? "").Replace("\r", "").Split('\n'))
-        {
-            string ruta = linea.Trim();
-            if (ruta.Length > 0 && !_carpetas.Contains(ruta, StringComparer.OrdinalIgnoreCase))
-                _carpetas.Add(ruta);
-        }
-        string porDefecto = SesionCliente.CarpetaXmlDefecto;
-        if (Directory.Exists(porDefecto) && !_carpetas.Contains(porDefecto, StringComparer.OrdinalIgnoreCase))
-            _carpetas.Insert(0, porDefecto);
-    }
-
-    private void GuardarCarpetas() { try { DbService.GuardarConfig(ClaveCarpetas, string.Join("\n", _carpetas)); } catch { } }
-
-    private void RefrescarListaCarpetas()
-    {
-        _lstCarpetas.BeginUpdate();
-        _lstCarpetas.Items.Clear();
-        foreach (string c in _carpetas) _lstCarpetas.Items.Add(c);
-        _lstCarpetas.EndUpdate();
-        if (_lstCarpetas.Items.Count > 0 && _lstCarpetas.SelectedIndex < 0) _lstCarpetas.SelectedIndex = 0;
-    }
-
-    private void AgregarCarpeta()
-    {
-        using var dlg = new FolderBrowserDialog
-        {
-            Description = "Carpeta con XML (puedes agregar varias)",
-            UseDescriptionForTitle = true,
-            SelectedPath = Directory.Exists(SesionCliente.CarpetaXmlDefecto) ? SesionCliente.CarpetaXmlDefecto : ""
-        };
-        if (dlg.ShowDialog(this) != DialogResult.OK) return;
-        if (!_carpetas.Contains(dlg.SelectedPath, StringComparer.OrdinalIgnoreCase))
-        {
-            _carpetas.Add(dlg.SelectedPath);
-            GuardarCarpetas();
-            RefrescarListaCarpetas();
-            _lstCarpetas.SelectedItem = dlg.SelectedPath;
-        }
-        Cargar();
-    }
-
-    private void QuitarCarpeta()
-    {
-        if (_lstCarpetas.SelectedItem is not string ruta) return;
-        _carpetas.RemoveAll(c => c.Equals(ruta, StringComparison.OrdinalIgnoreCase));
-        GuardarCarpetas();
-        RefrescarListaCarpetas();
-        Cargar();
-    }
-
-    private void AbrirCarpetaListada()
-    {
-        if (_lstCarpetas.SelectedItem is not string ruta || !Directory.Exists(ruta)) return;
-        try { Process.Start(new ProcessStartInfo(ruta) { UseShellExecute = true }); } catch { }
+        _carpetas.AddRange(ConfiguracionRutas.CarpetasVisor);
+        string configurada = DbService.ObtenerConfig("CarpetaXml", "");
+        if (Directory.Exists(configurada) && !_carpetas.Contains(configurada, StringComparer.OrdinalIgnoreCase))
+            _carpetas.Insert(0, configurada);
     }
 
     // -----------------------------------------------------------------------
@@ -491,30 +481,27 @@ public sealed class VisorXmlForm : Form
         SetOcupado(true, "Leyendo XML…");
         try
         {
-            var encontrados = new List<(CfdiInfo Info, string Origen)>();
+            var encontrados = new List<CfdiInfo>();
             var uuids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             bool recursivo = _chkRecursivo.Checked;
 
-            foreach (string carpeta in _carpetas)
+            IEnumerable<string> carpetas = (_cmbFuente.SelectedItem as FuenteItem)?.EsProyecto == true
+                ? new[] { SesionCliente.CarpetaXmlDefecto }
+                : _carpetas;
+            if ((_cmbFuente.SelectedItem as FuenteItem)?.EsProyecto == true)
+                Directory.CreateDirectory(SesionCliente.CarpetaXmlDefecto);
+            foreach (string carpeta in carpetas)
             {
                 if (!Directory.Exists(carpeta)) continue;
-                string origen = NombreCorto(carpeta);
                 foreach (var info in CopiadoraXmlService.CargarXmls(carpeta, recursivo))
                 {
                     if (!string.IsNullOrWhiteSpace(info.Uuid) && !uuids.Add(info.Uuid)) continue;
-                    encontrados.Add((info, origen));
+                    encontrados.Add(info);
                 }
             }
 
-            if (_chkIndexados.Checked && _proveedorIndexados != null)
-                foreach (var info in _proveedorIndexados())
-                {
-                    if (!string.IsNullOrWhiteSpace(info.Uuid) && !uuids.Add(info.Uuid)) continue;
-                    encontrados.Add((info, "Indexados"));
-                }
-
-            encontrados = encontrados.OrderBy(x => x.Info.Fecha ?? DateTime.MinValue)
-                                     .ThenBy(x => x.Info.SerieFolio, StringComparer.OrdinalIgnoreCase)
+            encontrados = encontrados.OrderBy(x => x.Fecha ?? DateTime.MinValue)
+                                     .ThenBy(x => x.SerieFolio, StringComparer.OrdinalIgnoreCase)
                                      .ToList();
 
             _xmls.Clear();
@@ -522,38 +509,40 @@ public sealed class VisorXmlForm : Form
             _guidsAdd.Clear();
             _xmlAdd.Clear();
             _dt.Rows.Clear();
-            foreach (var (info, origen) in encontrados)
-                AgregarFila(info, origen);
+            foreach (var info in encontrados)
+                AgregarFila(info);
 
-            RefrescarOrigenes();
             if (_filtros.Count == 0) CrearFiltroColumnas();
             RefrescarMatches();
             AplicarFiltroYCarga();
+            AjustarAnchosAlContenido();
 
-            Estado(_dt.Rows.Count == 0
-                ? "No se encontraron XML. Agrega una carpeta o revisa la ruta."
-                : $"{_dt.Rows.Count} XML disponibles.", _dt.Rows.Count == 0);
+            if (_dt.Rows.Count == 0)
+                Estado("No se encontraron XML. Revisa la carpeta seleccionada.", true);
         }
         catch (Exception ex) { Estado("No se pudieron leer los XML: " + ex.Message, true); }
         finally { SetOcupado(false); }
         ActualizarHabilitados();
     }
 
-    private void AgregarFila(CfdiInfo info, string origen)
+    private void AgregarFila(CfdiInfo info)
     {
         _xmls.Add(info);
         _porClave[ClaveDe(info)] = info;
 
         var row = _dt.NewRow();
         row["Sel"] = false;
-        row["Origen"] = origen;
         row["Fecha"] = info.Fecha?.ToString("dd/MM/yyyy") ?? "";
+        row["FechaPago"] = info.FechaPago?.ToString("dd/MM/yyyy") ?? "";
         row["FechaValor"] = info.Fecha.HasValue ? info.Fecha.Value.Date : DBNull.Value;
         row["Tipo"] = info.TipoComprobante;
-        row["SerieFolio"] = info.SerieFolio;
+        row["Serie"] = info.Serie;
+        row["Folio"] = info.Folio;
+        row["FormaPago"] = info.FormaPago;
         row["Emisor"] = info.NombreEmisor;
         row["Rfc"] = info.RfcEmisor;
         row["Receptor"] = info.ReceptorMostrado;
+        row["RfcReceptor"] = info.RfcReceptor;
         row["Total"] = info.Total;
         row["Cuenta"] = "";
         row["NombreCuenta"] = "";
@@ -569,6 +558,8 @@ public sealed class VisorXmlForm : Form
     {
         Uuid = d.Uuid,
         SerieFolio = d.SerieFolio,
+        Serie = d.Serie,
+        Folio = d.Folio,
         Fecha = d.Fecha,
         TotalTexto = string.IsNullOrWhiteSpace(d.Total) ? "0" : d.Total,
         SubTotalTexto = string.IsNullOrWhiteSpace(d.Total) ? "0" : d.Total,
@@ -625,25 +616,31 @@ public sealed class VisorXmlForm : Form
                 var info = AInfoAdd(doc);
                 if (info.Uuid.Length > 0 && doc.GuidDocument.Length > 0)
                     _guidsAdd[info.Uuid] = doc.GuidDocument;
-                AgregarFila(info, $"ADD · {_empresaAddNombre}");
+                AgregarFila(info);
             }
 
-            RefrescarOrigenes();
+            int sinDetalle = await CargarDatosComplementariosAddAsync(docs);
+
             if (_filtros.Count == 0) CrearFiltroColumnas();
             RefrescarMatches();
             AplicarFiltroYCarga();
+            AjustarAnchosAlContenido();
 
             string aviso = listado.Mensaje;
+            if (sinDetalle > 0)
+                aviso += $" {sinDetalle} XML sin detalle de forma de pago o fecha de pago.";
             if (aviso.Length == 0 && listado.Truncado)
                 aviso = "Hay más XML de los que se listan; se muestran los más recientes.";
 
-            Estado(_dt.Rows.Count == 0
+            if (RfcClasificacion.Length == 0)
+                Estado("Configura el RFC del cliente o de la empresa del ADD para separar emitidas y recibidas.", true);
+            else Estado(_dt.DefaultView.Count == 0
                 ? (listado.Incompleto && aviso.Length > 0
                     ? aviso
-                    : $"No hay XML del {_dtpDesde.Value:dd/MM/yyyy} al {_dtpHasta.Value:dd/MM/yyyy} para {_empresaAddNombre}.")
-                : $"{_dt.Rows.Count} XML del ADD · {_empresaAddNombre}." +
+                    : $"No hay XML de {VistaSeleccionada} del {_dtpDesde.Value:dd/MM/yyyy} al {_dtpHasta.Value:dd/MM/yyyy} para {_empresaAddNombre}.")
+                : $"{_dt.DefaultView.Count} XML de {VistaSeleccionada} del ADD · {_empresaAddNombre}." +
                   (aviso.Length > 0 ? " " + aviso : ""),
-                _dt.Rows.Count == 0);
+                _dt.DefaultView.Count == 0);
         }
         catch (Exception ex)
         {
@@ -654,6 +651,41 @@ public sealed class VisorXmlForm : Form
             SetOcupado(false);
             ActualizarHabilitados();
         }
+    }
+
+    private async Task<int> CargarDatosComplementariosAddAsync(IReadOnlyList<AddDocumento> docs)
+    {
+        var documentos = docs.Where(d => MapearTipoComprobante(d.TipoComprobante) == TipoSeleccionado &&
+                            d.GuidDocument.Length > 0).ToList();
+        var filas = _dt.Rows.Cast<DataRow>().Where(r => (r["Uuid"]?.ToString() ?? "").Length > 0)
+            .GroupBy(r => r["Uuid"].ToString()!, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+        int completados = 0;
+        foreach (var lote in documentos.Chunk(20))
+        {
+            try
+            {
+                var xmls = await AddMetadataService.ObtenerXmlsAsync(_empresaAddGuid,
+                    lote.Select(d => d.GuidDocument).ToList());
+                if (IsDisposed) return documentos.Count - completados;
+                foreach (var doc in lote)
+                {
+                    if (!xmls.TryGetValue(doc.GuidDocument, out var xml)) continue;
+                    _xmlAdd[doc.GuidDocument] = xml;
+                    try
+                    {
+                        var info = AppService.LeerCfdiTexto(xml, "");
+                        if (info == null || !filas.TryGetValue(doc.Uuid, out var fila)) continue;
+                        fila["FechaPago"] = info.FechaPago?.ToString("dd/MM/yyyy") ?? "";
+                        fila["FormaPago"] = info.FormaPago;
+                        completados++;
+                    }
+                    catch { /* Un XML dañado no detiene la consulta. */ }
+                }
+            }
+            catch { /* El metadato sigue disponible aunque falle un lote de XML. */ }
+        }
+        return documentos.Count - completados;
     }
 
     /// <summary>
@@ -757,12 +789,22 @@ public sealed class VisorXmlForm : Form
             _cmbFuente.Items.Clear();
             _cmbFuente.Items.Add(new FuenteItem
             {
-                Guid = "",
+                Guid = VisorOrigenConfig.OrigenCarpeta,
                 Nombre = "Carpeta del proyecto",
-                EsCarpeta = true
+                EsCarpeta = true,
+                EsProyecto = true
             });
 
-            FuenteItem? seleccionada = null;
+            var carpetasConfiguradas = new FuenteItem
+            {
+                Guid = VisorOrigenConfig.OrigenCarpetasConfiguradas,
+                Nombre = "Carpetas configuradas",
+                EsCarpeta = true
+            };
+            _cmbFuente.Items.Add(carpetasConfiguradas);
+
+            FuenteItem? seleccionada = origen.Equals(VisorOrigenConfig.OrigenCarpetasConfiguradas, StringComparison.OrdinalIgnoreCase)
+                ? carpetasConfiguradas : null;
             foreach (var emp in empresas.OrderBy(e => e.Nombre, StringComparer.OrdinalIgnoreCase))
             {
                 var item = new FuenteItem
@@ -805,14 +847,14 @@ public sealed class VisorXmlForm : Form
 
             if (empresas.Count == 0)
             {
-                _lblFuenteInfo.Text = "Carpeta del proyecto · el ADD no devolvió empresas.";
+                _lblFuenteInfo.Text += " · el ADD no devolvió empresas.";
                 return;
             }
 
-            bool encontrada = LlenarFuentes(empresas, origen, true);
+            bool encontrada = LlenarFuentes(empresas, VisorOrigenConfig.Origen, true);
 
             // La empresa guardada no existe en el ADD: se vuelve a la carpeta del proyecto.
-            if (!encontrada && !origen.Equals(VisorOrigenConfig.OrigenCarpeta, StringComparison.OrdinalIgnoreCase))
+            if (!encontrada && !VisorOrigenConfig.EsCarpeta)
                 VisorOrigenConfig.GuardarOrigen(VisorOrigenConfig.OrigenCarpeta);
 
             // Si la empresa guardada quedó seleccionada, se cargan sus XML ahora que el
@@ -830,8 +872,8 @@ public sealed class VisorXmlForm : Form
     {
         if (_cmbFuente.SelectedItem is not FuenteItem item) return;
 
-        if (item.EsCarpeta && !VisorOrigenConfig.EsCarpeta)
-            VisorOrigenConfig.GuardarOrigen(VisorOrigenConfig.OrigenCarpeta);
+        if (item.EsCarpeta && !item.Guid.Equals(VisorOrigenConfig.Origen, StringComparison.OrdinalIgnoreCase))
+            VisorOrigenConfig.GuardarOrigen(item.Guid);
         else if (!item.EsCarpeta && !item.Guid.Equals(_empresaAddGuid, StringComparison.OrdinalIgnoreCase))
             VisorOrigenConfig.GuardarOrigen(item.Guid);
 
@@ -851,11 +893,7 @@ public sealed class VisorXmlForm : Form
         _empresaAddRfc = esAdd ? item!.Rfc : "";
 
         bool carpetas = !esAdd;
-        _lstCarpetas.Enabled = carpetas;
-        _btnAgregar.Enabled = carpetas;
-        _btnQuitar.Enabled = carpetas;
         _chkRecursivo.Enabled = carpetas;
-        _chkIndexados.Enabled = carpetas;
 
         if (esAdd)
         {
@@ -863,43 +901,16 @@ public sealed class VisorXmlForm : Form
         }
         else
         {
-            _lblFuenteInfo.Text = _carpetas.Count == 0
-                ? "Sin carpetas: agrega una carpeta con XML."
-                : $"{_carpetas.Count} carpeta(s) de XML.";
+            _lblFuenteInfo.Text = item?.EsProyecto == true
+                ? $"Carpeta del proyecto: {SesionCliente.CarpetaXmlDefecto}"
+                : _carpetas.Count == 0
+                    ? "Sin carpetas: agrégalas en Configuración y Base de datos."
+                    : $"{_carpetas.Count} carpeta(s) configurada(s) de XML.";
         }
     }
 
-    private void AdministrarFavoritos()
-    {
-        using var dlg = new EmpresasFavoritasForm();
-        dlg.ShowDialog(this);
-
-        string anterior = _empresaAddGuid;
-        CargarFuentes();
-
-        // Si la empresa seleccionada dejó de ser favorita (y aún quedan favoritas),
-        // vuelve a carpetas. Sin favoritas, la carga completa del ADD decide si existe.
-        if (!_fuenteEsAdd && anterior.Length > 0 && VisorOrigenConfig.Favoritas.Count > 0)
-            VisorOrigenConfig.GuardarOrigen(VisorOrigenConfig.OrigenCarpeta);
-
-        Cargar();
-    }
-
-    private void RefrescarOrigenes()
-    {
-        var origenes = _dt.Rows.Cast<DataRow>().Select(r => r["Origen"]?.ToString() ?? "")
-            .Where(o => o.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase)
-            .OrderBy(o => o, StringComparer.OrdinalIgnoreCase).ToList();
-        string actual = _cmbOrigen.SelectedItem as string ?? "Todos";
-        _cmbOrigen.SelectedIndexChanged -= OrigenCambiado;
-        _cmbOrigen.Items.Clear();
-        _cmbOrigen.Items.Add("Todos");
-        foreach (string o in origenes) _cmbOrigen.Items.Add(o);
-        _cmbOrigen.SelectedItem = _cmbOrigen.Items.Contains(actual) ? actual : "Todos";
-        _cmbOrigen.SelectedIndexChanged += OrigenCambiado;
-    }
-
-    private void OrigenCambiado(object? sender, EventArgs e) => AplicarFiltroYCarga();
+    private string RfcClasificacion => (_fuenteEsAdd
+        ? _empresaAddRfc : SesionCliente.Actual?.Rfc ?? "").Trim();
 
     /// <summary>Aplica el rango de fechas y los filtros disponibles.</summary>
     private void AplicarFiltroYCarga()
@@ -909,16 +920,13 @@ public sealed class VisorXmlForm : Form
         condiciones.Add($"[FechaValor] >= #{_dtpDesde.Value.ToString("MM/dd/yyyy", CultureInfo.InvariantCulture)}#");
         condiciones.Add($"[FechaValor] < #{_dtpHasta.Value.Date.AddDays(1).ToString("MM/dd/yyyy", CultureInfo.InvariantCulture)}#");
 
-        if (_chkSoloRecibidas.Checked)
-        {
-            string rfc = !_fuenteEsAdd
-                ? (SesionCliente.Actual?.Rfc ?? "").Trim()
-                : _empresaAddRfc.Trim();
-            if (rfc.Length > 0) condiciones.Add($"[Rfc] <> '{EscaparSql(rfc)}'");
-        }
+        string rfc = RfcClasificacion;
+        if (rfc.Length > 0)
+            condiciones.Add($"[{(_emitidasSeleccionadas ? "Rfc" : "RfcReceptor")}] = '{EscaparSql(rfc)}'");
+        else
+            condiciones.Add("[Tipo] = '__RFC_NO_CONFIGURADO__'");
 
-        if (_cmbOrigen.SelectedItem is string origen && origen != "Todos")
-            condiciones.Add($"[Origen] = '{EscaparSql(origen)}'");
+        condiciones.Add($"[Tipo] = '{TipoSeleccionado}'");
 
         foreach (var (nombre, tb) in _filtros)
         {
@@ -940,12 +948,17 @@ public sealed class VisorXmlForm : Form
         }
         catch
         {
-            _dt.DefaultView.RowFilter = "";
+            _dt.DefaultView.RowFilter = string.Join(" AND ", condiciones.Take(4));
             _dt.DefaultView.Sort = "";
         }
 
         AplicarSeleccionPorFiltros();
         ActualizarHabilitados();
+        if (rfc.Length == 0)
+            Estado("Configura el RFC del cliente o de la empresa del ADD para separar emitidas y recibidas.", true);
+        else
+            Estado($"{_dt.DefaultView.Count} XML de {VistaSeleccionada}.",
+                _dt.DefaultView.Count == 0);
     }
 
     /// <summary>Convierte "=100", ">100", "100-500" en una condicion para la columna Total.</summary>
@@ -992,7 +1005,7 @@ public sealed class VisorXmlForm : Form
 
     private void AplicarSeleccionPorFiltros()
     {
-        // Marca automáticamente lo visible (facturas I/E); el usuario puede desmarcar a mano.
+        // Marca automáticamente las facturas visibles; el usuario puede desmarcarlas.
         if (_dt.Rows.Count == 0) return;
 
         _grid.EndEdit();
@@ -1001,8 +1014,7 @@ public sealed class VisorXmlForm : Form
         {
             if (row.IsNewRow) continue;
             if (!row.Visible) continue;
-            string tipo = row.Cells["Tipo"].Value?.ToString() ?? "";
-            row.Cells["Sel"].Value = tipo is "I" or "E";
+            row.Cells["Sel"].Value = !_pagosSeleccionados;
         }
         ActualizarHabilitados();
     }
@@ -1228,16 +1240,6 @@ public sealed class VisorXmlForm : Form
         Close();
     }
 
-    private void EnviarAMetadatos()
-    {
-        var trabajos = FilasSeleccionadas().Where(x => x.Uuid.Length > 0)
-            .Select(x => new AddTrabajo { Uuid = x.Uuid, SerieFolio = x.SerieFolio }).ToList();
-        EnviarAMetadatosHandler?.Invoke(trabajos);
-    }
-
-    /// <summary>Callback para enviar UUIDs a la pestaña de Metadatos ADD (lo asigna el Contabilizador).</summary>
-    public Action<IReadOnlyList<AddTrabajo>>? EnviarAMetadatosHandler { get; set; }
-
     private async void AbrirXmlSeleccionado()
     {
         if (_ocupado || IsDisposed) return;
@@ -1303,11 +1305,6 @@ public sealed class VisorXmlForm : Form
     // Utilidades
     // -----------------------------------------------------------------------
 
-    private static string NombreCorto(string ruta)
-    {
-        try { return new DirectoryInfo(ruta).Name is { Length: > 0 } n ? n : ruta; } catch { return ruta; }
-    }
-
     private string NombreCuenta(string? codigo)
     {
         string cta = CuentasDisponibles.SoloCodigo(codigo);
@@ -1319,9 +1316,10 @@ public sealed class VisorXmlForm : Form
     {
         _ocupado = ocupado;
         Cursor = ocupado ? Cursors.WaitCursor : Cursors.Default;
-        foreach (var b in new[] { _btnAgregar, _btnQuitar, _btnRecargar, _btnFavoritosFuente })
-            b.Enabled = !ocupado;
+        _btnRecargar.Enabled = !ocupado;
         _cmbFuente.Enabled = !ocupado;
+        _grupoEmitidas.Enabled = !ocupado;
+        _grupoRecibidas.Enabled = !ocupado;
         _dtpDesde.Enabled = !ocupado;
         _dtpHasta.Enabled = !ocupado;
         if (mensaje != null) Estado(mensaje, false);
@@ -1363,6 +1361,7 @@ public sealed class VisorXmlForm : Form
         public string Nombre { get; init; } = "";
         public string Rfc { get; init; } = "";
         public bool EsCarpeta { get; init; }
+        public bool EsProyecto { get; init; }
         public override string ToString() => EsCarpeta ? Nombre : $"ADD · {Nombre}";
     }
 

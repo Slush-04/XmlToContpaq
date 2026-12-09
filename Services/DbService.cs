@@ -671,6 +671,7 @@ public static class DbService
                 tipo_pol INTEGER NOT NULL DEFAULT 3,
                 concepto TEXT NOT NULL DEFAULT '',
                 observacion TEXT NOT NULL DEFAULT '',
+                uuids_xml TEXT NOT NULL DEFAULT '[]',
                 periodo TEXT NOT NULL DEFAULT ''
             );
             CREATE TABLE IF NOT EXISTS asiento_lineas (
@@ -701,6 +702,7 @@ public static class DbService
         AsegurarColumna(conn, "plantillas", "detectar_proveedor", "INTEGER NOT NULL DEFAULT 1");
         AsegurarColumna(conn, "plantillas", "tipo_pol", "INTEGER NOT NULL DEFAULT 2");
         AsegurarColumna(conn, "asientos", "observacion", "TEXT NOT NULL DEFAULT ''");
+        AsegurarColumna(conn, "asientos", "uuids_xml", "TEXT NOT NULL DEFAULT '[]'");
         AsegurarColumna(conn, "asientos", "periodo", "TEXT NOT NULL DEFAULT ''");
     }
 
@@ -950,7 +952,7 @@ public static class DbService
             conn.Open();
             using (var cmd = conn.CreateCommand())
             {
-                cmd.CommandText = "SELECT id, fecha, folio, tipo_pol, concepto, observacion, periodo FROM asientos ORDER BY id DESC;";
+                cmd.CommandText = "SELECT id, fecha, folio, tipo_pol, concepto, observacion, periodo, uuids_xml FROM asientos ORDER BY id DESC;";
                 using var r = cmd.ExecuteReader();
                 while (r.Read())
                     lista.Add(new AsientoManual
@@ -961,7 +963,8 @@ public static class DbService
                         TipoPol = r.GetInt32(3),
                         Concepto = r.GetString(4),
                         Observacion = r.IsDBNull(5) ? "" : r.GetString(5),
-                        Periodo = r.IsDBNull(6) ? "" : r.GetString(6)
+                        Periodo = r.IsDBNull(6) ? "" : r.GetString(6),
+                        UuidsXml = System.Text.Json.JsonSerializer.Deserialize<List<string>>(r.GetString(7)) ?? new()
                     });
             }
 
@@ -1028,25 +1031,27 @@ public static class DbService
         if (id <= 0)
         {
             using var ins = conn.CreateCommand();
-            ins.CommandText = "INSERT INTO asientos (fecha, folio, tipo_pol, concepto, observacion, periodo) VALUES (@f,@fo,@t,@c,@o,@p); SELECT last_insert_rowid();";
+            ins.CommandText = "INSERT INTO asientos (fecha, folio, tipo_pol, concepto, observacion, periodo, uuids_xml) VALUES (@f,@fo,@t,@c,@o,@p,@u); SELECT last_insert_rowid();";
             ins.Parameters.AddWithValue("@f", a.Fecha);
             ins.Parameters.AddWithValue("@fo", a.Folio);
             ins.Parameters.AddWithValue("@t", a.TipoPol);
             ins.Parameters.AddWithValue("@c", a.Concepto);
             ins.Parameters.AddWithValue("@o", a.Observacion ?? "");
             ins.Parameters.AddWithValue("@p", periodo);
+            ins.Parameters.AddWithValue("@u", System.Text.Json.JsonSerializer.Serialize(a.UuidsXml));
             id = Convert.ToInt32(ins.ExecuteScalar() ?? 0);
         }
         else
         {
             using var upd = conn.CreateCommand();
-            upd.CommandText = "UPDATE asientos SET fecha=@f, folio=@fo, tipo_pol=@t, concepto=@c, observacion=@o, periodo=@p WHERE id=@i;";
+            upd.CommandText = "UPDATE asientos SET fecha=@f, folio=@fo, tipo_pol=@t, concepto=@c, observacion=@o, periodo=@p, uuids_xml=@u WHERE id=@i;";
             upd.Parameters.AddWithValue("@f", a.Fecha);
             upd.Parameters.AddWithValue("@fo", a.Folio);
             upd.Parameters.AddWithValue("@t", a.TipoPol);
             upd.Parameters.AddWithValue("@c", a.Concepto);
             upd.Parameters.AddWithValue("@o", a.Observacion ?? "");
             upd.Parameters.AddWithValue("@p", periodo);
+            upd.Parameters.AddWithValue("@u", System.Text.Json.JsonSerializer.Serialize(a.UuidsXml));
             upd.Parameters.AddWithValue("@i", id);
             upd.ExecuteNonQuery();
             using var del = conn.CreateCommand();

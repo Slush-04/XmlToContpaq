@@ -21,7 +21,7 @@ public sealed class ReferenciaObservacionesForm : Form
     public ReferenciaObservacionesForm(IReadOnlyList<AsientoManual> asientos)
     {
         _asientos = asientos.ToList();
-        Text = "Referencia y observaciones para el TXT";
+        Text = "Referencia y observaciones de movimientos TXT";
         ClientSize = new Size(920, 560);
         MinimumSize = new Size(760, 460);
         StartPosition = FormStartPosition.CenterParent;
@@ -35,8 +35,8 @@ public sealed class ReferenciaObservacionesForm : Form
         });
         Controls.Add(new Label
         {
-            Text = "Se aplican antes de generar el TXT. La referencia va al campo Referencia (máx. 10) " +
-                   "y la observación se agrega al concepto del movimiento.",
+            Text = "Solo afecta el TXT: la referencia va al movimiento (máx. 10) y la observación se agrega al concepto. " +
+                   "La referencia que muestra el visor del ADD se captura en el siguiente paso cuando hay XML.",
             Location = new Point(24, 36), Size = new Size(860, 36),
             Font = Tema.F(8.5F), ForeColor = Tema.Apagado
         });
@@ -90,10 +90,10 @@ public sealed class ReferenciaObservacionesForm : Form
         var btnCancelar = new Button { Text = "Cancelar", Location = new Point(620, 512), Size = new Size(120, 34), FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand };
         Tema.EstilizarBoton(btnCancelar, primario: false);
         btnCancelar.Click += (_, _) => { DialogResult = DialogResult.Cancel; Close(); };
-        var btnSinCambios = new Button { Text = "Exportar sin cambios", Location = new Point(400, 512), Size = new Size(205, 34), FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand };
+        var btnSinCambios = new Button { Text = "Continuar sin cambiar TXT", Location = new Point(400, 512), Size = new Size(205, 34), FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand };
         Tema.EstilizarBoton(btnSinCambios, primario: false);
         btnSinCambios.Click += (_, _) => { AplicarCambios = false; DialogResult = DialogResult.OK; Close(); };
-        var btnAplicar = new Button { Text = "Aplicar y exportar", Location = new Point(748, 512), Size = new Size(136, 34), FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand };
+        var btnAplicar = new Button { Text = "Aplicar y continuar", Location = new Point(724, 512), Size = new Size(160, 34), FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand };
         Tema.EstilizarBoton(btnAplicar, primario: true);
         btnAplicar.Click += (_, _) => Aplicar();
         Controls.Add(btnCancelar);

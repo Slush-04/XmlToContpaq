@@ -62,7 +62,8 @@ internal static class Program
 
                 using var main = new MainForm();
                 if (diagnostico) Diag("MainForm construido OK");
-                if (tabInicial.HasValue) main.IrAPestana(tabInicial.Value);
+                // Mantener los índices históricos de --tab: 0 era Dashboard, 1 Pólizas.
+                if (tabInicial.HasValue) main.IrAPestana(Math.Max(0, tabInicial.Value - 1));
                 Application.Run(main);
                 if (diagnostico) Diag("Application.Run terminó");
 

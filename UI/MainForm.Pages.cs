@@ -7,134 +7,6 @@ namespace XmlToContpaqi;
 
 public sealed partial class MainForm
 {
-    private TabPage CrearPaginaDashboard()
-    {
-        var page = new TabPage { BackColor = Tema.Superficie, Padding = new Padding(24) };
-
-        // Card Container Top
-        var pnlKpis = new TableLayoutPanel
-        {
-            Dock = DockStyle.Top,
-            Height = 112,
-            ColumnCount = 4,
-            RowCount = 1,
-            Margin = new Padding(0, 0, 0, 18)
-        };
-        pnlKpis.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-        pnlKpis.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-        pnlKpis.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-        pnlKpis.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-
-        _lblKpiTotalXmls = CrearCardKpi(pnlKpis, 0, "CFDIs Indexados", "0 XMLs", Tema.Tinta);
-        _lblKpiMontoTotal = CrearCardKpi(pnlKpis, 1, "Monto Total Facturado", "$0.00 MXN", Tema.Tinta);
-        _lblKpiPolizasListas = CrearCardKpi(pnlKpis, 2, "Pólizas Listas", "0 Pólizas", Tema.Tinta);
-        _lblKpiRfcsCount = CrearCardKpi(pnlKpis, 3, "RFCs en Catálogo", "0 Registros", Tema.Tinta);
-
-        var pnlFolder = new Panel
-        {
-            Dock = DockStyle.Top,
-            Height = 56,
-            BackColor = Tema.Papel,
-            Margin = new Padding(0),
-            Padding = new Padding(16, 8, 16, 8)
-        };
-        Tema.EstilizarTarjeta(pnlFolder);
-
-        var lblFolderTit = new Label
-        {
-            Text = "CARPETA XMLS",
-            Font = Tema.FB(8F),
-            ForeColor = Tema.Apagado,
-            Location = new Point(18, 22),
-            AutoSize = true
-        };
-
-        _txtDashboardXmlPath = new TextBox
-        {
-            Location = new Point(140, 17),
-            Width = 500,
-            ReadOnly = true,
-            BackColor = Tema.Papel,
-            BorderStyle = BorderStyle.FixedSingle,
-            Font = Tema.F(9F)
-        };
-
-        var btnFolderBrowse = CrearBotonAccion("Seleccionar carpeta", Tema.Papel, Tema.Tinta);
-        btnFolderBrowse.Location = new Point(652, 13);
-        btnFolderBrowse.Click += (_, _) =>
-        {
-            using var dlg = new FolderBrowserDialog { SelectedPath = AppPaths.CarpetaXml, Description = "Selecciona la carpeta donde se leerán los archivos CFDI (.xml)" };
-            if (dlg.ShowDialog(this) == DialogResult.OK)
-            {
-                AppPaths.EstablecerCarpeta(dlg.SelectedPath);
-                DbService.GuardarConfig("CarpetaXml", dlg.SelectedPath);
-                _txtDashboardXmlPath.Text = dlg.SelectedPath;
-                CargarDatosYEscaneo();
-            }
-        };
-
-        pnlFolder.Controls.Add(lblFolderTit);
-        pnlFolder.Controls.Add(_txtDashboardXmlPath);
-        pnlFolder.Controls.Add(btnFolderBrowse);
-        void AjustarCarpeta()
-        {
-            btnFolderBrowse.Left = pnlFolder.ClientSize.Width - btnFolderBrowse.Width - 16;
-            _txtDashboardXmlPath.Width = Math.Max(100, btnFolderBrowse.Left - _txtDashboardXmlPath.Left - 12);
-        }
-        pnlFolder.Resize += (_, _) => AjustarCarpeta();
-        btnFolderBrowse.SizeChanged += (_, _) => AjustarCarpeta();
-
-        var pnlGridHost = new Panel { Dock = DockStyle.Fill, Padding = new Padding(0, 18, 0, 0) };
-        pnlGridHost.Controls.Add(_gridXmls);
-
-        page.Controls.Add(pnlGridHost);
-        page.Controls.Add(pnlFolder);
-        page.Controls.Add(pnlKpis);
-        return page;
-    }
-
-    private static Label CrearCardKpi(TableLayoutPanel parent, int col, string titulo, string valorInicial, Color accentColor)
-    {
-        var card = new Panel
-        {
-            Dock = DockStyle.Fill,
-            BackColor = Tema.Papel,
-            Margin = new Padding(0, 0, col == 3 ? 0 : 12, 16),
-            Padding = new Padding(16, 12, 16, 10)
-        };
-        Tema.EstilizarTarjeta(card);
-
-        var lblTit = new Label
-        {
-            Text = titulo,
-            Font = Tema.F(9F),
-            ForeColor = Tema.Apagado,
-            Dock = DockStyle.Top,
-            Height = 24,
-            AutoEllipsis = true
-        };
-
-        var lblVal = new Label
-        {
-            Text = valorInicial,
-            Font = Tema.FB(col == 1 ? 14F : 18F),
-            ForeColor = col == 0 ? Tema.Acento : Tema.Tinta,
-            Dock = DockStyle.Fill,
-            AutoEllipsis = true,
-            TextAlign = ContentAlignment.MiddleLeft
-        };
-
-        card.Controls.Add(lblVal);
-        card.Controls.Add(lblTit);
-        var tipValor = new ToolTip();
-        lblVal.TextChanged += (_, _) => tipValor.SetToolTip(lblVal, lblVal.Text);
-        tipValor.SetToolTip(lblVal, valorInicial);
-        card.Disposed += (_, _) => tipValor.Dispose();
-
-        parent.Controls.Add(card, col, 0);
-        return lblVal;
-    }
-
     private TabPage CrearPaginaPolizas()
     {
         var page = new TabPage { BackColor = Tema.Superficie, Padding = new Padding(24) };
@@ -162,8 +34,6 @@ public sealed partial class MainForm
             GuardarTodoEnDb();
         };
 
-        var btnImportarSeries = CrearBotonAccion("Importar Series", Tema.Papel, Tema.Tinta);
-        btnImportarSeries.Click += (_, _) => MostrarDialogoImportarSeries();
 
         var btnAuto = CrearBotonAccion("Auto-completar", Tema.Papel, Tema.Tinta);
         btnAuto.Click += (_, _) => AutoCompletarConceptos();
@@ -213,7 +83,6 @@ public sealed partial class MainForm
         pnlTipo.Controls.Add(_cmbTipoGlobal);
 
         pnlBarIzq.Controls.Add(btnAdd);
-        pnlBarIzq.Controls.Add(btnImportarSeries);
         pnlBarIzq.Controls.Add(btnAuto);
         pnlBarIzq.Controls.Add(btnSync);
         pnlBarIzq.Controls.Add(btnDel);
@@ -295,14 +164,17 @@ public sealed partial class MainForm
         var btnAdd = CrearBotonAccion("Nuevo RFC", Tema.Papel, Tema.Tinta);
         btnAdd.Click += (_, _) => _dtCuentas.Rows.Add("NUEVO_RFC", "", "", "", "", "", "");
 
-        var btnImp = CrearBotonAccion("Importar CSV", Tema.Papel, Tema.Tinta);
-        btnImp.Click += (_, _) => ImportarCsvCuentas();
-
-        var btnCat = CrearBotonAccion("Importar catálogo CONTPAQi", Tema.Papel, Tema.Tinta);
-        btnCat.Click += (_, _) => AbrirImportarCatalogo();
-
         var btnExp = CrearBotonAccion("Exportar CSV", Tema.Papel, Tema.Tinta);
-        btnExp.Click += (_, _) => AppService.GuardarCuentas(AppPaths.ArchivoCuentasCsv, LeerCuentas());
+        btnExp.Click += (_, _) =>
+        {
+            try
+            {
+                string ruta = ConfiguracionRutas.NuevaRutaSalida("cuentas", ".csv");
+                AppService.GuardarCuentas(ruta, LeerCuentas());
+                _lblStatusText.Text = $"Cuentas exportadas: {ruta}";
+            }
+            catch (Exception ex) { MessageBox.Show(this, ex.Message, "Exportar cuentas", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+        };
 
         var btnDel = CrearBotonAccion("Eliminar RFC", Tema.Papel, Tema.Tinta);
         btnDel.Click += (_, _) =>
@@ -317,8 +189,6 @@ public sealed partial class MainForm
         };
 
         pnlBar.Controls.Add(btnAdd);
-        pnlBar.Controls.Add(btnImp);
-        pnlBar.Controls.Add(btnCat);
         pnlBar.Controls.Add(btnExp);
         pnlBar.Controls.Add(btnDel);
 
@@ -376,11 +246,17 @@ public sealed partial class MainForm
             }
         };
 
-        var btnImp = CrearBotonAccion("Importar CSV", Tema.Papel, Tema.Tinta);
-        btnImp.Click += (_, _) => { ImportarCsvReglas(); ActualizarSimuladorReglas(); };
-
         var btnExp = CrearBotonAccion("Exportar CSV", Tema.Papel, Tema.Tinta);
-        btnExp.Click += (_, _) => AppService.GuardarReglas(AppPaths.ArchivoReglasCsv, LeerReglas());
+        btnExp.Click += (_, _) =>
+        {
+            try
+            {
+                string ruta = ConfiguracionRutas.NuevaRutaSalida("reglas", ".csv");
+                AppService.GuardarReglas(ruta, LeerReglas());
+                _lblStatusText.Text = $"Reglas exportadas: {ruta}";
+            }
+            catch (Exception ex) { MessageBox.Show(this, ex.Message, "Exportar reglas", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+        };
 
         var btnDel = CrearBotonAccion("Eliminar Regla", Tema.Papel, Tema.Tinta);
         btnDel.Click += (_, _) =>
@@ -397,7 +273,6 @@ public sealed partial class MainForm
 
         pnlBar.Controls.Add(btnAdd);
         pnlBar.Controls.Add(btnSave);
-        pnlBar.Controls.Add(btnImp);
         pnlBar.Controls.Add(btnExp);
         pnlBar.Controls.Add(btnDel);
 
@@ -524,40 +399,90 @@ public sealed partial class MainForm
 
     private TabPage CrearPaginaConfiguracion()
     {
-        var page = new TabPage { BackColor = Tema.Superficie, Padding = new Padding(24) };
-
-        var columnas = new TableLayoutPanel
+        var page = new TabPage { BackColor = Tema.Superficie, Padding = new Padding(24, 16, 24, 18) };
+        var encabezado = new Panel { Dock = DockStyle.Top, Height = 72, BackColor = Tema.Superficie };
+        encabezado.Controls.Add(new Label
         {
-            Dock = DockStyle.Fill,
-            ColumnCount = 2,
-            RowCount = 1,
-            BackColor = Tema.Superficie
-        };
-        columnas.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-        columnas.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-
-        var colIzq = new FlowLayoutPanel
+            Text = "Centro de configuración",
+            Font = Tema.FB(17F),
+            ForeColor = Tema.Tinta,
+            Location = new Point(0, 4),
+            AutoSize = true
+        });
+        encabezado.Controls.Add(new Label
         {
-            Dock = DockStyle.Fill,
-            AutoScroll = true,
-            FlowDirection = FlowDirection.TopDown,
+            Text = "Todas las ubicaciones y archivos de trabajo se administran aquí.",
+            Font = Tema.F(9F),
+            ForeColor = Tema.Apagado,
+            Location = new Point(1, 39),
+            AutoSize = true
+        });
+
+        var barraSecciones = new FlowLayoutPanel
+        {
+            Dock = DockStyle.Top,
+            Height = 52,
+            FlowDirection = FlowDirection.LeftToRight,
             WrapContents = false,
-            Padding = new Padding(0, 0, 12, 0),
-            BackColor = Tema.Superficie
+            BackColor = Tema.Superficie,
+            Padding = new Padding(0, 2, 0, 10)
         };
+        var contenido = new Panel { Dock = DockStyle.Fill, BackColor = Tema.Superficie };
 
-        var colDer = new FlowLayoutPanel
+        FlowLayoutPanel CrearSeccion()
         {
-            Dock = DockStyle.Fill,
-            AutoScroll = true,
-            FlowDirection = FlowDirection.TopDown,
-            WrapContents = false,
-            Padding = new Padding(12, 0, 0, 0),
-            BackColor = Tema.Superficie
-        };
+            return new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                AutoScroll = true,
+                FlowDirection = FlowDirection.LeftToRight,
+                WrapContents = true,
+                BackColor = Tema.Superficie,
+                Padding = new Padding(0, 4, 0, 0)
+            };
+        }
+
+        var general = CrearSeccion();
+        var polizas = CrearSeccion();
+        var archivos = CrearSeccion();
+        var datos = CrearSeccion();
+        var guia = CrearSeccion();
+        var secciones = new[] { general, polizas, archivos, datos, guia };
+        var botonesSeccion = new List<Button>();
+        Action? refrescarDatos = null;
+
+        void MostrarSeccion(int indice)
+        {
+            for (int i = 0; i < secciones.Length; i++)
+            {
+                secciones[i].Visible = i == indice;
+                Tema.EstilizarBoton(botonesSeccion[i], i == indice);
+            }
+            secciones[indice].BringToFront();
+            if (indice == 3) refrescarDatos?.Invoke();
+        }
+
+        foreach (string nombre in new[] { "Ubicaciones", "Pólizas", "Archivos", "Base de datos", "Guía" })
+        {
+            int indice = botonesSeccion.Count;
+            var boton = CrearBotonAccion(nombre, Tema.Papel, Tema.Tinta);
+            boton.Height = 36;
+            boton.Margin = new Padding(0, 0, 8, 0);
+            boton.Click += (_, _) => MostrarSeccion(indice);
+            barraSecciones.Controls.Add(boton);
+            botonesSeccion.Add(boton);
+        }
+
+        foreach (var seccion in secciones) contenido.Controls.Add(seccion);
+        page.Controls.Add(contenido);
+        page.Controls.Add(barraSecciones);
+        page.Controls.Add(encabezado);
+        MostrarSeccion(0);
 
         // Group 1: Carpeta XMLs
         var pnlXml = CrearPanelCard("Carpeta con Archivos CFDI (.xml)", 470, 110);
+        string carpetaXmlConfigurada = DbService.ObtenerConfig("CarpetaXml", "");
+        if (Directory.Exists(carpetaXmlConfigurada)) AppPaths.EstablecerCarpeta(carpetaXmlConfigurada);
         var txtPathXml = new TextBox
         {
             Text = AppPaths.CarpetaXml,
@@ -581,24 +506,59 @@ public sealed partial class MainForm
         pnlXml.Controls.Add(txtPathXml);
         pnlXml.Controls.Add(btnExaXml);
 
-        // Group 2: Base de Datos Interna
-        var pnlDb = CrearPanelCard("Base de Datos Interna SQLite", 470, 140);
+        // Estado y ubicación de la base del cliente activo.
+        var pnlDb = CrearPanelCard("Base de datos del cliente", 470, 220);
         var lblDbInfo = new Label
         {
-            Text = "Los datos de cuentas, reglas y pólizas están almacenados internamente en la base de datos de la aplicación.",
-            Location = new Point(22, 46),
-            Size = new Size(426, 38),
+            Text = "Cuentas, reglas, pólizas y preferencias se guardan en SQLite.",
+            Location = new Point(22, 43),
+            Size = new Size(426, 26),
             ForeColor = Tema.Apagado
         };
-        var btnReImp = CrearBotonAccion("Re-importar desde CSVs locales", Tema.Papel, Tema.Tinta);
-        btnReImp.Location = new Point(22, 90);
+        var lblDbEstado = new Label
+        {
+            Location = new Point(22, 76),
+            Size = new Size(426, 22),
+            Font = Tema.FB(9F),
+            ForeColor = Tema.Tinta
+        };
+        var txtDbRuta = new TextBox
+        {
+            Location = new Point(22, 106),
+            Width = 426,
+            ReadOnly = true,
+            Text = SesionCliente.DbPath
+        };
+        var btnAbrirDb = CrearBotonAccion("Abrir ubicación", Tema.Papel, Tema.Tinta);
+        btnAbrirDb.Location = new Point(22, 153);
+        btnAbrirDb.Click += (_, _) =>
+        {
+            string carpeta = Path.GetDirectoryName(SesionCliente.DbPath) ?? SesionCliente.CarpetaDatos;
+            if (Directory.Exists(carpeta))
+                Process.Start(new ProcessStartInfo(carpeta) { UseShellExecute = true });
+        };
+        var btnReImp = CrearBotonAccion("Importar CSV faltantes", Tema.Papel, Tema.Tinta);
+        btnReImp.Location = new Point(168, 153);
+        void RefrescarEstadoDb()
+        {
+            var archivo = new FileInfo(SesionCliente.DbPath);
+            lblDbEstado.Text = archivo.Exists
+                ? $"● Activa · {archivo.Length / 1024.0:N1} KB"
+                : "● Archivo no encontrado";
+            txtDbRuta.Text = SesionCliente.DbPath;
+        }
         btnReImp.Click += (_, _) =>
         {
             DbService.InicializarBaseDatos();
             CargarDatosYEscaneo();
-            MessageBox.Show(this, "Datos re-importados desde archivos CSV si existían.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            refrescarDatos?.Invoke();
+            MessageBox.Show(this, "Se revisaron los CSV locales. Solo se importan las tablas que estaban vacías.", "Importación terminada", MessageBoxButtons.OK, MessageBoxIcon.Information);
         };
+        RefrescarEstadoDb();
         pnlDb.Controls.Add(lblDbInfo);
+        pnlDb.Controls.Add(lblDbEstado);
+        pnlDb.Controls.Add(txtDbRuta);
+        pnlDb.Controls.Add(btnAbrirDb);
         pnlDb.Controls.Add(btnReImp);
 
         // Group: Origen de los XML del Visor (carpeta del proyecto o empresa del ADD)
@@ -641,8 +601,13 @@ public sealed partial class MainForm
                 cmbOrigenVisor.Items.Clear();
                 cmbOrigenVisor.Items.Add(new OrigenVisorItem
                 {
-                    Guid = "",
+                    Guid = VisorOrigenConfig.OrigenCarpeta,
                     Texto = "Carpeta del proyecto"
+                });
+                cmbOrigenVisor.Items.Add(new OrigenVisorItem
+                {
+                    Guid = VisorOrigenConfig.OrigenCarpetasConfiguradas,
+                    Texto = "Carpetas configuradas"
                 });
 
                 foreach (var emp in empresas.OrderBy(e => e.Nombre, StringComparer.OrdinalIgnoreCase))
@@ -713,12 +678,12 @@ public sealed partial class MainForm
         void OrigenVisorCambiado(object? sender, EventArgs e)
         {
             if (cmbOrigenVisor.SelectedItem is not OrigenVisorItem item) return;
-            VisorOrigenConfig.GuardarOrigen(item.Guid.Length == 0
-                ? VisorOrigenConfig.OrigenCarpeta
-                : item.Guid);
-            _lblStatusText.Text = item.Guid.Length == 0
+            VisorOrigenConfig.GuardarOrigen(item.Guid);
+            _lblStatusText.Text = item.Guid == VisorOrigenConfig.OrigenCarpeta
                 ? "Visor XML: usará la carpeta del proyecto."
-                : $"Visor XML: usará la empresa del ADD {item.Texto}.";
+                : item.Guid == VisorOrigenConfig.OrigenCarpetasConfiguradas
+                    ? "Visor XML: usará las carpetas configuradas."
+                    : $"Visor XML: usará la empresa del ADD {item.Texto}.";
         }
 
         btnFavoritasAdd.Click += (_, _) =>
@@ -961,11 +926,18 @@ public sealed partial class MainForm
                 DbService.LimpiarHistorialExportaciones();
                 _mapaHistorialExportaciones.Clear();
                 CargarDatosYEscaneo();
+                refrescarDatos?.Invoke();
                 MessageBox.Show(this, "Historial de exportaciones limpiado correctamente.", "Historial Limpiado", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         };
         pnlHistorial.Controls.Add(lblHistorialInfo);
         pnlHistorial.Controls.Add(btnLimpiarHist);
+        refrescarDatos = () =>
+        {
+            RefrescarEstadoDb();
+            int total = DbService.ObtenerHistorialExportaciones().Count;
+            lblHistorialInfo.Text = $"Se tienen {total} comprobante(s) UUID registrados en el historial para prevenir duplicados en CONTPAQi®.";
+        };
 
         // Group 5: Guía de Importación CONTPAQi
         var pnlGuia = CrearPanelCard("Instrucciones de Importación en CONTPAQi®", 470, 210);
@@ -983,12 +955,8 @@ public sealed partial class MainForm
         };
         pnlGuia.Controls.Add(lblGuia);
 
-        colIzq.Controls.Add(pnlXml);
-        colIzq.Controls.Add(pnlDb);
-        colIzq.Controls.Add(pnlHistorial);
-
         // Group 0: Empresa de CONTPAQi vinculada al cliente actual
-        var pnlEmpresa = CrearPanelCard("Empresa de CONTPAQi vinculada", 470, 196);
+        var pnlEmpresa = CrearPanelCard("Empresa de CONTPAQi vinculada", 470, 222);
 
         var lblEmpNombre = new Label
         {
@@ -1031,12 +999,37 @@ public sealed partial class MainForm
             _lblStatusText.Text = $"{f.ClientesCreados} empresa(s) de CONTPAQi importada(s). " +
                                   "Vincúlalas a un cliente desde «Vincular / cambiar…».";
         };
+        var btnElegirEmpresa = CrearBotonAccion("Elegir carpeta de empresa…", Tema.Papel, Tema.Tinta);
+        btnElegirEmpresa.Location = new Point(22, 158);
+        btnElegirEmpresa.Click += (_, _) =>
+        {
+            if (SesionCliente.Actual == null) return;
+            using var dlg = new FolderBrowserDialog
+            {
+                Description = "Carpeta de la empresa CONTPAQi del cliente activo",
+                SelectedPath = Directory.Exists(SesionCliente.CarpetaContpaq)
+                    ? SesionCliente.CarpetaContpaq : ContpaqEmpresaService.CarpetaBase,
+                ShowNewFolderButton = false
+            };
+            if (dlg.ShowDialog(this) != DialogResult.OK) return;
+            try
+            {
+                ClienteService.VincularContpaq(SesionCliente.Actual, dlg.SelectedPath);
+                ActualizarDatosClienteSidebar();
+                ActualizarResumenEmpresaCard();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "Vincular empresa", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        };
 
         pnlEmpresa.Controls.Add(lblEmpNombre);
         pnlEmpresa.Controls.Add(lblEmpCarpeta);
         pnlEmpresa.Controls.Add(btnVincular);
         pnlEmpresa.Controls.Add(btnAbrirEmpresa);
         pnlEmpresa.Controls.Add(btnDetectar);
+        pnlEmpresa.Controls.Add(btnElegirEmpresa);
 
         // Refresca las etiquetas de la tarjeta con el cliente actual.
         void RefrescarEmpresaContpaq()
@@ -1052,8 +1045,7 @@ public sealed partial class MainForm
             if (string.IsNullOrWhiteSpace(c.CarpetaContpaq))
             {
                 lblEmpNombre.Text = "Sin empresa vinculada";
-                lblEmpCarpeta.Text = "El TXT se guardará en la carpeta de datos del cliente. " +
-                                     "Vincula la empresa para abrir el diálogo directamente en su carpeta.";
+                lblEmpCarpeta.Text = "Elige una empresa detectada o vincula su carpeta desde esta sección.";
                 return;
             }
 
@@ -1064,16 +1056,51 @@ public sealed partial class MainForm
         _actualizarTarjetaEmpresa = RefrescarEmpresaContpaq;
         RefrescarEmpresaContpaq();
 
-        colDer.Controls.Add(pnlEmpresa);
-        colDer.Controls.Add(pnlOrigenVisor);
-        colDer.Controls.Add(pnlModo);
-        colDer.Controls.Add(pnlCamposContabilizador);
-        colDer.Controls.Add(pnlGuia);
+        general.Controls.Add(pnlEmpresa);
+        general.Controls.Add(pnlXml);
+        general.Controls.Add(pnlOrigenVisor);
+        polizas.Controls.Add(pnlModo);
+        polizas.Controls.Add(pnlCamposContabilizador);
+        datos.Controls.Add(pnlDb);
+        datos.Controls.Add(pnlHistorial);
+        guia.Controls.Add(pnlGuia);
+        AgregarTarjetasRutas(general, archivos, datos);
 
-        columnas.Controls.Add(colIzq, 0, 0);
-        columnas.Controls.Add(colDer, 1, 0);
+        // Una columna en ventanas estrechas y dos cuando caben las tarjetas completas.
+        void AjustarTarjetas(FlowLayoutPanel seccion)
+        {
+            if (seccion.ClientSize.Width <= 0) return;
+            int disponible = seccion.ClientSize.Width - seccion.Padding.Horizontal - 22;
+            bool dosColumnas = disponible >= 972;
+            int ancho = dosColumnas ? (disponible - 32) / 2 : disponible;
+            ancho = Math.Max(470, ancho);
+            foreach (Panel tarjeta in seccion.Controls.OfType<Panel>())
+            {
+                tarjeta.Width = ancho;
+                tarjeta.Margin = new Padding(0, 0, dosColumnas ? 16 : 0, 16);
+                foreach (Control control in tarjeta.Controls)
+                {
+                    if (control is Label label && !label.AutoSize && control.Left == 22)
+                        control.Width = ancho - 44;
+                    else if (control is ComboBox or TextBox or ListBox && control.Left == 22)
+                        control.Width = ancho - 44;
+                }
+            }
+            if (seccion == general)
+            {
+                txtPathXml.Width = Math.Max(140, pnlXml.ClientSize.Width - btnExaXml.Width - 56);
+                btnExaXml.Left = pnlXml.ClientSize.Width - btnExaXml.Width - 22;
+                cmbOrigenVisor.Width = Math.Max(140, pnlOrigenVisor.ClientSize.Width - btnFavoritasAdd.Width - 56);
+                btnFavoritasAdd.Left = pnlOrigenVisor.ClientSize.Width - btnFavoritasAdd.Width - 22;
+            }
+        }
 
-        page.Controls.Add(columnas);
+        foreach (var seccion in secciones)
+            seccion.Resize += (_, _) => AjustarTarjetas(seccion);
+        page.HandleCreated += (_, _) =>
+        {
+            foreach (var seccion in secciones) AjustarTarjetas(seccion);
+        };
         return page;
     }
 

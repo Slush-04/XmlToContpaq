@@ -177,6 +177,10 @@ public static class AppService
 
         DateTime? fecha = DateTime.TryParse(comp.Attribute("Fecha")?.Value ?? "",
             CultureInfo.InvariantCulture, DateTimeStyles.None, out var f) ? f : null;
+        var nodoPago = comp.Descendants().FirstOrDefault(e => e.Name.LocalName == "Pago" &&
+            e.Name.NamespaceName.Contains("Pagos", StringComparison.OrdinalIgnoreCase));
+        DateTime? fechaPago = DateTime.TryParse(nodoPago?.Attribute("FechaPago")?.Value ?? "",
+            CultureInfo.InvariantCulture, DateTimeStyles.None, out var fp) ? fp : null;
 
         string impTrasladados = comp.Element(cfdi + "Impuestos")
             ?.Attribute("TotalImpuestosTrasladados")?.Value ?? "";
@@ -184,6 +188,7 @@ public static class AppService
         return new CfdiInfo
         {
             SerieFolio = key,
+            Serie = serie,
             Folio = folio,
             RutaXml = archivo,
             Uuid = uuid,
@@ -198,8 +203,9 @@ public static class AppService
             TipoComprobante = comp.Attribute("TipoDeComprobante")?.Value ?? "",
             Moneda = comp.Attribute("Moneda")?.Value ?? "",
             MetodoPago = comp.Attribute("MetodoPago")?.Value ?? "",
-            FormaPago = comp.Attribute("FormaPago")?.Value ?? "",
+            FormaPago = comp.Attribute("FormaPago")?.Value ?? nodoPago?.Attribute("FormaDePagoP")?.Value ?? "",
             Fecha = fecha,
+            FechaPago = fechaPago,
             Descripcion = descripcion,
             Conceptos = conceptosList
         };

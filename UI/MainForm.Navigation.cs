@@ -278,42 +278,38 @@ public sealed partial class MainForm
         switch (index)
         {
             case 0:
-                _lblHeaderTitle.Text = "Dashboard & Facturas CFDIs";
-                _lblHeaderSub.Text = "Resumen de comprobantes XML indexados y métricas generales.";
-                break;
-            case 1:
                 _lblHeaderTitle.Text = "Generador de Pólizas CONTPAQi®";
                 _lblHeaderSub.Text = "Edita la configuración de las pólizas que serán exportadas al archivo TXT.";
                 break;
-            case 2:
+            case 1:
                 _lblHeaderTitle.Text = "Mapeo de Cuentas por RFC";
                 _lblHeaderSub.Text = "Asociación permanente de cuentas contables de Ingreso, Gasto, Banco e IVA.";
                 break;
-            case 3:
+            case 2:
                 _lblHeaderTitle.Text = "Reglas de Clasificación Automática";
                 _lblHeaderSub.Text = "Palabras clave que determinan automáticamente la cuenta de ingreso y el diario de cada póliza.";
                 break;
-            case 4:
+            case 3:
                 _lblHeaderTitle.Text = "Configuración y Base de Datos";
                 _lblHeaderSub.Text = "Administración de carpetas, importación/exportación de datos e instrucciones.";
                 break;
-            case 5:
+            case 4:
                 _lblHeaderTitle.Text = "Contabilizador · Asientos manuales";
                 _lblHeaderSub.Text = "Crea asientos personalizados, guárdalos como plantillas y exporta el TXT para CONTPAQi®.";
                 break;
-            case 6:
+            case 5:
                 _lblHeaderTitle.Text = "Catálogo de Cuentas";
                 _lblHeaderSub.Text = "Cuentas de mayor y subcuentas del cliente activo. Control total al buscar, editar y agregar.";
                 break;
-            case 7:
-                _lblHeaderTitle.Text = "Metadatos del ADD · Referencia y Observaciones";
-                _lblHeaderSub.Text = "Escribe ReferenceApp y NotesApp de los XML ya cargados en el ADD, sin F7/F8 manual.";
+            case 6:
+                _lblHeaderTitle.Text = "Conciliación bancaria · Estados de cuenta";
+                _lblHeaderSub.Text = "Compara el estado bancario contra el auxiliar de CONTPAQi y revisa movimientos sin pareja.";
                 break;
         }
 
         // Las páginas con herramientas propias no necesitan acciones globales ni
         // un buscador que no filtra su contenido.
-        bool compacto = index >= 4;
+        bool compacto = index >= 3;
         if (_pnlHeaderAcciones != null)
         {
             _pnlHeaderAcciones.Visible = !compacto;

@@ -159,7 +159,6 @@ public sealed partial class PaginaContabilizador
         string cuadre = CuentasDisponibles.SoloCodigo(_txtCuadre.Text);
 
         using var dlg = new VisorXmlForm(plantilla, modo, cuadre, _periodoSel, folioInicial);
-        dlg.EnviarAMetadatosHandler = trabajos => EnviarAMetadatos?.Invoke(trabajos);
 
         var dueno = FindForm();
         var resultado = dueno != null ? dlg.ShowDialog(dueno) : dlg.ShowDialog();
@@ -177,9 +176,6 @@ public sealed partial class PaginaContabilizador
             "Revisa los marcados con «⚠ cuadre» (movimientos sin cuenta de proveedor).",
             "Contabilizador", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
-
-    /// <summary>Callback para enviar UUIDs a Metadatos ADD (lo asigna MainForm).</summary>
-    public Action<IReadOnlyList<AddTrabajo>>? EnviarAMetadatos { get; set; }
 
     /// <summary>Genera un asiento sin factura desde los movimientos de la plantilla.</summary>
     private void GenerarSinFactura()
@@ -260,7 +256,7 @@ public sealed partial class PaginaContabilizador
         _txtConcepto.Text = a.Concepto;
         _dtLineas.Rows.Clear();
         foreach (var l in a.Lineas)
-            NuevaFila(l.Cuenta, l.Concepto, l.Referencia, l.Cargo.ToString("F2"), l.Abono.ToString("F2"));
+            NuevaFila(l.Cuenta, l.Concepto, l.Referencia, l.Cargo.ToString("N2"), l.Abono.ToString("N2"));
         Renumerar();
         ActualizarTotales();
     }
@@ -619,8 +615,8 @@ public sealed partial class PaginaContabilizador
 
         r["Cuenta"] = dlg.Cuenta;
         r["Nombre"] = dlg.Nombre;
-        r["Cargo"] = dlg.Cargo.ToString("F2");
-        r["Abono"] = dlg.Abono.ToString("F2");
+        r["Cargo"] = dlg.Cargo.ToString("N2");
+        r["Abono"] = dlg.Abono.ToString("N2");
         r["Referencia"] = dlg.Referencia;
         r["Concepto"] = dlg.Concepto;
         Renumerar();
@@ -731,6 +727,8 @@ public sealed partial class PaginaContabilizador
             Folio = _txtFolio.Text.Trim(),
             TipoPol = _cmbTipo.SelectedIndex + 1,
             Concepto = _txtConcepto.Text.Trim(),
+            Observacion = _asientos.FirstOrDefault(x => x.Id == _editandoId)?.Observacion ?? "",
+            UuidsXml = _asientos.FirstOrDefault(x => x.Id == _editandoId)?.UuidsXml.ToList() ?? new(),
             Periodo = PeriodoUtil.De(_dtpFecha.Value.ToString("dd/MM/yyyy")),
             Lineas = lins
         };
@@ -778,7 +776,7 @@ public sealed partial class PaginaContabilizador
         }
     }
 
-    private void Exportar()
+    private async void Exportar()
     {
         // Se exporta lo que está a la vista: el periodo elegido (o todos si no hay filtro).
         var lista = AsientosFiltrados;
@@ -789,30 +787,95 @@ public sealed partial class PaginaContabilizador
         }
 
         string etiquetaPeriodo = _periodoSel.Length == 0 ? "todos los periodos" : PeriodoUtil.Etiqueta(_periodoSel);
-        string rutaInicial = SesionCliente.CarpetaSalidaSugerida;
-        using var dlg = new SaveFileDialog
+        string rutaSalida;
+        try
         {
-            Title = $"Guardar asientos para CONTPAQi ({etiquetaPeriodo})",
-            Filter = "TXT CONTPAQi (*.txt)|*.txt",
-            FileName = _periodoSel.Length == 0 ? "asientos_importar.txt" : $"asientos_{_periodoSel}.txt",
-            InitialDirectory = Directory.Exists(rutaInicial) ? rutaInicial : SesionCliente.CarpetaDatos,
-            OverwritePrompt = true,
-            RestoreDirectory = true
-        };
-        if (dlg.ShowDialog(this) != DialogResult.OK) return;
-
-        // Antes de escribir el TXT se piden referencia y observaciones.
-        using var refDlg = new ReferenciaObservacionesForm(lista);
-        var respuesta = refDlg.ShowDialog(this);
-        if (respuesta != DialogResult.OK) return;
-        if (refDlg.AplicarCambios)
+            rutaSalida = ConfiguracionRutas.NuevaRutaSalida(
+                _periodoSel.Length == 0 ? "asientos_importar" : $"asientos_{_periodoSel}", ".txt");
+        }
+        catch (Exception ex)
         {
-            foreach (var a in lista) DbService.GuardarAsiento(a);
-            Recargar();
+            MessageBox.Show(this, ex.Message, "Carpeta de salida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
         }
 
-        var (n, errores) = AppService.GenerarTxtContabilizador(lista, dlg.FileName);
-        string msg = $"Se exportaron {n} asiento(s) ({etiquetaPeriodo}) a:\n{dlg.FileName}";
+        var opcion = MessageBox.Show(this,
+            "¿Quieres añadir referencia y observaciones antes de exportar?\n\n" +
+            "La referencia del movimiento se escribe en el TXT (máximo 10 caracteres). " +
+            "La referencia y observación del visor se guardan en los XML del ADD.\n\n" +
+            "Sí: capturar datos. No: exportar sin cambios. Cancelar: detener la exportación.",
+            "Referencia y observaciones", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+        if (opcion == DialogResult.Cancel) return;
+
+        if (opcion == DialogResult.Yes)
+        {
+            var originales = lista.Select(a =>
+                (Asiento: a, Observacion: a.Observacion,
+                    Referencias: a.Lineas.Select(l => l.Referencia).ToArray())).ToList();
+            void Restaurar()
+            {
+                foreach (var original in originales)
+                {
+                    original.Asiento.Observacion = original.Observacion;
+                    for (int i = 0; i < original.Referencias.Length; i++)
+                        original.Asiento.Lineas[i].Referencia = original.Referencias[i];
+                }
+            }
+
+            using var refDlg = new ReferenciaObservacionesForm(lista);
+            if (refDlg.ShowDialog(this) != DialogResult.OK) return;
+
+            var uuids = lista.SelectMany(a => a.UuidsXml)
+                .Where(uuid => !string.IsNullOrWhiteSpace(uuid))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .Select(uuid => new AddTrabajo { Uuid = uuid }).ToList();
+            if (uuids.Count > 0)
+            {
+                using var addDlg = new ReferenciaExportForm(uuids);
+                var respuestaAdd = addDlg.ShowDialog(this);
+                if (respuestaAdd == DialogResult.Cancel) { Restaurar(); return; }
+                if (respuestaAdd == DialogResult.OK && addDlg.EscribirEnAdd)
+                {
+                    var trabajos = uuids.Select(t => new AddTrabajo
+                    {
+                        Uuid = t.Uuid, Referencia = addDlg.Referencia,
+                        Observacion = addDlg.Observacion
+                    }).ToList();
+                    try
+                    {
+                        Cursor = Cursors.WaitCursor;
+                        var resultados = await AddMetadataService.ProcesarAsync(
+                            trabajos, addDlg.EmpresaGuid, transferencia: false, soloLectura: false);
+                        int correctosAdd = resultados.Count(r => r.Estado is "ACTUALIZADO" or "SIMULADO" or "SIN_CAMBIOS");
+                        int erroresAdd = Math.Max(0, trabajos.Count - correctosAdd);
+                        if (erroresAdd > 0)
+                        {
+                            var continuar = MessageBox.Show(this,
+                                $"{erroresAdd} XML no se pudieron actualizar en el ADD.\n\n¿Exportar el TXT de todos modos?",
+                                "Referencia del visor", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                            if (continuar != DialogResult.Yes) { Restaurar(); return; }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        if (MessageBox.Show(this,
+                            "No se pudieron actualizar los XML en el ADD:\n" + ex.Message +
+                            "\n\n¿Exportar el TXT de todos modos?", "Referencia del visor",
+                            MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+                        { Restaurar(); return; }
+                    }
+                    finally { Cursor = Cursors.Default; }
+                }
+            }
+            if (refDlg.AplicarCambios)
+            {
+                foreach (var a in lista) DbService.GuardarAsiento(a);
+                Recargar();
+            }
+        }
+
+        var (n, errores) = AppService.GenerarTxtContabilizador(lista, rutaSalida);
+        string msg = $"Se exportaron {n} asiento(s) ({etiquetaPeriodo}) a:\n{rutaSalida}";
         if (errores.Count > 0) msg += "\n\nOmitidos:\n- " + string.Join("\n- ", errores);
         MessageBox.Show(this, msg, "Contabilizador", MessageBoxButtons.OK, errores.Count > 0 ? MessageBoxIcon.Warning : MessageBoxIcon.Information);
     }
@@ -894,8 +957,6 @@ public sealed partial class PaginaContabilizador
         menu.Closed += (_, _) => { try { BeginInvoke(new Action(menu.Dispose)); } catch { } };
         menu.Show(ancla, new Point(0, ancla.Height + 2));
     }
-
-    private void IrAMetadatosAdd() => (FindForm() as MainForm)?.IrAPestana(7);
 
 
 }

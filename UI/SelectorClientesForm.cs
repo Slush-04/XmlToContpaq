@@ -322,22 +322,11 @@ public sealed class EditarClienteForm : Form
         _cmbEmpresa = new ComboBox
         {
             Location = new Point(24, 154),
-            Width = 300,
+            Width = 414,
             DropDownStyle = ComboBoxStyle.DropDownList,
             DisplayMember = nameof(ContpaqEmpresa.Nombre),
             ValueMember = nameof(ContpaqEmpresa.Carpeta)
         };
-        var btnExaminar = new Button
-        {
-            Text = "Examinar…",
-            Location = new Point(332, 152),
-            Width = 106,
-            Height = 28,
-            FlatStyle = FlatStyle.Flat,
-            Cursor = Cursors.Hand
-        };
-        Tema.EstilizarBoton(btnExaminar, primario: false);
-        btnExaminar.Click += (_, _) => ExaminarCarpeta();
 
         _txtCarpeta = new TextBox
         {
@@ -365,7 +354,7 @@ public sealed class EditarClienteForm : Form
 
         Controls.Add(lblN); Controls.Add(_txtNombre);
         Controls.Add(lblR); Controls.Add(_txtRfc);
-        Controls.Add(lblE); Controls.Add(_cmbEmpresa); Controls.Add(btnExaminar);
+        Controls.Add(lblE); Controls.Add(_cmbEmpresa);
         Controls.Add(_txtCarpeta); Controls.Add(lblHint);
         Controls.Add(btnOk); Controls.Add(btnCancel);
 
@@ -460,42 +449,6 @@ public sealed class EditarClienteForm : Form
         {
             // El catálogo del ADD es opcional: sin él se captura el RFC a mano.
         }
-    }
-
-    private void ExaminarCarpeta()
-    {
-        using var dlg = new FolderBrowserDialog
-        {
-            Description = "Selecciona la carpeta de la empresa de CONTPAQi.",
-            SelectedPath = Directory.Exists(_carpetaActual)
-                ? _carpetaActual
-                : (Directory.Exists(ContpaqEmpresaService.CarpetaBase)
-                    ? ContpaqEmpresaService.CarpetaBase
-                    : @"C:\Compac\Empresas"),
-            ShowNewFolderButton = false
-        };
-        if (dlg.ShowDialog(this) != DialogResult.OK) return;
-
-        _carpetaActual = ContpaqEmpresaService.NormalizarRuta(dlg.SelectedPath);
-        _txtCarpeta.Text = _carpetaActual;
-
-        var detectada = _cmbEmpresa.Items.OfType<ContpaqEmpresa>()
-            .FirstOrDefault(e => ContpaqEmpresaService.MismaRuta(e.Carpeta, _carpetaActual));
-        if (detectada != null)
-        {
-            _cmbEmpresa.SelectedItem = detectada;
-        }
-        else
-        {
-            var manual = new ContpaqEmpresa(
-                $"{ContpaqEmpresaService.NombreDesdeCarpeta(_carpetaActual)}  (manual)",
-                _carpetaActual);
-            _cmbEmpresa.Items.Add(manual);
-            _cmbEmpresa.SelectedItem = manual;
-        }
-
-        if (string.IsNullOrWhiteSpace(_txtNombre.Text))
-            _txtNombre.Text = ContpaqEmpresaService.NombreDesdeCarpeta(_carpetaActual);
     }
 
     private void Guardar()

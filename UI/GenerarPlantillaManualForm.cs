@@ -29,11 +29,11 @@ public sealed class GenerarPlantillaManualForm : Form
         foreach (int h in new[] { 38, 44, 140, 38 }) layout.RowStyles.Add(new RowStyle(SizeType.Absolute, h));
         layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
-        layout.Controls.Add(new Label { Text = "Cada repetición genera todas las líneas de la plantilla. Captura un total por repetición o elige un XML por repetición.", Dock = DockStyle.Fill }, 0, 0);
+        layout.Controls.Add(new Label { Text = "Cada repetición genera todas las líneas de la plantilla. Captura un total o carga los XML seleccionados en Configuración y Base de datos.", Dock = DockStyle.Fill }, 0, 0);
         var barra = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
         _origen.Items.AddRange(new object[] { "Importe manual", "Importe desde XML" });
         _origen.SelectedIndex = 0;
-        var elegir = new Button { Text = "Elegir XML…", AutoSize = true, Enabled = false };
+        var elegir = new Button { Text = "Cargar XML configurados", AutoSize = true, Enabled = false };
         barra.Controls.AddRange(new Control[] { new Label { Text = "Repeticiones", AutoSize = true, Margin = new Padding(0, 7, 6, 0) }, _cantidad,
             _origen, new Label { Text = "IVA %", AutoSize = true, Margin = new Padding(8, 7, 6, 0) }, _tasa, elegir });
         layout.Controls.Add(barra, 0, 1);
@@ -74,12 +74,11 @@ public sealed class GenerarPlantillaManualForm : Form
         };
         elegir.Click += (_, _) =>
         {
-            using var dialogo = new OpenFileDialog { Filter = "CFDI XML (*.xml)|*.xml", Multiselect = true, Title = "Un XML por repetición" };
-            if (dialogo.ShowDialog(this) != DialogResult.OK) return;
             try
             {
-                var nuevos = dialogo.FileNames.Select(p => AppService.LeerCfdi(p) ?? throw new InvalidOperationException("No se pudo leer " + p)).ToList();
-                if (nuevos.Count != (int)_cantidad.Value) throw new InvalidOperationException($"Selecciona exactamente {_cantidad.Value} XML, uno por repetición.");
+                var rutas = ConfiguracionRutas.XmlPlantilla;
+                var nuevos = rutas.Select(p => AppService.LeerCfdi(p) ?? throw new InvalidOperationException("No se pudo leer " + p)).ToList();
+                if (nuevos.Count != (int)_cantidad.Value) throw new InvalidOperationException($"Configura exactamente {_cantidad.Value} XML en Configuración y Base de datos, uno por repetición.");
                 if (nuevos.Where(x => x.Uuid.Length > 0).GroupBy(x => x.Uuid, StringComparer.OrdinalIgnoreCase).Any(g => g.Count() > 1))
                     throw new InvalidOperationException("La selección contiene XML duplicados por UUID.");
                 _xmls.Clear(); _xmls.AddRange(nuevos); InvalidarVista();

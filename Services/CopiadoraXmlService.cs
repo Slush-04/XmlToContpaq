@@ -446,7 +446,10 @@ public static class CopiadoraXmlService
             Fecha = fecha?.ToString("dd/MM/yyyy") ?? DateTime.Today.ToString("dd/MM/yyyy"),
             Periodo = PeriodoUtil.DeFecha(fecha),
             TipoPol = plantilla.TipoPol,
-            Concepto = concepto
+            Concepto = concepto,
+            UuidsXml = grupo.Select(f => f.Cfdi.Uuid.Trim())
+                .Where(uuid => uuid.Length > 0)
+                .Distinct(StringComparer.OrdinalIgnoreCase).ToList()
         };
 
         int orden = 0;

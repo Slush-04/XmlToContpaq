@@ -14,17 +14,14 @@ public sealed partial class MainForm : Form
     private List<PolizaRow> _polizas = new();
 
     private DataTable _dtPolizas = null!;
-    private DataTable _dtXmls = null!;
     private DataTable _dtCuentas = null!;
     private DataTable _dtReglas = null!;
 
     private BindingSource _bsPolizas = null!;
-    private BindingSource _bsXmls = null!;
     private BindingSource _bsCuentas = null!;
     private BindingSource _bsReglas = null!;
 
     private DataGridView _gridPolizas = null!;
-    private DataGridView _gridXmls = null!;
     private DataGridView _gridCuentas = null!;
     private DataGridView _gridReglas = null!;
 
@@ -55,20 +52,14 @@ public sealed partial class MainForm : Form
     private const int AnchoBarra = 224;
     private const int AltoHeaderCompleto = 128;
     private const int AltoHeaderCompacto = 70;
-    private const int PaginaContabilizadorIndex = 5;
     private Panel _header = null!;
     private FlowLayoutPanel _pnlHeaderAcciones = null!;
     private Label _lblHeaderTitle = null!;
     private Label _lblHeaderSub = null!;
     private TextBox _txtSearch = null!;
     private TabControl _tabMain = null!;
-    private PaginaAddMetadata _paginaAddMetadata = null!;
     private PaginaContabilizador _paginaContabilizador = null!;
-
-    private Label _lblKpiTotalXmls = null!;
-    private Label _lblKpiMontoTotal = null!;
-    private Label _lblKpiPolizasListas = null!;
-    private Label _lblKpiRfcsCount = null!;
+    private PaginaConciliacionBancaria _paginaConciliacion = null!;
 
     private Label _lblCliNom = null!;
     private Label _lblCliRfc = null!;
@@ -77,7 +68,6 @@ public sealed partial class MainForm : Form
     /// <summary>Actualiza la tarjeta de configuración con la empresa CONTPAQi del cliente.</summary>
     private Action? _actualizarTarjetaEmpresa;
 
-    private TextBox _txtDashboardXmlPath = null!;
     private TextBox _txtPolizaConceptoMov = null!;
     private Label _lblPolizaConceptoHeader = null!;
 
@@ -335,12 +325,8 @@ public sealed partial class MainForm : Form
             ForeColor = Tema.Apagado,
             Dock = DockStyle.Top,
             Height = 22,
-            AutoEllipsis = true,
-            Cursor = Cursors.Hand
+            AutoEllipsis = true
         };
-        var tipCarpeta = new ToolTip();
-        tipCarpeta.SetToolTip(_lblCliCarpeta, "Clic para abrir la carpeta de la empresa en CONTPAQi");
-        _lblCliCarpeta.Click += (_, _) => AbrirCarpetaContpaq();
         var btnCambiar = new Button
         {
             Text = "Cambiar cliente",
@@ -368,23 +354,20 @@ public sealed partial class MainForm : Form
             Padding = new Padding(0, 14, 0, 0)
         };
 
-        var btnNavDashboard = CrearBotonNav("Dashboard & CFDIs", 0, "\uE80F");
-        var btnNavPolizas = CrearBotonNav("Generador de Pólizas", 1, "\uE8A5");
-        var btnNavCuentas = CrearBotonNav("Mapeo RFC", 2, "\uE77B");
-        var btnNavReglas = CrearBotonNav("Reglas de Clasificación", 3, "\uE71C");
-        var btnNavConfig = CrearBotonNav("Configuración & Datos", 4, "\uE713");
-        var btnNavConta = CrearBotonNav("Contabilizador", 5, "\uE9D5");
-        var btnNavCatalogo = CrearBotonNav("Catálogo de Cuentas", 6, "\uE8F1");
-        var btnNavAdd = CrearBotonNav("Metadatos ADD", 7, "\uE8EC");
-
-        pnlNavContainer.Controls.Add(btnNavAdd);
+        var btnNavPolizas = CrearBotonNav("Generador de Pólizas", 0, "\uE8A5");
+        var btnNavCuentas = CrearBotonNav("Mapeo RFC", 1, "\uE77B");
+        var btnNavReglas = CrearBotonNav("Reglas de Clasificación", 2, "\uE71C");
+        var btnNavConfig = CrearBotonNav("Configuración & Datos", 3, "\uE713");
+        var btnNavConta = CrearBotonNav("Contabilizador", 4, "\uE9D5");
+        var btnNavCatalogo = CrearBotonNav("Catálogo de Cuentas", 5, "\uE8F1");
+        var btnNavConciliacion = CrearBotonNav("Conciliación bancaria", 6, "\uE8D4");
+        pnlNavContainer.Controls.Add(btnNavConciliacion);
         pnlNavContainer.Controls.Add(btnNavCatalogo);
         pnlNavContainer.Controls.Add(btnNavConta);
         pnlNavContainer.Controls.Add(btnNavConfig);
         pnlNavContainer.Controls.Add(btnNavReglas);
         pnlNavContainer.Controls.Add(btnNavCuentas);
         pnlNavContainer.Controls.Add(btnNavPolizas);
-        pnlNavContainer.Controls.Add(btnNavDashboard);
 
         _sidebar.Controls.Add(pnlNavContainer);
         _sidebar.Controls.Add(_pnlCliente);
@@ -411,7 +394,7 @@ public sealed partial class MainForm : Form
 
         _lblHeaderTitle = new Label
         {
-            Text = "Dashboard & Facturas CFDIs",
+            Text = "Generador de Pólizas CONTPAQi®",
             Font = Tema.FB(15F),
             ForeColor = Tema.Tinta,
             AutoSize = false,
@@ -423,7 +406,7 @@ public sealed partial class MainForm : Form
 
         _lblHeaderSub = new Label
         {
-            Text = "Resumen de comprobantes XML indexados desde la carpeta local.",
+            Text = "Edita las pólizas que se exportarán al archivo TXT.",
             Font = Tema.F(8.5F),
             ForeColor = Tema.Apagado,
             AutoSize = false,
@@ -509,19 +492,18 @@ public sealed partial class MainForm : Form
         ConstruirGrids();
 
         Program.Diag("ui: paginas base");
-        _tabMain.TabPages.Add(CrearPaginaDashboard());
         _tabMain.TabPages.Add(CrearPaginaPolizas());
         _tabMain.TabPages.Add(CrearPaginaCuentas());
         _tabMain.TabPages.Add(CrearPaginaReglas());
         _tabMain.TabPages.Add(CrearPaginaConfiguracion());
         Program.Diag("ui: PaginaContabilizador");
-        _paginaContabilizador = new PaginaContabilizador { EnviarAMetadatos = EnviarUuidsAMetadatos };
+        _paginaContabilizador = new PaginaContabilizador();
         _tabMain.TabPages.Add(_paginaContabilizador);
         Program.Diag("ui: PaginaCatalogo");
         _tabMain.TabPages.Add(new PaginaCatalogo());
-        Program.Diag("ui: PaginaAddMetadata");
-        _paginaAddMetadata = new PaginaAddMetadata(() => _xmlIndice.Values.ToList());
-        _tabMain.TabPages.Add(_paginaAddMetadata);
+        Program.Diag("ui: PaginaConciliacionBancaria");
+        _paginaConciliacion = new PaginaConciliacionBancaria(() => _xmlIndice.Values.ToList());
+        _tabMain.TabPages.Add(_paginaConciliacion);
         Program.Diag("ui: fin");
 
         // 4. Status Bar

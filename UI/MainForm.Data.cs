@@ -20,10 +20,6 @@ public sealed partial class MainForm
         foreach (string c in new[] { "ConceptoMov", "ConceptoPol", "Receptor", "Total", "SubTotal", "Iva", "CtaIngreso", "CtaBanco", "Estado" })
             _dtPolizas.Columns.Add(c);
 
-        _dtXmls = new DataTable();
-        foreach (string c in new[] { "SerieFolio", "Uuid", "Receptor", "RfcEmisor", "Total", "SubTotal", "Iva", "Descripcion" })
-            _dtXmls.Columns.Add(c);
-
         _dtCuentas = new DataTable();
         foreach (string c in new[] { "RFC", "Banco", "Ingreso", "IVATrasladado", "Gasto", "IVAAcreditable", "Proveedor" })
             _dtCuentas.Columns.Add(c);
@@ -37,7 +33,6 @@ public sealed partial class MainForm
     private void ConstruirGrids()
     {
         _bsPolizas = new BindingSource();
-        _bsXmls = new BindingSource();
         _bsCuentas = new BindingSource();
         _bsReglas = new BindingSource();
 
@@ -127,19 +122,6 @@ public sealed partial class MainForm
         // Menú de opciones rápidas estilo Excel con click derecho
         ConstruirMenuContextualGridPolizas();
 
-        _gridXmls = CrearGridBase();
-        _gridXmls.ReadOnly = true;
-        AgregarColTexto(_gridXmls, "SerieFolio", "Serie-Folio", 95);
-        AgregarColTexto(_gridXmls, "Uuid", "UUID Fiscal", 270);
-        AgregarColTexto(_gridXmls, "Receptor", "Nombre del Receptor", 200, fill: true);
-        AgregarColTexto(_gridXmls, "RfcEmisor", "RFC Emisor", 125);
-        AgregarColTexto(_gridXmls, "Total", "Total", 95, derecha: true);
-        AgregarColTexto(_gridXmls, "SubTotal", "Subtotal", 95, derecha: true);
-        AgregarColTexto(_gridXmls, "Iva", "IVA", 85, derecha: true);
-        AgregarColTexto(_gridXmls, "Descripcion", "Concepto Principal", 250, fill: true);
-        _bsXmls.DataSource = _dtXmls;
-        _gridXmls.DataSource = _bsXmls;
-
         _gridCuentas = CrearGridBase();
         AgregarColTexto(_gridCuentas, "RFC", "RFC Emisor", 140);
         AgregarColTexto(_gridCuentas, "Banco", "Cta. Banco", 155);
@@ -165,7 +147,7 @@ public sealed partial class MainForm
         _gridReglas.DataSource = _bsReglas;
         _gridReglas.CellEndEdit += (_, _) => GuardarTodoEnDb();
 
-        foreach (var g in new[] { _gridPolizas, _gridXmls, _gridCuentas, _gridReglas })
+        foreach (var g in new[] { _gridPolizas, _gridCuentas, _gridReglas })
             g.DataError += (_, _) => { };
 
         // Autocompletado del catálogo CONTPAQi en todas las columnas de cuenta.
@@ -259,8 +241,6 @@ public sealed partial class MainForm
                                        .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
             _mapaHistorialExportaciones = DbService.ObtenerMapaUuidsExportados();
 
-            PoblarGridXmls();
-
             _dtCuentas.Rows.Clear();
             foreach (var c in cuentasLista)
                 _dtCuentas.Rows.Add(c.Rfc, c.Banco, c.Ingreso, c.IVATrasladado, c.Gasto, c.IVAAcreditable, c.Proveedor);
@@ -268,8 +248,6 @@ public sealed partial class MainForm
             _dtReglas.Rows.Clear();
             foreach (var r in _reglas)
                 _dtReglas.Rows.Add(r.Id, r.PalabrasClave, r.Cuenta, r.Nombre, r.Diario, r.ConceptoPoliza, r.Orden);
-
-            if (_txtDashboardXmlPath != null) _txtDashboardXmlPath.Text = carpeta;
 
             _polizas = DbService.ObtenerPolizas();
             if (_xmlIndice.Count > 0)
@@ -290,14 +268,6 @@ public sealed partial class MainForm
         {
             _suspendido = false;
         }
-    }
-
-    private void PoblarGridXmls()
-    {
-        _dtXmls.Rows.Clear();
-        foreach (var info in _xmlIndice.Values.OrderBy(i => i.SerieFolio, StringComparer.OrdinalIgnoreCase))
-            _dtXmls.Rows.Add(info.SerieFolio, info.Uuid, info.Receptor, info.RfcEmisor,
-                info.Total.ToString("N2"), info.SubTotal.ToString("N2"), info.Iva.ToString("N2"), info.Descripcion);
     }
 
     private void PoblarGridPolizas()
@@ -424,8 +394,6 @@ public sealed partial class MainForm
     private void RefrescarCalculadosYMetricas()
     {
         _suspendido = true;
-        decimal totalFacturado = 0m;
-        int polizasListas = 0;
 
         try
         {
@@ -495,17 +463,14 @@ public sealed partial class MainForm
                         var rFila = _reglas.FirstOrDefault(x => x.Id == rid);
                         string nR = rFila != null ? (!string.IsNullOrWhiteSpace(rFila.Nombre) ? rFila.Nombre : rFila.Cuenta) : $"Regla #{rid}";
                         r["Estado"] = $"OK {nR}";
-                        polizasListas++;
                     }
                     else if (completa && resultado != null)
                     {
                         r["Estado"] = resultado.ResumenCoincidencia;
-                        polizasListas++;
                     }
                     else if (completa)
                     {
                         r["Estado"] = "Lista";
-                        polizasListas++;
                     }
                     else if (resultado != null)
                     {
@@ -526,21 +491,6 @@ public sealed partial class MainForm
                     r["Estado"] = sf.Length == 0 ? "" : "Sin XML";
                 }
             }
-
-            foreach (var info in _xmlIndice.Values) totalFacturado += info.Total;
-
-            int totalPolizasUnificadas = _dtPolizas.Rows.Cast<DataRow>()
-                .Where(r => r.RowState != DataRowState.Deleted && (r["FolioPol"]?.ToString() ?? "").Trim().Length > 0)
-                .Select(r => (r["FolioPol"]?.ToString() ?? "").Trim())
-                .Distinct()
-                .Count();
-
-            _lblKpiTotalXmls.Text = $"{_xmlIndice.Count} XMLs";
-            _lblKpiMontoTotal.Text = $"$ {totalFacturado:N2} MXN";
-            _lblKpiPolizasListas.Text = totalPolizasUnificadas > 0 && totalPolizasUnificadas < polizasListas
-                ? $"{totalPolizasUnificadas} pólizas"
-                : $"{polizasListas} Pólizas";
-            _lblKpiRfcsCount.Text = $"{_mapaCuentas.Count} RFCs";
 
             SincronizarConceptoBanner();
         }
@@ -959,6 +909,8 @@ public sealed partial class MainForm
         if (dlg.ShowDialog(this) == DialogResult.OK)
         {
             CuentasDisponibles.Recargar();
+            foreach (var pagina in _tabMain.TabPages.OfType<PaginaCatalogo>())
+                pagina.RefrescarDesdeConfiguracion();
             _lblStatusText.Text = $"Catálogo CONTPAQi: {DbService.ContarCatalogo()} cuentas disponibles en el autocompletado.";
         }
     }
@@ -973,21 +925,6 @@ public sealed partial class MainForm
             CargarDatosYEscaneo();
             MessageBox.Show(this, $"Se importaron {reglas.Count} reglas desde {Path.GetFileName(dlg.FileName)}.", "Importación completada", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-    }
-
-    /// <summary>
-    /// Toma los UUID elegidos en el buscador de facturas y los precarga en la pestaña
-    /// Metadatos ADD, reutilizando el mismo flujo que la vista previa de pólizas.
-    /// </summary>
-    private void EnviarUuidsAMetadatos(IReadOnlyList<AddTrabajo> trabajos)
-    {
-        if (trabajos == null || trabajos.Count == 0) return;
-
-        IrAPestana(7);
-        int cargados = _paginaAddMetadata.Precargar(trabajos, "el buscador de facturas");
-        _lblStatusText.Text =
-            $"Metadatos ADD: {cargados} UUID(s) enviados desde el buscador de facturas. " +
-            "Elige la empresa del ADD y aplica Referencia/Observación.";
     }
 
 

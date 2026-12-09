@@ -54,7 +54,7 @@ public sealed class ReferenciaExportForm : Form
 
         pnlHeader.Controls.Add(new Label
         {
-            Text = "Antes de exportar: Referencia y Observaciones",
+            Text = "Referencia y observaciones del visor ADD",
             Font = Tema.FB(13F),
             ForeColor = Tema.Tinta,
             AutoSize = true,
@@ -62,10 +62,11 @@ public sealed class ReferenciaExportForm : Form
         });
         pnlHeader.Controls.Add(new Label
         {
-            Text = $"Se exportarán {_trabajos.Count} XML. Puedes escribir su Referencia y Observación en el ADD.",
+            Text = $"{_trabajos.Count} XML asociados. Estos campos se muestran en el visor; no cambian la referencia del movimiento TXT.",
             Font = Tema.F(8.7F),
             ForeColor = Tema.Apagado,
-            AutoSize = true,
+            AutoSize = false,
+            Size = new Size(575, 34),
             Location = new Point(21, 48)
         });
 
@@ -81,7 +82,7 @@ public sealed class ReferenciaExportForm : Form
 
         _chkEscribir = new CheckBox
         {
-            Text = "Escribir Referencia y Observaciones en el ADD",
+            Text = "Escribir Referencia del visor y Observaciones en el ADD",
             Checked = true,
             Location = new Point(20, 12),
             AutoSize = true,
@@ -114,7 +115,7 @@ public sealed class ReferenciaExportForm : Form
         _btnCargarEmpresas.Click += async (_, _) => await CargarEmpresasAsync();
         cuerpo.Controls.Add(_btnCargarEmpresas);
 
-        cuerpo.Controls.Add(Etiqueta("REFERENCIA", 20, 108));
+        cuerpo.Controls.Add(Etiqueta("REFERENCIA DEL VISOR", 20, 108));
         _txtReferencia = new TextBox
         {
             Location = new Point(20, 128),

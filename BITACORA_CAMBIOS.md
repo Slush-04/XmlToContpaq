@@ -1,5 +1,23 @@
 # Bitácora de Cambios - XmlToContpaqi
 
+## En desarrollo
+- **Menú Dashboard & CFDIs retirado**:
+  - La aplicación abre en Generador de Pólizas; el selector de carpeta queda en Configuración y el listado de comprobantes en el Visor XML.
+  - Se eliminó la tabla y los contadores exclusivos del Dashboard, manteniendo el escaneo de XML para las demás funciones.
+  - Los índices históricos de `--tab` siguen abriendo la misma sección útil.
+- **Metadatos ADD integrados al exportar desde el Contabilizador**:
+  - Se retiraron la pestaña y los botones independientes de Metadatos ADD.
+  - Al final de Exportar TXT se pregunta si se desean añadir referencia y observaciones;
+    No exporta sin cambios y Sí abre la captura.
+  - Los asientos generados desde XML guardan sus UUID para ofrecer la captura de la
+    referencia y observaciones del visor ADD, separadas de la referencia del movimiento TXT.
+- **Conciliación bancaria contra auxiliar CONTPAQi**:
+  - Se compara el estado de cuenta con el reporte auxiliar de CONTPAQi en Excel, CSV o TXT.
+  - Señala movimientos conciliados, diferencias por revisar y registros que aparecen solo en una fuente.
+  - Las facturas CFDI quedan como sugerencia opcional por importe y fecha.
+  - Permite elegir la cuenta contable del auxiliar, inspeccionar el texto del PDF, clasificar importes y exportar la conciliación a CSV.
+  - Los PDF escaneados requieren OCR y no se procesan en esta primera versión.
+
 ## Versión 3.7.2 (4 de Diciembre de 2026)
 - **Panel de asientos guardados ahora es desplegable**:
   - La lista de asientos del periodo dejó de ocupar la columna derecha de forma permanente.

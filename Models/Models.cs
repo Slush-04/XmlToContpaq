@@ -16,6 +16,7 @@ public sealed class CfdiConcepto
 public sealed class CfdiInfo
 {
     public string SerieFolio { get; init; } = "";
+    public string Serie { get; init; } = "";
     public string Folio { get; init; } = "";
     public string RutaXml { get; init; } = "";
     public string Uuid { get; init; } = "";
@@ -38,6 +39,7 @@ public sealed class CfdiInfo
     public string FormaPago { get; init; } = "";
 
     public DateTime? Fecha { get; init; }
+    public DateTime? FechaPago { get; init; }
 
     public string Descripcion { get; init; } = "";
     public List<CfdiConcepto> Conceptos { get; init; } = new();
@@ -238,6 +240,9 @@ public sealed class AsientoManual
 
     /// <summary>Observaciones que se agregan al concepto al exportar el TXT.</summary>
     public string Observacion { get; set; } = "";
+
+    /// <summary>UUID de los XML que originaron este asiento; independientes de la referencia de sus movimientos.</summary>
+    public List<string> UuidsXml { get; set; } = new();
 
     /// <summary>Periodo contable al que pertenece el asiento ("yyyy-MM"). Se deriva de la fecha.</summary>
     public string Periodo { get; set; } = "";

@@ -78,7 +78,6 @@ public sealed partial class PaginaContabilizador : TabPage
         var bPlantillas = CrearHerramienta("Plantillas", "\uE8F1");
         var bGenerar = CrearHerramienta("Generar movimientos", "\uE710");
         bGenerar.Click += (_, _) => GenerarMovimientosPlantilla();
-        var bAdd = CrearHerramienta("ADD", "\uE8EC");
         var bFacturas = CrearHerramienta("Facturas XML", "\uE7C3");
         _btnAsientos = CrearHerramienta("Asientos", "\uE81C");
         var bExportar = CrearHerramienta("Exportar TXT", "\uE896");
@@ -89,7 +88,6 @@ public sealed partial class PaginaContabilizador : TabPage
         bImprimir.Click += (_, _) => ImprimirAsiento();
         bGuardarPlantilla.Click += (_, _) => GuardarPlantilla();
         bPlantillas.Click += (_, _) => MostrarMenuPlantillas(bPlantillas);
-        bAdd.Click += (_, _) => IrAMetadatosAdd();
         bFacturas.Click += (_, _) => GenerarDesdeFacturas();
         _btnAsientos.Click += (_, _) => AlternarAsientos();
         bExportar.Click += (_, _) => Exportar();
@@ -115,7 +113,7 @@ public sealed partial class PaginaContabilizador : TabPage
         tlHerramientas.Controls.Add(new Panel { Dock = DockStyle.Fill, BackColor = Tema.Borde, Margin = new Padding(0, 12, 0, 12) }, 1, 0);
         tlHerramientas.Controls.Add(CrearGrupoHerramientas(bGenerar, bGuardarPlantilla, bPlantillas), 2, 0);
         tlHerramientas.Controls.Add(new Panel { Dock = DockStyle.Fill, BackColor = Tema.Borde, Margin = new Padding(0, 12, 0, 12) }, 3, 0);
-        tlHerramientas.Controls.Add(CrearGrupoHerramientas(bFacturas, bAdd), 4, 0);
+        tlHerramientas.Controls.Add(CrearGrupoHerramientas(bFacturas), 4, 0);
         tlHerramientas.Controls.Add(new Panel { Dock = DockStyle.Fill, BackColor = Tema.Borde, Margin = new Padding(0, 12, 0, 12) }, 5, 0);
         tlHerramientas.Controls.Add(CrearGrupoHerramientas(_btnAsientos, bExportar), 6, 0);
         pnlToolbar.Controls.Add(tlHerramientas);
@@ -134,7 +132,6 @@ public sealed partial class PaginaContabilizador : TabPage
         tipHerramientas.SetToolTip(bImprimir, "Vista previa e impresión del asiento");
         tipHerramientas.SetToolTip(bGuardarPlantilla, "Guardar las líneas actuales como plantilla");
         tipHerramientas.SetToolTip(bPlantillas, "Nueva, editar o cargar plantillas");
-        tipHerramientas.SetToolTip(bAdd, "Ir a Metadatos ADD");
         tipHerramientas.SetToolTip(bFacturas, "Cargar facturas desde el visor de XML");
         tipHerramientas.SetToolTip(_btnAsientos, "Mostrar u ocultar los asientos guardados del periodo");
         tipHerramientas.SetToolTip(bExportar, "Exportar los asientos al TXT de CONTPAQi");
@@ -349,8 +346,19 @@ public sealed partial class PaginaContabilizador : TabPage
         _grid.DataSource = _dtLineas;
         _grid.CellEndEdit += (_, e) =>
         {
-            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && _grid.Columns[e.ColumnIndex].Name == "Cuenta")
-                RellenarNombre(e.RowIndex);
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0)
+            {
+                string columna = _grid.Columns[e.ColumnIndex].Name;
+                if (columna == "Cuenta") RellenarNombre(e.RowIndex);
+                else if (columna is "Cargo" or "Abono")
+                {
+                    var celda = _grid.Rows[e.RowIndex].Cells[e.ColumnIndex];
+                    string texto = (celda.Value?.ToString() ?? "").Replace(",", "").Trim();
+                    if (decimal.TryParse(texto, System.Globalization.NumberStyles.Any,
+                            System.Globalization.CultureInfo.InvariantCulture, out var importe))
+                        celda.Value = importe.ToString("N2");
+                }
+            }
             Renumerar();
             ActualizarTotales();
         };
