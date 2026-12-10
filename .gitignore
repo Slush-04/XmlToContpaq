@@ -1,0 +1,52 @@
+## .NET Build Artifacts
+bin/
+obj/
+publish/
+.build-tools/
+*.user
+*.useros
+*.suo
+*.userprefs
+*.rsuser
+
+## Visual Studio & JetBrains
+.vs/
+.idea/
+*.sln.docstates
+
+## Database files (runtime-generated SQLite)
+*.db
+*.db-shm
+*.db-wal
+
+## Temporary and log files
+*.tmp
+*.log
+*.bak
+*.old
+*.resultado.csv
+
+## Local client data: CFDI XMLs, accounting databases, and account catalogs
+## Never publish customer records in the source repository.
+Clientes/
+
+## Client runtime data (generated at runtime per client)
+Clientes/*/XmlToContpaqi.db
+Clientes/*/XmlToContpaqi.db-shm
+Clientes/*/XmlToContpaqi.db-wal
+Clientes/*/polizas_importar.txt
+Clientes/*/polizas.csv
+Clientes/*/cuentas.csv
+
+## OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+## User-specific configuration
+*.userprefs
+*.userconfig
+
+## Backup folders
+.backups/
+COMPACT-DOCUMENTACION/

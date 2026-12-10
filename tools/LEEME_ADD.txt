@@ -1,0 +1,190 @@
+ACTUALIZAR REFERENCIA Y OBSERVACIONES EN EL ADD DE CONTPAQi
+============================================================
+
+Requisitos
+----------
+- Windows PowerShell 5.1 (powershell.exe), NO PowerShell 7.
+- Estar en la red donde responde el servidor SACI (en esta maquina: 192.168.1.15:9080).
+- Tener instalado el ADD/Contabilidad en la maquina. El script toma la cuenta
+  tecnica del ADD desde:
+      C:\Program Files (x86)\Compac\ConfiguradorADD\ConfigurationClient.config
+  y descifra su contrasena con UtilsCryptography.dll. NO se guarda nada en disco.
+
+  NOTA: la cuenta tecnica es application_user, NO el usuario de Contabilidad.
+  Si algun dia cambia, se puede pasar -Usuario y -Clave (o las variables de
+  entorno CONTPAQI_USUARIO / CONTPAQI_CLAVE).
+
+Dos formas de entrada (se elige con -Carpeta o con -Csv)
+--------------------------------------------------------
+A) -Carpeta  Carpeta con los XML (busca en subcarpetas). De cada XML toma UUID,
+             serie, folio y RFC. No importa que el XML sea "el del ADD": solo
+             se usa para sacar el UUID. El documento debe estar YA cargado en
+             el ADD con ese mismo UUID.
+
+B) -Csv      Archivo con los UUID, SIN necesidad de los XML. Acepta:
+
+   B1) Lista simple: una linea por UUID, sin encabezado (sirve .txt o .csv)
+           C25E4EBC-CF80-4F58-B251-63AA1610BA99
+           03A83E49-8D45-4DFA-A967-8E258CDFDDD0
+
+       En este formato la referencia sale del prefijo (-PrefijoReferencia C)
+       y la observacion de -Modo.
+
+   B2) CSV con encabezados. Delimitador ; o , (se detecta solo).
+       Columnas: UUID (obligatoria), Referencia y Observacion (opcionales),
+                 Rfc (opcional).
+       Tambien reconoce encabezados: FolioFiscal, Uuid, Ref, Obs, Notes.
+
+       Ejemplo con ; :
+           UUID;Referencia;Observacion;Rfc
+           A1B2C3D4-0000-0000-0000-000000000000;C-0001;PROVISION;KCH001009MB1
+
+       Ejemplo con , y solo UUID:
+           UUID
+           A1B2C3D4-0000-0000-0000-000000000000
+
+       Si -Modo Provision/Transferencia esta indicado, ese modo manda sobre la
+       columna Observacion.
+
+   B3) Exportaciones de Excel o del SAT: se aceptan tal cual. El script detecta
+       el delimitador (; , o tabulador), la codificacion (UTF-8, UTF-16/Unicode)
+       y la linea "sep=;" que agrega Excel. Si el archivo trae mas columnas
+       (RfcEmisor, Total, etc.) solo usa UUID, Referencia, Observacion y Rfc.
+
+IMPORTANTE: los UUID del CSV deben existir en las empresas elegidas del ADD.
+Si no existen, el renglon queda como ERROR / NO ENCONTRADO.
+
+Uso desde la aplicacion (XmlToContpaqi)
+---------------------------------------
+La pestana "Metadatos ADD" ejecuta este mismo script con -JsonOut <archivo> y lee
+el JSON resultante. No cambia el comportamiento manual del script.
+
+  -ListarEmpresas -JsonOut empresas.json
+      Devuelve { ok, total, conDocumentos, empresas:[{numero,nombre,rfc,docs,guid}] }
+
+  -Csv ... -Empresas <guid> -Modo Provision -JsonOut resultado.json
+      Devuelve { ok, resultados:[{UUID,GuidDocument,Empresa,EmpresaGuid,
+      Referencia,Observacion,ReferenciaLeida,ObservacionLeida,Estatus,Estado,
+      Mensaje}], resumen:{...} }
+
+Si hay un error, el JSON queda como { "ok": false, "error": "..." } y el script
+sale con codigo 1.
+
+Menu de empresas (lo normal)
+----------------------------
+Al ejecutar sin -Empresa, -EmpresaGuid ni -Empresas, el script muestra un menu
+con SOLO las empresas que tienen documentos (63 ahora mismo). Se elige una o
+varias escribiendo los numeros separados por coma:
+
+    Empresas a usar: 46,30
+
+La seleccion vale para TODA la corrida. Si un UUID no esta en las empresas
+elegidas, se reporta como NO ENCONTRADO: el script NO busca en otras empresas.
+Esto evita escribir en la copia equivocada.
+
+El menu tambien acepta GUIDs o el alias exacto, separados por coma.
+
+Uso
+---
+0) IMPORTANTE: reemplaza el UUID de ejemplo por uno real que YA este cargado
+   en el ADD y que pertenezca a la empresa indicada.
+
+1) Ver las empresas, con su GUID y numero de documentos (numeracion igual a la
+   del menu). Por defecto solo muestra las que tienen documentos:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\ActualizarMetadatosADD.ps1 -ListarEmpresas
+
+   Para ver tambien las empresas vacias:
+   ... -ListarEmpresas -IncluirVacias
+
+2) Diagnostico de un UUID (NO escribe nada):
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\ActualizarMetadatosADD.ps1 ^
+       -Csv .\tools\ejemplo_metadatos.csv -SoloDiagnostico
+
+3) Simulacion (resuelve el GuidDocument pero no escribe):
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\ActualizarMetadatosADD.ps1 ^
+       -Csv .\mi_archivo.csv -Modo Provision -PrefijoReferencia C -WhatIf
+
+4) Escritura real, poniendo Observacion = PROVISION a todos los renglones:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\ActualizarMetadatosADD.ps1 ^
+       -Csv .\mi_archivo.csv -Modo Provision -PrefijoReferencia C
+
+5) Cambiar de PROVISION a TRANSFERENCIA cuando ya se registro el ingreso:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\ActualizarMetadatosADD.ps1 ^
+       -Csv .\mi_archivo.csv -Modo Transferencia
+
+6) Procesar una carpeta completa de XML (lee UUID, serie, folio y RFC de cada
+   archivo). Con -ReferenciaFolio la referencia queda como Prefijo+Serie+Folio
+   (ej. C + A + 123 = CA123):
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\ActualizarMetadatosADD.ps1 ^
+       -Carpeta .\XMLs -Modo Provision -PrefijoReferencia C -ReferenciaFolio
+
+   Puede combinar -Carpeta con el menu, o elegir las empresas sin menu:
+
+7) Sin menu (util para automatizar). Acepta numeros del listado, GUIDs o alias:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\ActualizarMetadatosADD.ps1 ^
+       -Carpeta .\XMLs -Empresas "46,30" -Modo Provision -PrefijoReferencia C -ReferenciaFolio
+
+Parametros utiles
+-----------------
+-Servidor        IP o nombre del SACI. Si se omite, lo toma de la configuracion
+                 del ADD y, si no, lo detecta solo.
+-Usuario         Usuario de SACI. Default: application_user de la configuracion.
+-Clave           Contrasena. Default: la descifrada de la configuracion.
+-Empresa         Nombre (alias) exacto de la empresa en el ADD (una sola).
+-EmpresaGuid     GUID del indice de la empresa (una sola). ES LA FORMA MAS SEGURA.
+-Empresas        Varias empresas separadas por coma: "1,3" o GUIDs o alias.
+-RfcEmpresa      RFC de la empresa; busca solo en sus indices.
+-BuscarEnTodas   Ignora el RFC y busca en todos los indices con documentos.
+-Menu            Fuerza el menu aunque la entrada parezca redirigida.
+-NoInteractivo   Nunca pregunta (ni menu ni desambiguacion).
+-PrefijoReferencia   Prefijo para la referencia (ej. "C").
+-ReferenciaFolio     En modo carpeta, referencia = Prefijo + Serie + Folio.
+-Modo            Provision o Transferencia (fuerza la observacion).
+-SoloDiagnostico     Muestra la empresa, el GuidDocument y los valores actuales.
+-WhatIf          Resuelve el documento pero no escribe.
+
+IMPORTANTE: empresas duplicadas
+-------------------------------
+En este ADD el mismo UUID puede existir en mas de una empresa (por ejemplo
+KCHNom y KANTUN COBOS HORTA S.C. tienen copias de los mismos XML). Escribir en
+la copia equivocada NO se refleja en la empresa que estas revisando.
+
+Por eso conviene elegir la empresa al inicio. Si aun asi el UUID aparece en dos
+de las empresas elegidas, el script pregunta cual usar (y lo recuerda por RFC
+durante la corrida). Con -NoInteractivo marca el renglon como AMBIGUO.
+
+Ademas puede haber DOS indices con el MISMO alias y RFC, por ejemplo:
+
+    937a5049-...   SOLCOM DEL SURESTE   166 docs
+    e742861c-...   SOLCOM DEL SURESTE  7285 docs
+
+No son el mismo almacen: se distinguen por GUID y por numero de Docs, y un UUID
+suele existir solo en uno. Por eso, si el alias esta repetido, el script NO
+elige uno al azar: pide el numero del listado o el GUID.
+
+Resultado
+---------
+Se genera un archivo de resultado con el estado de cada UUID:
+  -Csv      -> *.resultado.csv junto al CSV de entrada
+  -Carpeta  -> resultado_add.csv dentro de la carpeta de XML
+
+Estados: OK, SIMULADO, AMBIGUO, SIN_CAMBIOS, VERIFICAR o ERROR.
+
+Cuando el estado es OK, el script releyo los metadatos con GetMetadataApp y
+confirmo que ReferenceApp y NotesApp quedaron con el valor solicitado.
+
+Notas
+-----
+- El XML debe estar YA cargado en el ADD. Si no esta, el UUID no se encontrara.
+- El ADD no permite "borrar" un metadato desde el Web Service: RemoveMetadataApp
+  deja un espacio. Por eso el script nunca limpia valores, solo escribe.
+- Si el servidor cambia de IP, el script prueba la IP de la configuracion del
+  ADD y las conocidas (192.168.1.15, 192.168.0.15, 127.0.0.1).
+- El visor web del ADD (puerto 9081) pide captcha; no se usa.
